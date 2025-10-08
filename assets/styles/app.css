@@ -11,59 +11,36 @@ body {
 /*}*/
 
 #navbar {
-    position: fixed;
-    bottom: 0;
-    /*background-color: black;*/
     /*background: linear-gradient(0deg,rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.64) 50%, rgba(0, 0, 0, 0.12) 100%);*/
-    width: 100%;
-    z-index: 10;
-}
-#navbar ul {
-    list-style: none;
-    margin-block: 1.4rem;
-    display: flex;
-    justify-content: space-evenly;
-
-}
-#navbar ul li {
-    /*background-color: cyan;*/
+    /*width: 100%;*/
 }
 
-#navbar ul li a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+#navbar a {
     gap: .5rem;
-    text-decoration: none;
-    color: black;
-    font-size: 1.4rem;
     transition: 0.3s;
 }
 #navbar img {
-    width: 7rem;
-    height: 7rem;
+    width: 6rem;
+    height: 6rem;
     transition: 0.3s;
 }
 
 /* Animation des liens au hover */
-#navbar ul li a:hover {
+#navbar a:hover {
     color: red;
 }
-#navbar ul li a:hover img {
+#navbar a:hover img {
     transform: scale(110%);
 }
-#navbar ul li a.active {
+#navbar a.active {
     color: red;
 }
-#navbar ul li a.active img {
+#navbar a.active img {
     transform: scale(110%);
 }
 
 #img-logo {
-    display: flex;
-    margin: 0 auto;
-    padding-block: .8rem;
-    height: 3.2rem;
+    height: 4rem;
 }
 
 h1 {
@@ -84,22 +61,22 @@ main {
     position: relative;
 }
 
-#aside {
-    padding: 1.2rem;
-    background-color: burlywood;
-    border-radius: 8px;
-    position: fixed;
-    right: 0;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-}
-#aside > span {
-    font-size: 2rem;
-    font-weight: bold;
-}
-#aside table {
-    margin: 1.2rem;
-    background-color: beige;
-    text-align: center;
-}
+/*#aside {*/
+/*    padding: 1.2rem;*/
+/*    background-color: burlywood;*/
+/*    border-radius: 8px;*/
+/*    position: fixed;*/
+/*    right: 0;*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    flex-direction: column;*/
+/*}*/
+/*#aside > span {*/
+/*    font-size: 2rem;*/
+/*    font-weight: bold;*/
+/*}*/
+/*#aside table {*/
+/*    margin: 1.2rem;*/
+/*    background-color: beige;*/
+/*    text-align: center;*/
+/*}*/
