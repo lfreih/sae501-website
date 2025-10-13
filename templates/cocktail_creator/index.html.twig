@@ -1,26 +1,54 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello CocktailCreatorController!{% endblock %}
+{% block title %}Créateur de cocktails{% endblock %}
 
 {% block main %}
-{#<style>#}
-{#    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }#}
-{#    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }#}
-{#</style>#}
-
-{#<div class="example-wrapper">#}
-{#    <h1>Hello {{ controller_name }}! ✅</h1>#}
-
-{#    This friendly message is coming from:#}
-{#    <ul>#}
-{#        <li>Your controller at <code>/var/www/sae501/src/Controller/CocktailCreatorController.php</code></li>#}
-{#        <li>Your template at <code>/var/www/sae501/templates/cocktail_creator/index.html.twig</code></li>#}
-{#    </ul>#}
-{#</div>#}
-
 <div id="container">
-    <h1>Créateur de cocktails</h1>
-    <h2>Créer et jouer votre propre cocktail !</h2>
+    <div class="row ">
+        <h1 class="col-12">Créateur de cocktails</h1>
+        <h2 class="col-12 fs-4 mb-5">Créer et jouer avec votre propre cocktail !</h2>
+    </div>
+
+    <form class="mb-5" action="" method="post">
+        <div class="row row-cols-1 g-3 flex-column align-items-center">
+
+            <div class="col col-sm-6 col-xl-4">
+                <select class="form-select" aria-label="Default select example"
+                        name="topping" required>
+                    <option value="1">Canard</option>
+                    <option value="2">Parasol</option>
+                    <option value="3">Citron</option>
+                </select>
+            </div>
+            <div class="col col-sm-6 col-xl-4">
+                <select class="form-select" aria-label="Default select example"
+                        name="color1" required>
+                    <option value="1">rouge</option>
+                    <option value="2">rose</option>
+                    <option value="3">orange</option>
+                    <option value="4">jaune</option>
+                    <option value="5">vert</option>
+                    <option value="6">Bleu</option>
+                    <option value="7">Fuschia</option>
+                    <option value="8">Blanc</option>
+                </select>
+            </div>
+
+            <div class="col text-center">
+                <a href="" class="col text-secondary" title="Ajouter une couche">
+                    <i class="bi bi-plus-square fs-3"></i>
+                </a>
+            </div>
+
+
+            <div class="col text-center">
+                <button type="button" class="btn btn-primary px-4">
+                    Créer un cocktail unique
+                </button>
+            </div>
+        </div>
+
+    </form>
 
 </div>
 {% endblock %}
