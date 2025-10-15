@@ -13,11 +13,13 @@ class Recipe
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $glass = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Glass $glass = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $topping = null;
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Topping $topping = null;
 
     #[ORM\Column]
     private ?int $difficulty = null;
@@ -53,24 +55,24 @@ class Recipe
         return $this->id;
     }
 
-    public function getGlass(): ?string
+    public function getGlass(): ?Glass
     {
         return $this->glass;
     }
 
-    public function setGlass(string $glass): static
+    public function setGlass(?Glass $glass): static
     {
         $this->glass = $glass;
 
         return $this;
     }
 
-    public function getTopping(): ?string
+    public function getTopping(): ?Topping
     {
         return $this->topping;
     }
 
-    public function setTopping(string $topping): static
+    public function setTopping(?Topping $topping): static
     {
         $this->topping = $topping;
 
