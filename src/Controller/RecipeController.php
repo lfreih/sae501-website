@@ -24,19 +24,29 @@ final class RecipeController extends AbstractController
         // Vérifier si le formulaire est soumis et valide
         if ($form->isSubmitted() && $form->isValid()) {
 
-//            Calculer la difficulté
+            // Vérifier qu'au moins une couleur est renseignée
+            if (!$recipe->getColor1()) {
+                $this->addFlash('error', 'Vous devez sélectionner au moins une couleur.');
+                return $this->render('cocktail_creator/index.html.twig', [
+                    'form' => $form,
+                ]);
+            }
 
-            dd($recipe);
-//        $em->persist($recipe);
-//        $em->flush();
-        $this->addFlash('success', 'Cocktail crée avec succès !');
+            $recipe->calculateDifficulty(); // Calculer la difficulté
+            $recipe->setCreatedAt(new \DateTimeImmutable()); // Définir la date de création
+
+//            dump($form);
+//            dd($recipe);
+
+            // Persister et enregistrer en base
+            $em->persist($recipe);
+            $em->flush();
+
+            $this->addFlash('success', 'Cocktail crée avec succès !');
+
+            // Redirection après succès
+            return $this->redirectToRoute('app_recipe_new');
         }
-
-
-        // Récupérer les données pour les selects
-//        $toppings = $em->getRepository(Topping::class)->findAll();
-//        $colors = $em->getRepository(Color::class)->findAll();
-
 
         return $this->render('cocktail_creator/index.html.twig', [
             'form' => $form,

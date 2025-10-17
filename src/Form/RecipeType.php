@@ -61,10 +61,12 @@ class RecipeType extends AbstractType
                     return ucfirst($color->getName());
                 },
                 'label' => false,
+                'placeholder' => 'Choisir une couche de couleur',
                 'attr' => [
                     'class' => 'form-select',
-                    'aria-label' => 'Default select example'
+                    'aria-label' => 'Sélection de couleur'
                 ],
+                'required' => false,
                 'empty_data' => null
             ])
             ->add('color3', EntityType::class, [
@@ -73,10 +75,12 @@ class RecipeType extends AbstractType
                     return ucfirst($color->getName());
                 },
                 'label' => false,
+                'placeholder' => 'Choisir une couche de couleur',
                 'attr' => [
                     'class' => 'form-select',
-                    'aria-label' => 'Default select example'
+                    'aria-label' => 'Sélection de couleur'
                 ],
+                'required' => false,
                 'empty_data' => null
             ])
             ->add('color4', EntityType::class, [
@@ -85,10 +89,12 @@ class RecipeType extends AbstractType
                     return ucfirst($color->getName());
                 },
                 'label' => false,
+                'placeholder' => 'Choisir une couche de couleur',
                 'attr' => [
                     'class' => 'form-select',
-                    'aria-label' => 'Default select example'
+                    'aria-label' => 'Sélection de couleur'
                 ],
+                'required' => false,
                 'empty_data' => null
             ])
             ->add('submit', SubmitType::class, [
