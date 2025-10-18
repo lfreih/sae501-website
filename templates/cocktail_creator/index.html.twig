@@ -1,8 +1,54 @@
 {% extends 'base.html.twig' %}
 
-{% form_theme form 'cocktail_creator/form.html.twig' %}
+{#{% form_theme form 'cocktail_creator/form.html.twig' %}#}
 
 {% block title %}Créateur de cocktails{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/color-layers.js') }}"></script>
+{#    <script src="{{ asset('js/toasts.js') }}"></script>#}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.querySelector('#carouselGlasses')
+            const glassInput = document.getElementById('recipe_glass')
+
+            console.log('Carousel:', carousel);
+            console.log('Glass Input:', glassInput);
+
+            if (!carousel || !glassInput) {
+                console.error('Carousel ou input introuvable');
+                return;
+            }
+
+            // Fonction pour mettre à jour le select
+            const updateGlassSelection = (glassId) => {
+                if (glassId) {
+                    glassInput.value = glassId;
+                    glassInput.dispatchEvent(new Event('change', { bubbles: true }));
+                    console.log('Verre sélectionné:', glassId, 'Valeur du select:', glassInput.value);
+                }
+            };
+
+            new bootstrap.Carousel(carousel)
+
+            // Initialiser avec le premier verre
+            const firstItem = carousel.querySelector('.carousel-item.active');
+            if (firstItem) {
+                updateGlassSelection(firstItem.dataset.glassId);
+            }
+
+            // Mettre à jour lors du changement de slide
+            carousel.addEventListener('slid.bs.carousel', function(event) {
+                const activeItem = event.relatedTarget;
+                if (activeItem && activeItem.dataset.glassId) {
+                    updateGlassSelection(activeItem.dataset.glassId);
+                }
+            });
+        })
+    </script>
+{% endblock %}
+
 
 {% block main %}
 <div id="container">
@@ -11,6 +57,32 @@
         <h2 class="col-12 fs-4 mb-5">Créer et jouer avec votre propre cocktail !</h2>
     </div>
 
+    {# Container pour les toasts #}
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="toast align-items-center text-bg-{{ label == 'error' ? 'danger' : label }} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            {{ message }}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    {# Affichage des messages flash #}
+{#    {% for label, messages in app.flashes %}#}
+{#        {% for message in messages %}#}
+{#            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">#}
+{#                {{ message }}#}
+{#                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
+{#            </div>#}
+{#        {% endfor %}#}
+{#    {% endfor %}#}
+
     {{ form_start(form, {'attr': {'class': 'mb-5'}}) }}
         <div class="row row-cols-1 g-3 flex-column align-items-center">
 
@@ -18,38 +90,47 @@
                 {{ form_widget(form.topping) }}
                 {{ form_errors(form.topping) }}
             </div>
+
             <div class="col col-sm-6 col-xl-4">
                 {{ form_widget(form.color1) }}
                 {{ form_errors(form.color1) }}
-
             </div>
 
-            <div class="col col-sm-6 col-xl-4 d-none">
+            <div id="color2-container" class="col col-sm-6 col-xl-4 d-none">
                 {{ form_widget(form.color2) }}
                 {{ form_errors(form.color2) }}
             </div>
 
-            <div class="col col-sm-6 col-xl-4 d-none">
+            <div id="color3-container" class="col col-sm-6 col-xl-4 d-none">
                 {{ form_widget(form.color3) }}
                 {{ form_errors(form.color3) }}
             </div>
 
-            <div class="col col-sm-6 col-xl-4 d-none">
+            <div id="color4-container" class="col col-sm-6 col-xl-4 d-none">
                 {{ form_widget(form.color4) }}
                 {{ form_errors(form.color4) }}
             </div>
 
-            <div class="col text-center">
-                <a href="" class="col text-secondary" title="Ajouter une couche">
-                    <i class="bi bi-plus-square fs-3"></i>
-                </a>
+{#            <div id="add-layer-container" class="col text-center">#}
+{#                <a id="add-layer-btn" href="" class="col text-secondary" title="Ajouter une couche">#}
+{#                    <i class="bi bi-plus-square fs-3"></i>#}
+{#                </a>#}
+{#            </div>#}
+
+            <div class="col text-center d-flex justify-content-center gap-3">
+                <div id="remove-layer-container" class="d-none">
+                    <a href="#" id="remove-layer-btn" class="text-danger" title="Retirer une couche">
+                        <i class="bi bi-dash-square fs-3"></i>
+                    </a>
+                </div>
+                <div id="add-layer-container">
+                    <a href="#" id="add-layer-btn" class="text-secondary" title="Ajouter une couche">
+                        <i class="bi bi-plus-square fs-3"></i>
+                    </a>
+                </div>
             </div>
 
-            <div class="col d-flex justify-content-evenly mb-4">
-                {{ form_widget(form.glass) }}
-                {{ form_errors(form.glass) }}
-            </div>
-
+            {% include 'cocktail_creator/carousel_glasses.html.twig' %}
 
             <div class="col text-center">
                 {{ form_widget(form.submit) }}

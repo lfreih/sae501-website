@@ -1,0 +1,29 @@
+<div id="carouselGlasses" class="carousel carousel-dark slide"
+    style="max-width: 18rem;">
+    <div class="carousel-inner">
+        {% for key, choice in form.glass.vars.choices %}
+            <div class="carousel-item {% if loop.first %}active{% endif %}" data-glass-id="{{ choice.value }}">
+                <div class="d-flex justify-content-center">
+                    <img src="{{ asset('images/glasses/' ~ choice.data.image) }}" class="d-block"
+                        alt="{{ choice.label }}">
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% if form.glass.vars.choices|length > 1 %}
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselGlasses" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselGlasses" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    {% endif %}
+</div>
+
+{# Champ caché pour stocker la valeur sélectionnée #}
+<div style="display: none;">
+    {{ form_widget(form.glass) }}
+</div>
+{{ form_errors(form.glass) }}
