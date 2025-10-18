@@ -23,10 +23,7 @@ class RecipeType extends AbstractType
                 'class' => Glass::class,
                 'choice_label' => 'name',
                 'label' => false,
-                'required' => true,
-//                'attr' => [
-//                    'id' => 'glass-input'
-//                ]
+                'required' => true
             ])
             ->add('topping', EntityType::class, [
                 'class' => Topping::class,

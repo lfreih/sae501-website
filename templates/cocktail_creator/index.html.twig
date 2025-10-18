@@ -1,52 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{#{% form_theme form 'cocktail_creator/form.html.twig' %}#}
-
 {% block title %}Créateur de cocktails{% endblock %}
 
 {% block javascripts %}
     {{ parent() }}
     <script src="{{ asset('js/color-layers.js') }}"></script>
 {#    <script src="{{ asset('js/toasts.js') }}"></script>#}
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const carousel = document.querySelector('#carouselGlasses')
-            const glassInput = document.getElementById('recipe_glass')
-
-            console.log('Carousel:', carousel);
-            console.log('Glass Input:', glassInput);
-
-            if (!carousel || !glassInput) {
-                console.error('Carousel ou input introuvable');
-                return;
-            }
-
-            // Fonction pour mettre à jour le select
-            const updateGlassSelection = (glassId) => {
-                if (glassId) {
-                    glassInput.value = glassId;
-                    glassInput.dispatchEvent(new Event('change', { bubbles: true }));
-                    console.log('Verre sélectionné:', glassId, 'Valeur du select:', glassInput.value);
-                }
-            };
-
-            new bootstrap.Carousel(carousel)
-
-            // Initialiser avec le premier verre
-            const firstItem = carousel.querySelector('.carousel-item.active');
-            if (firstItem) {
-                updateGlassSelection(firstItem.dataset.glassId);
-            }
-
-            // Mettre à jour lors du changement de slide
-            carousel.addEventListener('slid.bs.carousel', function(event) {
-                const activeItem = event.relatedTarget;
-                if (activeItem && activeItem.dataset.glassId) {
-                    updateGlassSelection(activeItem.dataset.glassId);
-                }
-            });
-        })
-    </script>
+    <script src="{{ asset('js/carousel-selector.js') }}"></script>
 {% endblock %}
 
 
@@ -130,7 +90,13 @@
                 </div>
             </div>
 
-            {% include 'cocktail_creator/carousel_glasses.html.twig' %}
+            {# Pour les verres #}
+            {% include 'cocktail_creator/carousel_selector.html.twig' with {
+                'form_field': form.glass,
+                'carousel_id': 'carouselGlasses',
+                'data_attribute': 'glass-id',
+                'image_path': 'images/glasses/'
+            } %}
 
             <div class="col text-center">
                 {{ form_widget(form.submit) }}
