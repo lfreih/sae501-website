@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Initialiser tous les carousels
-    // initCarouselSelector('carouselToppings', 'recipe_topping', 'topping-id');
+    initCarouselSelector('carouselToppings', 'recipe_topping', 'topping-id');
     initCarouselSelector('carouselGlasses', 'recipe_glass', 'glass-id');
     // Ajoutez d'autres carousels au besoin
 });

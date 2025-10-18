@@ -31,11 +31,6 @@ class RecipeType extends AbstractType
                     return ucfirst($topping->getName());
                 },
                 'label' => false,
-                'placeholder' => 'Choisir un topping',
-                'attr' => [
-                    'class' => 'form-select',
-                    'aria-label' => 'Sélection du topping'
-                ],
                 'required' => true,
                 'empty_data' => null
             ])

@@ -46,10 +46,13 @@
     {{ form_start(form, {'attr': {'class': 'mb-5'}}) }}
         <div class="row row-cols-1 g-3 flex-column align-items-center">
 
-            <div class="col col-sm-6 col-xl-4">
-                {{ form_widget(form.topping) }}
-                {{ form_errors(form.topping) }}
-            </div>
+            {# Pour les toppings #}
+            {% include 'cocktail_creator/carousel_selector.html.twig' with {
+                'form_field': form.topping,
+                'carousel_id': 'carouselToppings',
+                'data_attribute': 'topping-id',
+                'image_path': 'images/toppings/'
+            } %}
 
             <div class="col col-sm-6 col-xl-4">
                 {{ form_widget(form.color1) }}
