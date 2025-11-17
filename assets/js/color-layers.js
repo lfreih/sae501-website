@@ -2,9 +2,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const addButton = document.querySelector('#add-layer-btn');
     const removeButton = document.querySelector('#remove-layer-btn');
     const colorContainers = [
-        document.querySelector('#color2-container'),
-        document.querySelector('#color3-container'),
-        document.querySelector('#color4-container')
+        document.querySelector('#carouselColor2'),
+        document.querySelector('#carouselColor3'),
+        document.querySelector('#carouselColor4')
+    ];
+
+    // Inputs cachés correspondants
+    const colorInputs = [
+        document.getElementById('recipe_color2'),
+        document.getElementById('recipe_color3'),
+        document.getElementById('recipe_color4')
     ];
 
     let currentLayerIndex = 0;
@@ -35,6 +42,21 @@ document.addEventListener('DOMContentLoaded', function() {
         if (currentLayerIndex > 0) {
             currentLayerIndex--;
             colorContainers[currentLayerIndex].classList.add('d-none');
+
+            // Vider la valeur de l'input caché
+            if (colorInputs[currentLayerIndex]) {
+                colorInputs[currentLayerIndex].value = '';
+            }
+
+            // Remettre le carousel à sa première slide
+            const container = colorContainers[currentLayerIndex];
+            const carousel = container.querySelector('.carousel');
+            if (carousel) {
+                const bsCarousel = bootstrap.Carousel.getInstance(carousel);
+                if (bsCarousel) {
+                    bsCarousel.to(0);
+                }
+            }
 
             // Réafficher le bouton + si on n'est plus au maximum
             if (currentLayerIndex < maxLayers) {

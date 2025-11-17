@@ -2,36 +2,60 @@
 
 {% block title %}Créateur de cocktails{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .glass-container {
+            position: relative;
+            width: 100%;
+            max-width: 20rem;
+            height: 20rem;
+            margin: 0 auto;
+        }
+    </style>
+{% endblock %}
+
 {% block javascripts %}
     {{ parent() }}
-    <script src="{{ asset('js/color-layers.js') }}"></script>
-{#    <script src="{{ asset('js/toasts.js') }}"></script>#}
     <script src="{{ asset('js/carousel-selector.js') }}"></script>
+{#    <script src="{{ asset('js/glass-visualizer.js') }}"></script>#}
+{#    <script src="{{ asset('js/glass-visualizer-v2.js') }}"></script>#}
+    <script src="{{ asset('js/glass-visualizer-svg.js') }}"></script>
+{#    <script>#}
+{#    // Afficher les toasts au chargement#}
+{#    document.addEventListener('DOMContentLoaded', () => {#}
+{#        document.querySelectorAll('.toast').forEach(toastEl => {#}
+{#            const toast = new bootstrap.Toast(toastEl);#}
+{#            toast.show();#}
+{#        });#}
+{#    });#}
+{#    </script>#}
 {% endblock %}
 
 
 {% block main %}
 <div id="container">
-    <div class="row ">
+
+    <div class="row">
         <h1 class="col-12">Créateur de cocktails</h1>
-        <h2 class="col-12 fs-4 mb-5">Créer et jouer avec votre propre cocktail !</h2>
+        <h2 class="col-12 fs-5 mb-5">Créer et jouer avec votre propre cocktail !</h2>
     </div>
 
     {# Container pour les toasts #}
-    <div class="toast-container position-fixed top-0 end-0 p-3">
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="toast align-items-center text-bg-{{ label == 'error' ? 'danger' : label }} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">
-                    <div class="d-flex">
-                        <div class="toast-body">
-                            {{ message }}
-                        </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                    </div>
-                </div>
-            {% endfor %}
-        {% endfor %}
-    </div>
+{#    <div class="toast-container position-fixed top-0 end-0 p-3">#}
+{#        {% for label, messages in app.flashes %}#}
+{#            {% for message in messages %}#}
+{#                <div class="toast align-items-center text-bg-{{ label == 'error' ? 'danger' : label }} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">#}
+{#                    <div class="d-flex">#}
+{#                        <div class="toast-body">#}
+{#                            {{ message }}#}
+{#                        </div>#}
+{#                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>#}
+{#                    </div>#}
+{#                </div>#}
+{#            {% endfor %}#}
+{#        {% endfor %}#}
+{#    </div>#}
 
     {# Affichage des messages flash #}
 {#    {% for label, messages in app.flashes %}#}
@@ -44,62 +68,57 @@
 {#    {% endfor %}#}
 
     {{ form_start(form, {'attr': {'class': 'mb-5'}}) }}
-        <div class="row row-cols-1 g-3 flex-column align-items-center">
+        <div class="row row-cols-1 g-3 flex-column align-items-center cocktail-visualizer">
 
-            {# Pour les toppings #}
-            {% include 'cocktail_creator/carousel_selector.html.twig' with {
-                'form_field': form.topping,
-                'carousel_id': 'carouselToppings',
-                'data_attribute': 'topping-id',
-                'image_path': 'images/toppings/'
-            } %}
+            {% include 'cocktail_creator/_topping_carousel.html.twig' %}
 
-            <div class="col col-sm-6 col-xl-4">
-                {{ form_widget(form.color1) }}
-                {{ form_errors(form.color1) }}
-            </div>
+            <div class="col">
+                <div class="glass-container" id="mainGlassContainer">
+                    <svg width="400" height="500" viewBox="0 0 400 500" id="mainGlass">
+                        <defs>
+                            {# Votre masque PNG #}
+                            <mask id="glassMask">
+                                <image href="{{ asset('images/glasses/martini-mask.png') }}"
+                                    width="250" height="400" />
+                            </mask>
+                        </defs>
 
-            <div id="color2-container" class="col col-sm-6 col-xl-4 d-none">
-                {{ form_widget(form.color2) }}
-                {{ form_errors(form.color2) }}
-            </div>
+                        {# Image du contour du verre #}
+                        <image href="{{ asset('images/glasses/martini.png') }}"
+                            width="250" height="400" />
 
-            <div id="color3-container" class="col col-sm-6 col-xl-4 d-none">
-                {{ form_widget(form.color3) }}
-                {{ form_errors(form.color3) }}
-            </div>
+                        {# Les 4 rectangles de couleur avec masque #}
+                        <rect id="slice1" x="0" y="340" width="400" height="160"
+                            fill="transparent" mask="url(#glassMask)"/>
+                        <rect id="slice2" x="0" y="240" width="400" height="100"
+                            fill="transparent" mask="url(#glassMask)"/>
+                        <rect id="slice3" x="0" y="140" width="400" height="100"
+                            fill="transparent" mask="url(#glassMask)"/>
+                        <rect id="slice4" x="0" y="40" width="400" height="100"
+                            fill="transparent" mask="url(#glassMask)"/>
+                    </svg>
 
-            <div id="color4-container" class="col col-sm-6 col-xl-4 d-none">
-                {{ form_widget(form.color4) }}
-                {{ form_errors(form.color4) }}
-            </div>
-
-{#            <div id="add-layer-container" class="col text-center">#}
-{#                <a id="add-layer-btn" href="" class="col text-secondary" title="Ajouter une couche">#}
-{#                    <i class="bi bi-plus-square fs-3"></i>#}
-{#                </a>#}
-{#            </div>#}
-
-            <div class="col text-center d-flex justify-content-center gap-3">
-                <div id="remove-layer-container" class="d-none">
-                    <a href="#" id="remove-layer-btn" class="text-danger" title="Retirer une couche">
-                        <i class="bi bi-dash-square fs-3"></i>
-                    </a>
-                </div>
-                <div id="add-layer-container">
-                    <a href="#" id="add-layer-btn" class="text-secondary" title="Ajouter une couche">
-                        <i class="bi bi-plus-square fs-3"></i>
-                    </a>
                 </div>
             </div>
 
-            {# Pour les verres #}
-            {% include 'cocktail_creator/carousel_selector.html.twig' with {
-                'form_field': form.glass,
-                'carousel_id': 'carouselGlasses',
-                'data_attribute': 'glass-id',
-                'image_path': 'images/glasses/'
+            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+                'form_field': form.color4,
+                'carousel_id': 'carouselColor4'
             } %}
+            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+                'form_field': form.color3,
+                'carousel_id': 'carouselColor3'
+            } %}
+            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+                'form_field': form.color2,
+                'carousel_id': 'carouselColor2'
+            } %}
+            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+                'form_field': form.color1,
+                'carousel_id': 'carouselColor1'
+            } %}
+
+            {% include 'cocktail_creator/_glass_carousel.html.twig' %}
 
             <div class="col text-center">
                 {{ form_widget(form.submit) }}

@@ -14,7 +14,7 @@ final class Version20251015120035 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Add recipe relations';
     }
 
     public function up(Schema $schema): void

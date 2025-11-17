@@ -40,11 +40,6 @@ class RecipeType extends AbstractType
                     return ucfirst($color->getName());
                 },
                 'label' => false,
-                'placeholder' => 'Choisir une couche de couleur',
-                'attr' => [
-                    'class' => 'form-select',
-                    'aria-label' => 'Sélection de couleur'
-                ],
                 'required' => true,
                 'empty_data' => null
             ])
@@ -54,11 +49,6 @@ class RecipeType extends AbstractType
                     return ucfirst($color->getName());
                 },
                 'label' => false,
-                'placeholder' => 'Choisir une couche de couleur',
-                'attr' => [
-                    'class' => 'form-select',
-                    'aria-label' => 'Sélection de couleur'
-                ],
                 'required' => false,
                 'empty_data' => null
             ])
@@ -68,11 +58,6 @@ class RecipeType extends AbstractType
                     return ucfirst($color->getName());
                 },
                 'label' => false,
-                'placeholder' => 'Choisir une couche de couleur',
-                'attr' => [
-                    'class' => 'form-select',
-                    'aria-label' => 'Sélection de couleur'
-                ],
                 'required' => false,
                 'empty_data' => null
             ])
@@ -82,11 +67,6 @@ class RecipeType extends AbstractType
                     return ucfirst($color->getName());
                 },
                 'label' => false,
-                'placeholder' => 'Choisir une couche de couleur',
-                'attr' => [
-                    'class' => 'form-select',
-                    'aria-label' => 'Sélection de couleur'
-                ],
                 'required' => false,
                 'empty_data' => null
             ])

@@ -1,0 +1,32 @@
+<div id="carouselToppings" class="carousel carousel-dark slide" style="max-width: 18rem;">
+    <div class="carousel-inner">
+        {% for key, choice in form.topping.vars.choices %}
+            <div class="carousel-item {% if loop.first %}active{% endif %}"
+                data-topping-id="{{ choice.value }}">
+                <div class="d-flex justify-content-center">
+                    <img src="{{ asset('images/toppings/' ~ choice.data.image) }}"
+                        class="d-block"
+                        alt="{{ choice.label }}"
+                        style="height: 5rem;">
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if form.topping.vars.choices|length > 1 %}
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselToppings" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselToppings" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    {% endif %}
+</div>
+
+{# Champ caché #}
+<div class="d-none">
+    {{ form_widget(form.topping) }}
+</div>
+{{ form_errors(form.topping) }}

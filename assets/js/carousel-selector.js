@@ -26,18 +26,25 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         // Initialiser avec l'item actif
-        const firstItem = carousel.querySelector('.carousel-item.active');
-        if (firstItem) {
-            const value = firstItem.dataset[toCamelCase(dataAttribute)];
-            updateSelection(value);
+        if (!carousel.classList.contains('d-none')) {
+            const firstItem = carousel.querySelector('.carousel-item.active');
+            if (firstItem) {
+                const value = firstItem.dataset[toCamelCase(dataAttribute)];
+                updateSelection(value);
+            }
+        } else {
+            // Si masqué, vider l'input
+            input.value = '';
         }
 
         // Écouter les changements de slide
         carousel.addEventListener('slid.bs.carousel', (event) => {
-            const activeItem = event.relatedTarget;
-            if (activeItem) {
-                const value = activeItem.dataset[toCamelCase(dataAttribute)];
-                updateSelection(value);
+            if (!carousel.classList.contains('d-none')) {
+                const activeItem = event.relatedTarget;
+                if (activeItem) {
+                    const value = activeItem.dataset[toCamelCase(dataAttribute)];
+                    updateSelection(value);
+                }
             }
         });
     }
@@ -52,5 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialiser tous les carousels
     initCarouselSelector('carouselToppings', 'recipe_topping', 'topping-id');
     initCarouselSelector('carouselGlasses', 'recipe_glass', 'glass-id');
-    // Ajoutez d'autres carousels au besoin
+
+    // Carousels de couleurs
+    initCarouselSelector('carouselColor1', 'recipe_color1', 'color-id');
+    initCarouselSelector('carouselColor2', 'recipe_color2', 'color-id');
+    initCarouselSelector('carouselColor3', 'recipe_color3', 'color-id');
+    initCarouselSelector('carouselColor4', 'recipe_color4', 'color-id');
 });

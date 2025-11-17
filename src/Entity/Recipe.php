@@ -42,12 +42,24 @@ class Recipe
 
     public function calculateDifficulty(): void
     {
-        $count = 1;
-        if ($this->color2) $count++;
-        if ($this->color3) $count++;
-        if ($this->color4) $count++;
+//        $count = 1;
+//        if ($this->color2) $count++;
+//        if ($this->color3) $count++;
+//        if ($this->color4) $count++;
+//
+//        $this->difficulty = $count;
 
-        $this->difficulty = $count;
+        $colors = array_filter([$this->color1, $this->color2, $this->color3, $this->color4]);
+        $colors = array_values($colors); // réindexe le tableau
+
+        $alternances = 1; // la première couleur compte
+        for ($i = 1; $i < count($colors); $i++) {
+            if ($colors[$i] !== $colors[$i - 1]) {
+                $alternances++;
+            }
+        }
+
+        $this->difficulty = $alternances;
     }
 
     public function getId(): ?int

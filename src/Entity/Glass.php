@@ -19,6 +19,9 @@ class Glass
     #[ORM\Column(length: 255)]
     private ?string $image = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $imageMask = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -44,6 +47,18 @@ class Glass
     public function setImage(string $image): static
     {
         $this->image = $image;
+
+        return $this;
+    }
+
+    public function getImageMask(): ?string
+    {
+        return $this->imageMask;
+    }
+
+    public function setImageMask(string $imageMask): static
+    {
+        $this->imageMask = $imageMask;
 
         return $this;
     }
