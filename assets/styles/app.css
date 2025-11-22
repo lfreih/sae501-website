@@ -111,3 +111,9 @@ main {
     align-items: center;
     justify-content: center;
 }
+
+.timeline-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
