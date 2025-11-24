@@ -6,13 +6,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class RoadMapController extends AbstractController
+final class BlogController extends AbstractController
 {
-    #[Route('/road-map', name: 'app_road_map')]
+    #[Route('/blog', name: 'app_blog')]
     public function index(): Response
     {
-        return $this->render('road_map/index.html.twig', [
-            'controller_name' => 'RoadMapController',
+        return $this->render('blog/index.html.twig', [
         ]);
     }
 }

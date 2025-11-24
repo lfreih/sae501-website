@@ -1,0 +1,435 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Blog{% endblock %}
+
+{% block main %}
+
+<div id="container">
+    <h1 class="mb-4">Blog</h1>
+
+    <h2 class="mb-4">L'équipe</h2>
+    <div class="d-flex justify-content-center">
+        <img src="{{ asset('images/blog/duck_team.png') }}"
+            alt="Canard game dev"
+            style="max-width: 3rem"
+        >
+        <img src="{{ asset('images/blog/duck_team.png') }}"
+            alt="Canard designer"
+            style="max-width: 3rem"
+        >
+        <img src="{{ asset('images/blog/duck_team.png') }}"
+            alt="Canard dev"
+            style="max-width: 3rem"
+        >
+    </div>
+    <section class="row gap-5 mb-4">
+        <div class="col d-flex align-items-center justify-content-center gap-3 border rounded shadow p-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2-icon lucide-gamepad-2"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+            <div class=" text-center">
+                <p class="mb-1">Margot Marc</p>
+                <small>Game dev</small>
+            </div>
+        </div>
+        <div class="col d-flex align-items-center justify-content-center gap-3 border rounded shadow p-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brush-icon lucide-brush"><path d="m11 10 3 3"/><path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/><path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/></svg>
+            <div class=" text-center">
+                <p class="mb-1">Lucy Feneyrol</p>
+                <small>Graphiste</small>
+            </div>
+        </div>
+        <div class="col d-flex align-items-center justify-content-center gap-3 border rounded shadow p-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-icon lucide-code"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+            <div class=" text-center">
+                <p class="mb-1">Lucie Freihaut</p>
+                <small>Dev fullstack</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Timeline -->
+    <section class="py-5 mb-5">
+        <ul class="timeline-with-icons ps-5">
+{#            10H#}
+            <li class="timeline-item mb-5">
+                <span class="timeline-icon">10H</span>
+                <small class="d-inline-flex mb-3 px-2 py-1 fw-semibold text-dark-emphasis bg-dark-subtle border border-dark-subtle rounded-2">
+                    25/09/25
+                </small>
+{#                <h5 class="fw-bold badge text-bg-primary fs-4 bg-opacity-25">25/09/25</h5>#}
+
+                <div class="border rounded shadow ps-2 pe-3 py-4">
+                    <ul>
+                        <li>
+                            Choix du game play : gestion de temps, simulation et puzzle
+                        </li>
+                        <li>
+                            Choix de l'esthétique : jeu en 2D, vu de dessus, pixel art
+                        </li>
+                        <li>
+                            Répartition de rôles
+                        </li>
+                        <li>
+                            Schéma fonctionnel/déroulement d'une partie
+                        </li>
+                        <li>
+                            Test des jeux sur la borne d'arcade
+                        </li>
+                        <li>
+                            Test de jeux de puzzle : livraison de gâteaux, pizzeria, etc.
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+{#            20H#}
+            <li class="timeline-item mb-5">
+                <span class="timeline-icon">20H</span>
+                <small class="d-inline-flex mb-3 px-2 py-1 fw-semibold text-dark-emphasis bg-dark-subtle border border-dark-subtle rounded-2">
+                    03/10/25
+                </small>
+
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Développement du jeu</p>
+                    <p>
+                        Le projet est créé, paramétré et sur Git, les fichiers pour la logique complète du jeu sont créés (mode solo/duo, choix du bar, lancement d'une partie, création d'une commande...) et seront complétés/améliorés au fur et à mesure.
+                    </p>
+                    <p>
+                        Pour le moment on teste en mode solo uniquement, le barmaid se déplace, le lancement du jeu charge un bar par défaut qui contient les assets du background, clients, music, decorations (seul le background est utilisé et fonctionnel pour le moment).
+                    </p>
+                    <p class="mb-0">
+                        Etape suivante : lancer des commandes avec un chrono et le comptage des points pour pouvoir commencer à tester le jeu
+                    </p>
+                </div>
+
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Site web</p>
+                    <ul>
+                        <li>
+                            Création du repository GitHub, partagé avec les différents membres de l'équipe
+                        </li>
+                        <li>
+                            Création d'un projet Symfony avec ApiPlatform dans le but de fournir les données à la borne d'arcade
+                        </li>
+                        <li>
+                            Réflexion sur les données nécessaires au jeu et mise en place de la base de données MySQL : structure et format des données
+                        </li>
+                        <li>
+                            Création de la navigation responsive (Bootstrap) et des différentes pages
+                        </li>
+                        <li>
+                            Réflexion sur le design, l'organisation des informations et le contenu du site
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Graphisme</p>
+                    <ul>
+                        <li>
+                            Les sprites des clients pour chaque bar (3/bar) ont été créés
+                        </li>
+                        <li>
+                            Chaque sprite contient 4 frames d'animation de marche droite et gauche
+                        </li>
+                        <li>
+                            L'animation a été testé pour vérifier la fluidité des mouvements
+                        </li>
+                        <li>
+                            Certains décors ont été créés (tables, verres)
+                        </li>
+                        <li>
+                            Le logo du jeu "Mix'n'Mess" a été réfléchi et commencé
+                        </li>
+                        <li>
+                            Le layout de la scène du bar a été réfléchi
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+{#            30H#}
+            <li class="timeline-item mb-5">
+                <span class="timeline-icon">30H</span>
+                <small class="d-inline-flex mb-3 px-2 py-1 fw-semibold text-dark-emphasis bg-dark-subtle border border-dark-subtle rounded-2">
+                    07/11/25
+                </small>
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Développement du jeu</p>
+                    <ul>
+                        <li>
+                            La boucle de jeu est fonctionnelle pour un joueur solo, avec une liste de recettes en dur dans le code.
+                        </li>
+                        <li>
+                            Quand le jeu est lancé, 3 clients apparaissent avec chacun leur commande d'affichée (commande affichée dans un préfab généré par le code selon la recette aléatoire attribuée).
+                        </li>
+                        <li>
+                            Le joueur se déplace, sélectionne les ingrédients, la commande en préparation apparaît et se construit au fur et à mesure qu'il ajoute les ingrédients (préfab généré par le code également)
+                        </li>
+                        <li>
+                            Le joueur livre la commande, marque 1 point (ou perd une vie si la commande est erronée), un nouveau client arrive.
+                        </li>
+                        <li>
+                            Le joueur peut mettre sa commande en préparation à la poubelle pour la recommencer.
+                        </li>
+                        <li>
+                            L'UI pour afficher le timer, le score et les vies est commencée.
+                        </li>
+                    </ul>
+                </div>
+                <div class="row mb-3">
+                    <div class="col col-md-6 col-lg-4 timeline-img">
+                        <img class="w-100 rounded"
+                            src="{{ asset('images/blog/15-10-25_game.png') }}"
+                            alt="Ajout des assets dans Unity à ce jour">
+                        <small class="fst-italic">Ajout des assets dans Unity</small>
+                    </div>
+                </div>
+
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Site web</p>
+                    <ul>
+                        <li>
+                            Création de toutes les entités avec anticipation de futures évolutions
+                        </li>
+                        <li>
+                            Affichage des highscores dans la page dédiée avec des données de test (factories et fixtures)
+                        </li>
+                        <li>
+                            Réflexion sur la création d'un cocktail via formulaire + modification des entités en conséquence
+                        </li>
+                    </ul>
+                    <br>
+                    <p>
+                        Réflexion sur la façon de calculer le gain d'une commande en fonction du temps, du niveau de difficulté des cockatils et anticipation de commandes vip
+                    </p>
+                </div>
+
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Graphisme</p>
+                    <ul>
+                        <li>
+                            Création des assets des verres, des bouteilles et du premier bar
+                        </li>
+                        <li>
+                            Création des frames d'animation pour les sprites
+                        </li>
+                        <li>
+                            Tests des assets dans le jeu pour vérifier leur bonne intégration dans le code
+                        </li>
+                        <li>
+                            Réflexion sur l'affichage des scores
+                        </li>
+                        <li>
+                            Réflexion sur l'affichage et les contenus des écrans de démarrage (accueil, choix du nombre de joueurs, choix du bar, tutoriel)
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+{#            40H#}
+            <li class="timeline-item mb-5">
+                <span class="timeline-icon">40H</span>
+                <small class="d-inline-flex mb-3 px-2 py-1 fw-semibold text-dark-emphasis bg-dark-subtle border border-dark-subtle rounded-2">
+                    15/10/25
+                </small>
+
+{#                jeu#}
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Développement du jeu</p>
+                    <ul>
+                        <li>
+                            UI affichage timer, score et vies terminée, intégration de la typographie choisie pour le jeu
+                        </li>
+                        <li>
+                            Fin de partie « Game Over » fonctionnelle : timer, score, vie, joueurs figés, les clients et leurs commandes s’évaporent, Canvas « Game Over » apparaît
+                        </li>
+                        <li>
+                            Ajout d’un timer par commande, avec prefab pour visualiser le chrono qui diminue (barre verte rétrécit et passe au rouge)
+                        </li>
+                        <li>
+                            Amélioration du calcul des scores, basé sur le niveau de difficulté de la commande avec un bonus « speed » selon le temps restant au timer de la commande
+                        </li>
+                        <li>
+                            Premier build réalisé, déployé et testé en local sur Anatidae
+                        </li>
+                        <li>
+                            Intégration de l’input pour rentrer les scores sur Anatidae
+                        </li>
+                        <li>
+                            Début de la rédaction de la documentation (readme) du projet
+                        </li>
+                        <li>
+                            Ajout du menu démarrer pour afficher les highscores, choisir le bar et le mode de jeu (solo/duo) et lancer une partie. WIP, permet de choisir le bar et lancer une partie, en mode solo uniquement.
+                        </li>
+                        <li>
+                            Début de l’intégration du mode duo (WIP)
+                        </li>
+                        <li>
+                            Ajout des assets des ingrédients (couleurs et toppings)
+                        </li>
+                        <li>
+                            Création et intégration d’un fichier json pour la liste des recettes par défaut, amélioration de la logique d’initialisation de la liste des recettes en prévision de l’appel API
+                        </li>
+                        <li>
+                            Diverses réflexions en cours pour améliorer le gameplay
+                        </li>
+                        <li>
+                            Créations d’issues sur Github pour le suivi de la todo, des améliorations à implémenter et des bugs à corriger
+                        </li>
+                    </ul>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-12 col-md-6 col-lg-4 timeline-img mb-3">
+                        <img class="w-100 rounded"
+                            src="{{ asset('images/blog/07-11-25_issues.png') }}"
+                            alt="Github issues à ce jour">
+                        <small class="fst-italic">GitHub issues à ce jour</small>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 timeline-img mb-3">
+                        <img class="w-100 rounded"
+                            src="{{ asset('images/blog/07-11-25_menu.png') }}"
+                            alt="Menu du jeu à ce jour">
+                        <small class="fst-italic">Ajout du menu de démarrage</small>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 timeline-img mb-3">
+                        <img class="w-100 rounded"
+                            src="{{ asset('images/blog/07-11-25_game.png') }}"
+                            alt="Aperçu du jeu à ce jour">
+                        <small class="fst-italic">Aperçu du jeu</small>
+                    </div>
+                </div>
+
+{#                site#}
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Site web</p>
+                    <ul>
+                        <li>
+                            Intégration des assets de verre et de topping pour les différents carrousels
+                        </li>
+                        <li>
+                            Réflexion et tests pour obtenir un visuel WYSIWYG du cocktail réalisé en utilisant des masques de l’intérieur des différents verres (en cours)
+                        </li>
+                        <li>
+                            Refactorisation du code
+                        </li>
+                    </ul>
+                </div>
+                <div class="row justify-content-center mb-3">
+                    <div class="col-12 col-md-6 col-lg-4 timeline-img mb-3">
+                        <img class="w-100 rounded" style="max-width: 9rem;"
+                            src="{{ asset('images/blog/07-11-25_glass_test1.png') }}"
+                            alt="Test de masques">
+                        <small class="fst-italic">Test de masques</small>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 timeline-img mb-3">
+                        <img class="w-100 rounded"
+                            src="{{ asset('images/blog/07-11-25_glass_test2.png') }}"
+                            alt="Test de masques">
+                        <small class="fst-italic">Test de carrousels</small>
+                    </div>
+                </div>
+
+{#                graphisme#}
+                <div class="border rounded shadow p-4 mb-3">
+                    <p class="mb-2 fw-bold">Graphisme</p>
+                    <ul>
+                        <li>
+                            Création des éléments de score (vies, points)
+                        </li>
+                        <li>
+                            Commencement du deuxième bar
+                        </li>
+                        <li>
+                            Création des toppings
+                        </li>
+                        <li>
+                            Commencement de l’écran d’accueil
+                        </li>
+                        <li>
+                            Réflexion sur le contenu et l’arrangement des différents écrans de choix (nombre de joueurs, choix du bar) et le tutoriel
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            {#            50H#}
+{#            <li class="timeline-item mb-5">#}
+{#                <span class="timeline-icon">50H</span>#}
+{#                <small class="d-inline-flex mb-3 px-2 py-1 fw-semibold text-dark-emphasis bg-dark-subtle border border-dark-subtle rounded-2">#}
+{#                    ../../25#}
+{#                </small>#}
+
+{#                #}{#                jeu#}
+{#                <div class="border rounded shadow p-4 mb-3">#}
+{#                    <p class="mb-2 fw-bold">Développement du jeu</p>#}
+{#                    <ul>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                    </ul>#}
+{#                </div>#}
+{#                <div class="mb-3">#}
+{#                    <img src="#" alt="">#}
+{#                </div>#}
+
+{#                #}{#                site#}
+{#                <div class="border rounded shadow p-4 mb-3">#}
+{#                    <p class="mb-2 fw-bold">Site web</p>#}
+{#                    <ul>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                    </ul>#}
+{#                </div>#}
+{#                <div class="mb-3">#}
+{#                    <img src="#" alt="">#}
+{#                </div>#}
+
+{#                #}{#                graphisme#}
+{#                <div class="border rounded shadow p-4 mb-3">#}
+{#                    <p class="mb-2 fw-bold">Graphisme</p>#}
+{#                    <ul>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                        <li>#}
+
+{#                        </li>#}
+{#                    </ul>#}
+{#                </div>#}
+{#            </li>#}
+
+
+
+        </ul>
+    </section>
+
+</div>
+{% endblock %}
