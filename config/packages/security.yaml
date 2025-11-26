@@ -5,20 +5,10 @@ security:
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
         users_in_memory: { memory: null }
-        api_key_provider:
-            memory:
-                users: []
-
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
-        api:
-            pattern: ^/api
-            stateless: true
-            provider: api_key_provider
-            custom_authenticators:
-                - App\Security\ApiKeyAuthenticator
         main:
             lazy: true
             provider: users_in_memory
@@ -34,7 +24,6 @@ security:
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
-        - { path: ^/api, roles: ROLE_API_USER   }
 
 when@test:
     security:
