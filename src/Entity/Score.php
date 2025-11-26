@@ -2,11 +2,26 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
 use App\Repository\ScoreRepository;
+use App\State\ScoresProvider;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ScoreRepository::class)]
+#[ApiResource(
+    operations: [
+        new GetCollection(
+            uriTemplate: '/scores/{type}',
+            uriVariables: ['type'],
+            requirements: ['type' => 'solo|duo'],
+            provider: ScoresProvider::class
+        )
+    ]
+)]
+#[Post]
 class Score
 {
     #[ORM\Id]
