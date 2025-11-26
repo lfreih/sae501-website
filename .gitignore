@@ -18,8 +18,3 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
-
-###> symfony log ###
-symfony_error.log
-symfony_access.log
-###< symfony log ###
