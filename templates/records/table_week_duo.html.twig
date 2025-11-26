@@ -1,0 +1,28 @@
+<table border="1">
+    <thead>
+        <tr>
+            <th>Rang</th>
+            <th>Pseudo</th>
+            <th>Score</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for score in weeklyRecordsDuo %}
+        <tr>
+            <td>
+                {{ loop.index }}
+            </td>
+            <td>
+                {{ score.player }}
+            </td>
+            <td>
+                {{ score.gain }}
+            </td>
+            <td>
+                {{ score.madeAt|date('d/m/Y') }}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
