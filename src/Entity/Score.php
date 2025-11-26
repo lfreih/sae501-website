@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new GetCollection(
             uriTemplate: '/scores/{type}',
-            uriVariables: [],
+            uriVariables: ['type'],
             requirements: ['type' => 'solo|duo'],
             provider: ScoresProvider::class
         )
