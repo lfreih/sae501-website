@@ -10,6 +10,7 @@ body {
 /*    position: relative;*/
 /*}*/
 
+
 #navbar {
     /*background: linear-gradient(0deg,rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.64) 50%, rgba(0, 0, 0, 0.12) 100%);*/
     /*width: 100%;*/
@@ -39,6 +40,11 @@ body {
     transform: scale(110%);
 }
 
+#logo {
+    font-family: "VT323", monospace;
+    font-weight: 400;
+    font-size: 2.4rem;
+}
 #img-logo {
     height: 4rem;
 }
