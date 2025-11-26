@@ -1,5 +1,7 @@
 {% extends 'base.html.twig' %}
 
+{% form_theme form 'cocktail_creator/form.html.twig' %}
+
 {% block title %}Créateur de cocktails{% endblock %}
 
 {% block main %}
@@ -9,29 +11,32 @@
         <h2 class="col-12 fs-4 mb-5">Créer et jouer avec votre propre cocktail !</h2>
     </div>
 
-    <form class="mb-5" action="" method="post">
+    {{ form_start(form, {'attr': {'class': 'mb-5'}}) }}
         <div class="row row-cols-1 g-3 flex-column align-items-center">
 
             <div class="col col-sm-6 col-xl-4">
-                <select class="form-select" aria-label="Default select example"
-                        name="topping" required>
-                    <option value="1">Canard</option>
-                    <option value="2">Parasol</option>
-                    <option value="3">Citron</option>
-                </select>
+                {{ form_widget(form.topping) }}
+                {{ form_errors(form.topping) }}
             </div>
             <div class="col col-sm-6 col-xl-4">
-                <select class="form-select" aria-label="Default select example"
-                        name="color1" required>
-                    <option value="1">rouge</option>
-                    <option value="2">rose</option>
-                    <option value="3">orange</option>
-                    <option value="4">jaune</option>
-                    <option value="5">vert</option>
-                    <option value="6">Bleu</option>
-                    <option value="7">Fuschia</option>
-                    <option value="8">Blanc</option>
-                </select>
+                {{ form_widget(form.color1) }}
+                {{ form_errors(form.color1) }}
+
+            </div>
+
+            <div class="col col-sm-6 col-xl-4 d-none">
+                {{ form_widget(form.color2) }}
+                {{ form_errors(form.color2) }}
+            </div>
+
+            <div class="col col-sm-6 col-xl-4 d-none">
+                {{ form_widget(form.color3) }}
+                {{ form_errors(form.color3) }}
+            </div>
+
+            <div class="col col-sm-6 col-xl-4 d-none">
+                {{ form_widget(form.color4) }}
+                {{ form_errors(form.color4) }}
             </div>
 
             <div class="col text-center">
@@ -40,15 +45,16 @@
                 </a>
             </div>
 
+            <div class="col d-flex justify-content-evenly mb-4">
+                {{ form_widget(form.glass) }}
+                {{ form_errors(form.glass) }}
+            </div>
+
 
             <div class="col text-center">
-                <button type="button" class="btn btn-primary px-4">
-                    Créer un cocktail unique
-                </button>
+                {{ form_widget(form.submit) }}
             </div>
         </div>
-
-    </form>
-
+    {{ form_end(form) }}
 </div>
 {% endblock %}
