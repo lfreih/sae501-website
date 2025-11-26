@@ -58,9 +58,9 @@
                     </a>
                 </li>
                 <li class="nav-item text-center py-2">
-                    <a href="{{ path('app_cocktail_creator') }}"
+                    <a href="{{ path('app_recipe_new') }}"
                         class="d-flex flex-row gap-2 align-items-center text-decoration-none text-black fs-5
-                            {% if app.request.attributes.get('_route') == 'app_cocktail_creator' %}active{% endif %}">
+                            {% if app.request.attributes.get('_route') == 'app_recipe_new' %}active{% endif %}">
                         <span>Créer un cocktail</span>
                     </a>
                 </li>
@@ -115,9 +115,9 @@
                     </a>
                 </li>
                 <li class="nav-item mx-3">
-                    <a href="{{ path('app_cocktail_creator') }}"
+                    <a href="{{ path('app_recipe_new') }}"
                         class="d-flex flex-column align-items-center text-decoration-none text-black
-                            {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
+                            {% if app.request.attributes.get('_route') == 'app_recipe_new' %}active{% endif %}">
                         <img class="mb-1"
                             style="width: 24px; height: 24px;"
                             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLW1hcnRpbmktaWNvbiBsdWNpZGUtbWFydGluaSI+PHBhdGggZD0iTTggMjJoOCIvPjxwYXRoIGQ9Ik0xMiAxMXYxMSIvPjxwYXRoIGQ9Im0xOSAzLTcgOC03LThaIi8+PC9zdmc+"
