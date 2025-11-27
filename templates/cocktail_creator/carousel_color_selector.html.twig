@@ -1,0 +1,83 @@
+{#
+Variables attendues :
+- form_field : le champ du formulaire (ex: form.color1)
+- carousel_id : l'ID unique du carousel (ex: 'carouselColor1')
+- data_attribute : le nom de l'attribut data (ex: 'color-id')
+- max_width : largeur max du carousel (optionnel, défaut: 18rem)
+#}
+
+<div id="{{ carousel_id }}" class="color-carousel-container carousel carousel-dark slide {{ display_none ? 'd-none' : '' }}" style="max-width: {{ max_width|default('18rem') }};">
+    <div class="carousel-inner">
+        {% for key, choice in form_field.vars.choices %}
+            <div class="carousel-item {% if loop.first %}active{% endif %}" data-{{ data_attribute }}="{{ choice.value }}">
+{#                <div class="d-flex justify-content-center">#}
+{#                         Afficher un bloc de couleur au lieu d'une image#}
+{#                    <div style="#}
+{#                        width: 150px;#}
+{#                        height: 60px;#}
+{#                        background-color: {{ choice.data.hexadecimal }};#}
+{#                        border-radius: 8px;#}
+{#                        border: 3px solid #333;#}
+{#                        box-shadow: 0 4px 6px rgba(0,0,0,0.1);#}
+{#                        "></div>#}
+{#                </div>#}
+{#                    <div class="carousel-caption" style="position: absolute; padding-top: 1rem;">#}
+{#                        <h5 class="text-dark">{{ choice.label }}</h5>#}
+{#                    </div>#}
+
+                    <div class="glass-slice-container" style="position: relative; width: 100%; max-width: 300px; margin: 0 auto;">
+{#                        #}{# La couche de couleur (masquée par la forme du verre) #}
+                        <div class="color-fill" style="
+                            width: 100%;
+                            height: 4rem;
+                            background-color: {{ choice.data.hexadecimal }};
+                            position: relative;
+                            /*-webkit-mask-image: var(--glass-mask);*/
+                            /*mask-image: var(--glass-mask);*/
+                            /*-webkit-mask-size: contain;*/
+                            /*mask-size: contain;*/
+                            /*-webkit-mask-repeat: no-repeat;*/
+                            /*mask-repeat: no-repeat;*/
+                            /*-webkit-mask-position: center;*/
+                            /*mask-position: center;*/
+                            "></div>
+
+{#                        #}{# L'image du contour du verre (overlay) #}
+                        <img src=""
+                            class="glass-outline-slice"
+                            alt="Verre"
+                            style="
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 100%;
+                                pointer-events: none;
+                                object-fit: contain;
+                            ">
+                    </div>
+                {# Nom de la couleur #}
+{#                <div class="text-center mt-2">#}
+{#                    <span class="badge bg-secondary">{{ choice.label }}</span>#}
+{#                </div>#}
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if form_field.vars.choices|length > 1 %}
+        <button class="carousel-control-prev" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    {% endif %}
+</div>
+
+{# Champ caché #}
+<div class="d-none">
+    {{ form_widget(form_field) }}
+</div>
+{{ form_errors(form_field) }}
