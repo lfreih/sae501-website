@@ -1,0 +1,30 @@
+<div class="table-responsive">
+    <table class="table table-borderless text-center">
+        <thead>
+        <tr class="fs-4">
+            <th class="py-3">Rang</th>
+            <th class="py-3">Pseudo</th>
+            <th class="py-3">Score</th>
+            <th class="py-3">Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for score in dataScores %}
+            <tr>
+                <td class="py-3">
+                    {{ loop.index }}
+                </td>
+                <td class="py-3">
+                    {{ score.player }}
+                </td>
+                <td class="py-3">
+                    {{ score.gain }}
+                </td>
+                <td class="py-3">
+                    {{ score.madeAt|date('d/m/Y') }}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
