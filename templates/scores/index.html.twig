@@ -6,23 +6,23 @@
 
 <h1>Meilleurs scores</h1>
 
-<nav>
-    <div class="nav nav-pills nav-fill gap-3 mb-5" id="nav-tab" role="tablist">
-        <button class="nav-link active border" data-bs-toggle="tab" data-bs-target="#nav-week-solo" type="button" role="tab" aria-controls="nav-week-solo" aria-selected="true">
+<nav class="display_scores">
+    <div class="nav nav-pills nav-fill gap-3 mb-4" id="nav-tab" role="tablist">
+        <button class="nav-link active border" id="nav-week-solo-tab" data-bs-toggle="tab" data-bs-target="#nav-week-solo" type="button" role="tab" aria-controls="nav-week-solo" aria-selected="true">
             Semaine Solo
         </button>
-        <button class="nav-link border" data-bs-toggle="tab" data-bs-target="#nav-week-duo" type="button" role="tab" aria-controls="nav-week-duo" aria-selected="false">
+        <button class="nav-link border" id="nav-week-duo-tab" data-bs-toggle="tab" data-bs-target="#nav-week-duo" type="button" role="tab" aria-controls="nav-week-duo" aria-selected="false">
             Semaine Duo
         </button>
-        <button class="nav-link border" data-bs-toggle="tab" data-bs-target="#nav-all-solo" type="button" role="tab" aria-controls="nav-all-solo" aria-selected="false">
+        <button class="nav-link border" id="nav-all-solo-tab" data-bs-toggle="tab" data-bs-target="#nav-all-solo" type="button" role="tab" aria-controls="nav-all-solo" aria-selected="false">
             Tous Solo
         </button>
-        <button class="nav-link border" data-bs-toggle="tab" data-bs-target="#nav-all-duo" type="button" role="tab" aria-controls="nav-all-duo" aria-selected="false">
+        <button class="nav-link border" id="nav-all-duo-tab" data-bs-toggle="tab" data-bs-target="#nav-all-duo" type="button" role="tab" aria-controls="nav-all-duo" aria-selected="false">
             Tous Duo
         </button>
     </div>
 </nav>
-<div class="tab-content" id="nav-tabContent">
+<div class="tab-content mb-4 mb-sm-0" id="nav-tabContent">
     <div class="tab-pane fade show active" id="nav-week-solo" role="tabpanel" aria-labelledby="nav-week-solo-tab" tabindex="0">
         {% include 'scores/table.html.twig' with {
             'dataScores': weeklySolo
