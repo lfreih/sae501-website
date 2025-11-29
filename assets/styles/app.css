@@ -3,19 +3,18 @@
     padding: 0;
 }
 
-body {
-    font-family: Arial;
-}
-/*#container {*/
-/*    position: relative;*/
+/*body {*/
+/*    font-family: Arial, sans-serif;*/
 /*}*/
 
-
-#navbar {
-    /*background: linear-gradient(0deg,rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.64) 50%, rgba(0, 0, 0, 0.12) 100%);*/
-    /*width: 100%;*/
+main {
+    position: relative;
 }
 
+
+/*
+*   NAVBAR
+*/
 #navbar a {
     gap: .5rem;
     transition: 0.3s;
@@ -55,17 +54,80 @@ h1 {
     font-family: "VT323", monospace;
     font-size: 4rem;
     font-weight: 400;
-    /*background-color: pink;*/
 }
 h2 {
     text-align: center;
 }
 
 
-
-main {
-    position: relative;
+/*
+*   SCORES
+*/
+.display_scores, .tab-content {
+    max-width: 48rem;
+    margin: auto;
 }
+.table_scores {
+    max-width: 20rem;
+}
+.content_scores td, .content_scores th {
+    font-family: "VT323", monospace;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+.content_scores th {
+    font-weight: 800;
+}
+.table_no_score {
+    font-family: "VT323", monospace;
+}
+
+/* Week solo */
+#nav-week-solo-tab {
+    background-color: transparent;
+    border-color: hotpink !important;
+    color: black;
+}
+#nav-week-solo-tab.active, #nav-week-solo-tab:hover {
+    background-color: hotpink;
+    color: white;
+}
+
+/* Week duo */
+#nav-week-duo-tab {
+    background-color: transparent;
+    border-color: royalblue !important;
+    color: black;
+}
+#nav-week-duo-tab.active, #nav-week-duo-tab:hover {
+    background-color: royalblue;
+    color: white;
+}
+
+/* All solo */
+#nav-all-solo-tab {
+    background-color: transparent;
+    border-color: lightgreen !important;
+    color: black;
+}
+#nav-all-solo-tab.active, #nav-all-solo-tab:hover {
+    background-color: lightgreen;
+    color: white;
+}
+
+/* All duo */
+#nav-all-duo-tab {
+    background-color: transparent;
+    border-color: rebeccapurple !important;
+    color: black;
+}
+#nav-all-duo-tab.active, #nav-all-duo-tab:hover {
+    background-color: rebeccapurple;
+    color: white;
+}
+
+
 
 /*#aside {*/
 /*    padding: 1.2rem;*/
@@ -88,6 +150,9 @@ main {
 /*}*/
 
 
+/*
+*   BLOG
+*/
 .timeline-with-icons {
     border-left: 1px solid hsl(0, 0%, 90%);
     position: relative;
@@ -123,3 +188,8 @@ main {
     flex-direction: column;
     align-items: center;
 }
+
+
+/*
+*   HIGHSCORES
+*/

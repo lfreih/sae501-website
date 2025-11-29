@@ -1,0 +1,48 @@
+<div class="row">
+    <!-- Tableau de gauche (rangs 1-5) -->
+
+    {% if dataScores %}
+        <div class="col-sm-6">
+            <div class="table-responsive table_scores mx-auto">
+                <table class="table table-borderless text-center mb-0w-100">
+                    <tbody>
+                        {% for score in dataScores|slice(0, 5) %}
+                            <tr class="fw-bold fs-3 content_scores">
+                                <th class="py-0 w-25">{{ loop.index }}</th>
+                                <td class="py-0 w-50">{{ score.player|upper }}</td>
+                                <td class="py-0">{{ score.gain }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tableau de droite (rangs 6-10) -->
+        <div class="col-sm-6">
+            <div class="table-responsive table_scores mx-auto">
+                <table class="table table-borderless text-center mb-0 w-100">
+                    <tbody>
+                    {% if dataScores|length > 5 %}
+                        {% for score in dataScores|slice(5, 5) %}
+                            <tr class="fw-bold fs-3 content_scores">
+                                <th class="py-0 w-25">{{ loop.index + 5 }}</th>
+                                <td class="py-0 w-50">{{ score.player|upper }}</td>
+                                <td class="py-0">{{ score.gain }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+    <table class="table table-borderless text-center mb-0 table_no_score">
+        <tbody>
+            <tr class="fs-4 mx-auto">
+                <td class="text-body-tertiary">Aucun score enregistré</td>
+            </tr>
+        </tbody>
+    </table>
+    {% endif %}
+</div>
