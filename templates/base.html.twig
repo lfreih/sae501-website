@@ -36,7 +36,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Mix & Mess Inc. Game{% endblock %}</title>
+    <title>{% block title %}{% endblock %} | Mix & Mess Inc.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=VT323" rel="stylesheet">
@@ -49,13 +49,22 @@
             --arcade-accent: #ffbe0b;
             --arcade-dark: #1a1a2e;
             --arcade-darker: #0f0f1e;
+            --bs-white: #ffffff;
         }
 
         body {
             background: linear-gradient(135deg, var(--arcade-darker) 0%, #16213e 100%);
             min-height: 100vh;
             padding: 20px;
-            font-family: 'Courier New', monospace;
+            /*font-family: 'Courier New', monospace;*/
+        }
+        h1 {
+            font-family: "VT323", monospace;
+            font-weight: 400;
+            font-size: 3rem;
+            line-height: 1;
+            text-align: center;
+            padding-bottom: 1rem;
         }
 
         /* Conteneur principal de la borne */
@@ -79,12 +88,12 @@
         }
 
         .arcade-title {
-            color: var(--arcade-accent);
+            color: var(--bs-white);
             font-size: 3rem;
             font-weight: bold;
             text-shadow:
-                0 0 10px var(--arcade-accent),
-                0 0 20px var(--arcade-accent),
+                0 0 10px var(--bs-white),
+                0 0 20px var(--bs-white),
                 4px 4px 0 var(--arcade-dark);
             letter-spacing: 4px;
             animation: neon-flicker 3s infinite alternate;
@@ -161,8 +170,9 @@
         .screen-content {
             position: relative;
             z-index: 1;
-            color: #00ff00;
-            text-shadow: 0 0 5px #00ff00;
+            color: white;
+            /*color: #00ff00;*/
+            /*text-shadow: 0 0 5px #00ff00;*/
         }
 
         /* Panneau de contrôle */
@@ -205,6 +215,22 @@
         .btn-green { background: radial-gradient(circle at 30% 30%, #44ff44, #00cc00); }
         .btn-purple { background: linear-gradient(180deg, #ff44ff 0%, #cc00cc 100%); }
 
+        .scores-table {
+            font-family: "VT323", monospace;
+            font-size: 2.8rem;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        .scores-table th {
+            font-weight: 800;
+        }
+        .scores-no-table {
+            height: 17rem;
+            font-family: "VT323", monospace;
+        }
+
+
+
         /* Responsive */
         @media (max-width: 768px) {
             .arcade-top {
@@ -213,7 +239,7 @@
             }
 
             .arcade-title {
-                font-size: 1.5rem;
+                font-size: 2.5rem;
                 letter-spacing: 2px;
             }
 
@@ -266,7 +292,7 @@
 <div class="arcade-machine">
     <!-- Partie haute de la borne -->
     <div class="arcade-top">
-        <h1 class="arcade-title">{% block arcade_title %}Mix & Mess Inc.{% endblock %}</h1>
+        <p class="arcade-title mb-1">{% block arcade_title %}Mix & Mess Inc.{% endblock %}</p>
     </div>
 
     <!-- Écran principal -->
