@@ -1,30 +1,351 @@
+{#<!DOCTYPE html>#}
+{#<html lang="fr">#}
+{#    <head>#}
+{#        <meta charset="UTF-8">#}
+{#        <meta name="viewport" content="width=device-width, initial-scale=1" />#}
+{#        <title>{% block title %}{% endblock %} | Mix & Mess Inc.</title>#}
+{#        <link rel="preconnect" href="https://fonts.googleapis.com">#}
+{#        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>#}
+{#        <link href="https://fonts.googleapis.com/css2?family=VT323" rel="stylesheet">#}
+
+{#        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">#}
+{#        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">#}
+{#        <link rel="icon" href="{{ asset('images/favicon-duck.png') }}">#}
+{#        {% block stylesheets %}#}
+{#        {% endblock %}#}
+
+{#        {% block javascripts %}#}
+{#            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>#}
+
+{#            {% block importmap %}{{ importmap('app') }}{% endblock %}#}
+{#        {% endblock %}#}
+{#    </head>#}
+{#    <body>#}
+{#        <header class="container-fluid position-relative px-0 bg-light">#}
+{#            {% include 'components/_navbar.html.twig' %}#}
+{#        </header>#}
+
+{#        <div class="container">#}
+{#            {% block main %}{% endblock %}#}
+{#        </div>#}
+{#    </body>#}
+{#</html>#}
+
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{% block title %}{% endblock %} | Mix & Mess Inc.</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=VT323" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mix & Mess Inc. Game{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="{{ asset('images/favicon-duck.png') }}">
+    <style>
+        :root {
+            --arcade-primary: #ff006e;
+            --arcade-secondary: #8338ec;
+            --arcade-accent: #ffbe0b;
+            --arcade-dark: #1a1a2e;
+            --arcade-darker: #0f0f1e;
+        }
 
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-        <link rel="icon" href="{{ asset('images/favicon-duck.png') }}">
-        {% block stylesheets %}
-        {% endblock %}
+        body {
+            background: linear-gradient(135deg, var(--arcade-darker) 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+        }
 
-        {% block javascripts %}
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        /* Conteneur principal de la borne */
+        .arcade-machine {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
 
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body class="container-fluid">
-        {% include 'components/_navbar.html.twig' %}
+        /* Partie haute de la borne (marquee) */
+        .arcade-top {
+            background: linear-gradient(180deg, var(--arcade-primary) 0%, var(--arcade-secondary) 100%);
+            border: 8px solid var(--arcade-dark);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+            padding: 30px 20px 20px;
+            text-align: center;
+            box-shadow:
+                inset 0 -10px 20px rgba(0,0,0,0.3),
+                0 5px 15px rgba(0,0,0,0.5);
+        }
 
-        <div class="container">
-            {% block main %}{% endblock %}
+        .arcade-title {
+            color: var(--arcade-accent);
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow:
+                0 0 10px var(--arcade-accent),
+                0 0 20px var(--arcade-accent),
+                4px 4px 0 var(--arcade-dark);
+            letter-spacing: 4px;
+            animation: neon-flicker 3s infinite alternate;
+            font-family: "VT323", monospace;
+            line-height: 1;
+        }
+
+        @keyframes neon-flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Écran principal */
+        .arcade-screen {
+            background: var(--arcade-dark);
+            border: 8px solid var(--arcade-dark);
+            border-top: none;
+            padding: 40px 30px;
+            position: relative;
+            box-shadow:
+                inset 0 0 50px rgba(0,0,0,0.8),
+                0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Effet CRT sur l'écran */
+        .crt-effect {
+            background: #0a0a0a;
+            border: 4px solid #333;
+            border-radius: 10px;
+            padding: 30px;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+        .crt-effect.contained {
+            max-height: 500px;
+            overflow-y: auto !important;
+        }
+
+        .crt-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.03) 0px,
+                transparent 1px,
+                transparent 2px,
+                rgba(0, 255, 0, 0.03) 3px
+            );
+            pointer-events: none;
+            animation: scanlines 10s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        .crt-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+        }
+
+        .screen-content {
+            position: relative;
+            z-index: 1;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        /* Panneau de contrôle */
+        .arcade-controls {
+            background: linear-gradient(180deg, #2d2d44 0%, var(--arcade-darker) 100%);
+            border: 8px solid var(--arcade-dark);
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .arcade-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 5px solid #111;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow:
+                0 8px 0 #111,
+                0 12px 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .arcade-button:active {
+            transform: translateY(4px);
+            box-shadow:
+                0 4px 0 #111,
+                0 8px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-red { background: radial-gradient(circle at 30% 30%, #ff4444, #cc0000); }
+        .btn-blue { background: radial-gradient(circle at 30% 30%, #4444ff, #0000cc); }
+        .btn-yellow { background: radial-gradient(circle at 30% 30%, #ffff44, #cccc00); }
+        .btn-green { background: radial-gradient(circle at 30% 30%, #44ff44, #00cc00); }
+        .btn-purple { background: linear-gradient(180deg, #ff44ff 0%, #cc00cc 100%); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .arcade-top {
+                border-radius: 30px 30px 0 0;
+                padding: 20px 15px 15px;
+            }
+
+            .arcade-title {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+
+            .arcade-screen {
+                padding: 20px 15px;
+            }
+
+            .crt-effect {
+                padding: 20px;
+                min-height: 400px;
+            }
+
+            .arcade-controls {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .arcade-button {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .arcade-top {
+                border-width: 4px;
+            }
+
+            .arcade-screen {
+                border-width: 4px;
+            }
+
+            .arcade-controls {
+                border-width: 4px;
+            }
+
+            .arcade-button {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<div class="arcade-machine">
+    <!-- Partie haute de la borne -->
+    <div class="arcade-top">
+        <h1 class="arcade-title">{% block arcade_title %}Mix & Mess Inc.{% endblock %}</h1>
+    </div>
+
+    <!-- Écran principal -->
+    <div class="arcade-screen">
+        <div class="crt-effect
+            {% if app.request.attributes.get('_route') == 'app_blog' %}contained{% endif %}">
+            <div class="screen-content">
+                {% block body %}
+{#                    <div class="container">#}
+{#                        <h2 style="color: var(--arcade-accent); text-align: center; margin-bottom: 30px;">#}
+{#                            &gt; INSERT COIN &lt;#}
+{#                        </h2>#}
+{#                        <div class="row">#}
+{#                            <div class="col-md-6 mb-3">#}
+{#                                <div class="card bg-dark text-light border-success">#}
+{#                                    <div class="card-body">#}
+{#                                        <h3 class="card-title text-success">&gt; PLAYER 1</h3>#}
+{#                                        <p class="card-text">Score: 10,000</p>#}
+{#                                        <p class="card-text">Level: 5</p>#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                            <div class="col-md-6 mb-3">#}
+{#                                <div class="card bg-dark text-light border-danger">#}
+{#                                    <div class="card-body">#}
+{#                                        <h3 class="card-title text-danger">&gt; PLAYER 2</h3>#}
+{#                                        <p class="card-text">Score: 8,500</p>#}
+{#                                        <p class="card-text">Level: 4</p>#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="text-center mt-4">#}
+{#                            <p style="color: #00ff00; font-size: 1.2rem;">#}
+{#                                _ PRESS START _#}
+{#                            </p>#}
+{#                        </div>#}
+{#                    </div>#}
+                {% endblock %}
+            </div>
         </div>
-    </body>
+    </div>
+
+    <!-- Panneau de contrôle -->
+    <div class="arcade-controls">
+        <a href="{{ path('app_home') }}" class="arcade-button btn-red d-flex justify-content-center align-items-center" title="Home">
+            <img class=""
+                 style="height: 3rem;"
+                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWhvdXNlLWljb24gbHVjaWRlLWhvdXNlIj48cGF0aCBkPSJNMTUgMjF2LThhMSAxIDAgMCAwLTEtMWgtNGExIDEgMCAwIDAtMSAxdjgiLz48cGF0aCBkPSJNMyAxMGEyIDIgMCAwIDEgLjcwOS0xLjUyOGw3LTZhMiAyIDAgMCAxIDIuNTgyIDBsNyA2QTIgMiAwIDAgMSAyMSAxMHY5YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0yeiIvPjwvc3ZnPg=="
+                 alt="Home page of the website">
+        </a>
+        <a href="{{ path('app_blog') }}" class="arcade-button btn-blue d-flex justify-content-center align-items-center" title="Blog">
+            <img class=""
+                 style="height: 3rem;"
+                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNhbGVuZGFyLWljb24gbHVjaWRlLWNhbGVuZGFyIj48cGF0aCBkPSJNOCAydjQiLz48cGF0aCBkPSJNMTYgMnY0Ii8+PHJlY3Qgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB4PSIzIiB5PSI0IiByeD0iMiIvPjxwYXRoIGQ9Ik0zIDEwaDE4Ii8+PC9zdmc+"
+                 alt="Blog">
+        </a>
+        <a href="{{ path('app_scores') }}" class="arcade-button btn-yellow d-flex justify-content-center align-items-center" title="Scores">
+            <img class=""
+                 style="height: 3rem;"
+                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXRyb3BoeS1pY29uIGx1Y2lkZS10cm9waHkiPjxwYXRoIGQ9Ik0xMCAxNC42NnYxLjYyNmEyIDIgMCAwIDEtLjk3NiAxLjY5NkE1IDUgMCAwIDAgNyAyMS45NzgiLz48cGF0aCBkPSJNMTQgMTQuNjZ2MS42MjZhMiAyIDAgMCAwIC45NzYgMS42OTZBNSA1IDAgMCAxIDE3IDIxLjk3OCIvPjxwYXRoIGQ9Ik0xOCA5aDEuNWExIDEgMCAwIDAgMC01SDE4Ii8+PHBhdGggZD0iTTQgMjJoMTYiLz48cGF0aCBkPSJNNiA5YTYgNiAwIDAgMCAxMiAwVjNhMSAxIDAgMCAwLTEtMUg3YTEgMSAwIDAgMC0xIDF6Ii8+PHBhdGggZD0iTTYgOUg0LjVhMSAxIDAgMCAxIDAtNUg2Ii8+PC9zdmc+"
+                 alt="Top 10 of game">
+        </a>
+        <a href="" class="arcade-button btn-green d-flex justify-content-center align-items-center" title="Play">
+            <img class=""
+                 style="height: 3rem;"
+                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWdhbWVwYWQyLWljb24gbHVjaWRlLWdhbWVwYWQtMiI+PGxpbmUgeDE9IjYiIHgyPSIxMCIgeTE9IjExIiB5Mj0iMTEiLz48bGluZSB4MT0iOCIgeDI9IjgiIHkxPSI5IiB5Mj0iMTMiLz48bGluZSB4MT0iMTUiIHgyPSIxNS4wMSIgeTE9IjEyIiB5Mj0iMTIiLz48bGluZSB4MT0iMTgiIHgyPSIxOC4wMSIgeTE9IjEwIiB5Mj0iMTAiLz48cGF0aCBkPSJNMTcuMzIgNUg2LjY4YTQgNCAwIDAgMC0zLjk3OCAzLjU5Yy0uMDA2LjA1Mi0uMDEuMTAxLS4wMTcuMTUyQzIuNjA0IDkuNDE2IDIgMTQuNDU2IDIgMTZhMyAzIDAgMCAwIDMgM2MxIDAgMS41LS41IDItMWwxLjQxNC0xLjQxNEEyIDIgMCAwIDEgOS44MjggMTZoNC4zNDRhMiAyIDAgMCAxIDEuNDE0LjU4NkwxNyAxOGMuNS41IDEgMSAyIDFhMyAzIDAgMCAwIDMtM2MwLTEuNTQ1LS42MDQtNi41ODQtLjY4NS03LjI1OC0uMDA3LS4wNS0uMDExLS4xLS4wMTctLjE1MUE0IDQgMCAwIDAgMTcuMzIgNXoiLz48L3N2Zz4="
+                 alt="Play">
+        </a>
+        <a href="{{ path('app_recipe_new') }}" class="arcade-button btn-purple d-flex justify-content-center align-items-center" title="Create cocktail">
+            <img class=""
+                 style="height: 3rem;"
+                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLW1hcnRpbmktaWNvbiBsdWNpZGUtbWFydGluaSI+PHBhdGggZD0iTTggMjJoOCIvPjxwYXRoIGQ9Ik0xMiAxMXYxMSIvPjxwYXRoIGQ9Im0xOSAzLTcgOC03LThaIi8+PC9zdmc+"
+                 alt="Cocktail creator">
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+</body>
 </html>

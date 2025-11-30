@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ScoresController extends AbstractController
 {
-    #[Route('/scores', name: 'app_records')]
+    #[Route('/scores', name: 'app_scores')]
     public function index(ScoreRepository $scoreRepository): Response
     {
         $weekStart = new \DateTimeImmutable('-7 days');
