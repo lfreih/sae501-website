@@ -1,0 +1,30 @@
+:root {
+    --arcade-primary: #ff006e;
+    --arcade-secondary: #8338ec;
+    --arcade-accent: #ffbe0b;
+    --arcade-dark: #1a1a2e;
+    --arcade-darker: #0f0f1e;
+
+    --color-white: #ffffff;
+    --color1: #ff4444;
+    --color1-subtle: #cc0000;
+    --color2: #4444ff;
+    --color2-subtle: #0000cc;
+    --color3: #ffff44;
+    --color3-subtle: #cccc00;
+    --color4: #44ff44;
+    --color4-subtle: #00cc00;
+    --color5: #cc00cc;
+    --color5-subtle: #cc00cc;
+
+    --color-body: #535397;
+
+    --color-arcade-title: #ff4444;
+    --shadow-arcade-title: #ffffff;
+    --bg-arcade-top: url('../images/background/homebar.png');
+
+    --font-page-title: VT323, monospace;
+
+    --bg-arcade-controls: url('../images/background/homebar.png');
+
+}

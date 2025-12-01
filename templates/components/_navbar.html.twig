@@ -1,131 +1,121 @@
-<header class="container-fluid position-relative">
-    <nav class="navbar navbar-expand-lg">
-        <div class="d-flex justify-content-between align-items-center w-100 d-lg-block">
-            <!-- Logo -->
-            <a href="{{ path('app_home') }}" class="navbar-brand d-flex justify-content-center">
-                {% include 'components/_logo.html.twig' %}
-            </a>
+<nav class="navbar navbar-expand-lg py-1 w-100 position-lg-fixed top-0">
+    <div class="d-flex justify-content-between align-items-center w-100 d-lg-block text-center px-4">
+        <!-- Espace vide pour équilibrer (visible uniquement mobile) -->
+        <div id="equilibre_space" class="d-lg-none"></div>
 
-            <!-- Bouton burger (visible uniquement mobile) -->
-            <button class="navbar-toggler d-lg-none"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarMobile"
-                    aria-controls="navbarMobile"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-        </div>
+        <!-- Logo -->
+        <a href="{{ path('app_home') }}" class="navbar-brand justify-content-center m-0 p-0">
+            {% include 'components/_logo.html.twig' %}
+        </a>
 
-        <!-- Menu mobile (collapse) -->
-        <div class="collapse navbar-collapse d-lg-none" id="navbarMobile"
-            style="position: absolute;
-                top: 4rem;
-                background: white;
-                width: 100%;
-                padding: 0 2rem 1.2rem;">
-            <ul class="navbar-nav flex-column w-100 mt-3 d-lg-none">
-                <li class="nav-item text-center py-2">
-                    <a href="{{ path('app_home') }}"
-                        class="d-flex flex-row gap-2 align-items-center text-decoration-none text-black fs-5
-                            {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
-{#                        <img class="mb-2"#}
-{#                            style="width: 24px; height: 24px;"#}
-{#                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWhvdXNlLWljb24gbHVjaWRlLWhvdXNlIj48cGF0aCBkPSJNMTUgMjF2LThhMSAxIDAgMCAwLTEtMWgtNGExIDEgMCAwIDAtMSAxdjgiLz48cGF0aCBkPSJNMyAxMGEyIDIgMCAwIDEgLjcwOS0xLjUyOGw3LTZhMiAyIDAgMCAxIDIuNTgyIDBsNyA2QTIgMiAwIDAgMSAyMSAxMHY5YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0yeiIvPjwvc3ZnPg=="#}
-{#                            alt="Home">#}
-                        <span>Accueil</span>
-                    </a>
-                </li>
-                <li class="nav-item text-center py-2">
-                    <a href="{{ path('app_blog') }}"
-                        class="d-flex flex-row gap-2 align-items-center text-decoration-none text-black fs-5
-                            {% if app.request.attributes.get('_route') == 'app_blog' %}active{% endif %}">
-                        <span>Blog</span>
-                    </a>
-                </li>
-                <li class="nav-item text-center py-2">
-                    <a href="{{ path('app_records') }}"
-                        class="d-flex flex-row gap-2 align-items-center text-decoration-none text-black fs-5
-                            {% if app.request.attributes.get('_route') == 'app_records' %}active{% endif %}">
-                        <span>Tous les records</span>
-                    </a>
-                </li>
-                <li class="nav-item text-center py-2">
-                    <a href=""
-                        class="d-flex flex-row gap-2 align-items-center text-decoration-none text-black fs-5">
-                        <span>Jouer</span>
-                    </a>
-                </li>
-                <li class="nav-item text-center py-2">
-                    <a href="{{ path('app_recipe_new') }}"
-                        class="d-flex flex-row gap-2 align-items-center text-decoration-none text-black fs-5
-                            {% if app.request.attributes.get('_route') == 'app_recipe_new' %}active{% endif %}">
-                        <span>Créer un cocktail</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
+        <!-- Bouton burger (visible uniquement mobile) -->
+        <button class="navbar-toggler d-lg-none px-3 text-black"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMobile"
+                aria-controls="navbarMobile"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+{#                <span class="navbar-toggler-icon"></span>#}
+            Menu
+        </button>
+    </div>
 
-        <!-- Menu desktop (en bas) -->
-        <div class="d-none d-lg-block position-fixed bottom-0 start-0 end-0 bg-white border-top shadow-sm" style="z-index: 1030;">
-            <ul class="nav justify-content-center py-3">
-                <li class="nav-item mx-3">
-                    <a href="{{ path('app_home') }}"
-                        class="d-flex flex-column align-items-center text-decoration-none text-black
-                            {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
-                        <img class="mb-1"
-                            style="width: 24px; height: 24px;"
-                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWhvdXNlLWljb24gbHVjaWRlLWhvdXNlIj48cGF0aCBkPSJNMTUgMjF2LThhMSAxIDAgMCAwLTEtMWgtNGExIDEgMCAwIDAtMSAxdjgiLz48cGF0aCBkPSJNMyAxMGEyIDIgMCAwIDEgLjcwOS0xLjUyOGw3LTZhMiAyIDAgMCAxIDIuNTgyIDBsNyA2QTIgMiAwIDAgMSAyMSAxMHY5YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0yeiIvPjwvc3ZnPg=="
-                            alt="Home page of the website">
-                        <span class="small">Accueil</span>
-                    </a>
-                </li>
-                <li class="nav-item mx-3">
-                    <a href="{{ path('app_blog') }}"
-                        class="d-flex flex-column align-items-center text-decoration-none text-black
-                            {% if app.request.attributes.get('_route') == 'app_blog' %}active{% endif %}">
-                        <img class="mb-1"
-                            style="width: 24px; height: 24px;"
-                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNhbGVuZGFyLWljb24gbHVjaWRlLWNhbGVuZGFyIj48cGF0aCBkPSJNOCAydjQiLz48cGF0aCBkPSJNMTYgMnY0Ii8+PHJlY3Qgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB4PSIzIiB5PSI0IiByeD0iMiIvPjxwYXRoIGQ9Ik0zIDEwaDE4Ii8+PC9zdmc+"
-                            alt="Blog">
-                        <span class="small">Blog</span>
-                    </a>
-                </li>
-                <li class="nav-item mx-3">
-                    <a href="{{ path('app_records') }}"
-                        class="d-flex flex-column align-items-center text-decoration-none text-black
-                            {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
-                        <img class="mb-1"
-                            style="width: 24px; height: 24px;"
-                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXRyb3BoeS1pY29uIGx1Y2lkZS10cm9waHkiPjxwYXRoIGQ9Ik0xMCAxNC42NnYxLjYyNmEyIDIgMCAwIDEtLjk3NiAxLjY5NkE1IDUgMCAwIDAgNyAyMS45NzgiLz48cGF0aCBkPSJNMTQgMTQuNjZ2MS42MjZhMiAyIDAgMCAwIC45NzYgMS42OTZBNSA1IDAgMCAxIDE3IDIxLjk3OCIvPjxwYXRoIGQ9Ik0xOCA5aDEuNWExIDEgMCAwIDAgMC01SDE4Ii8+PHBhdGggZD0iTTQgMjJoMTYiLz48cGF0aCBkPSJNNiA5YTYgNiAwIDAgMCAxMiAwVjNhMSAxIDAgMCAwLTEtMUg3YTEgMSAwIDAgMC0xIDF6Ii8+PHBhdGggZD0iTTYgOUg0LjVhMSAxIDAgMCAxIDAtNUg2Ii8+PC9zdmc+"
-                            alt="All the records of the game">
-                        <span class="small">Tous les records</span>
-                    </a>
-                </li>
-                <li class="nav-item mx-3">
-                    <a href=""
-                        class="d-flex flex-column align-items-center text-decoration-none text-black
-                            {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
-                        <img class="mb-1"
-                            style="width: 24px; height: 24px;"
-                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWdhbWVwYWQyLWljb24gbHVjaWRlLWdhbWVwYWQtMiI+PGxpbmUgeDE9IjYiIHgyPSIxMCIgeTE9IjExIiB5Mj0iMTEiLz48bGluZSB4MT0iOCIgeDI9IjgiIHkxPSI5IiB5Mj0iMTMiLz48bGluZSB4MT0iMTUiIHgyPSIxNS4wMSIgeTE9IjEyIiB5Mj0iMTIiLz48bGluZSB4MT0iMTgiIHgyPSIxOC4wMSIgeTE9IjEwIiB5Mj0iMTAiLz48cGF0aCBkPSJNMTcuMzIgNUg2LjY4YTQgNCAwIDAgMC0zLjk3OCAzLjU5Yy0uMDA2LjA1Mi0uMDEuMTAxLS4wMTcuMTUyQzIuNjA0IDkuNDE2IDIgMTQuNDU2IDIgMTZhMyAzIDAgMCAwIDMgM2MxIDAgMS41LS41IDItMWwxLjQxNC0xLjQxNEEyIDIgMCAwIDEgOS44MjggMTZoNC4zNDRhMiAyIDAgMCAxIDEuNDE0LjU4NkwxNyAxOGMuNS41IDEgMSAyIDFhMyAzIDAgMCAwIDMtM2MwLTEuNTQ1LS42MDQtNi41ODQtLjY4NS03LjI1OC0uMDA3LS4wNS0uMDExLS4xLS4wMTctLjE1MUE0IDQgMCAwIDAgMTcuMzIgNXoiLz48L3N2Zz4="
-                            alt="Home">
-                        <span class="small">Jouer</span>
-                    </a>
-                </li>
-                <li class="nav-item mx-3">
-                    <a href="{{ path('app_recipe_new') }}"
-                        class="d-flex flex-column align-items-center text-decoration-none text-black
-                            {% if app.request.attributes.get('_route') == 'app_recipe_new' %}active{% endif %}">
-                        <img class="mb-1"
-                            style="width: 24px; height: 24px;"
-                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLW1hcnRpbmktaWNvbiBsdWNpZGUtbWFydGluaSI+PHBhdGggZD0iTTggMjJoOCIvPjxwYXRoIGQ9Ik0xMiAxMXYxMSIvPjxwYXRoIGQ9Im0xOSAzLTcgOC03LThaIi8+PC9zdmc+"
-                            alt="Home">
-                        <span class="small">Créer un cocktail</span>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </nav>
-</header>
+    <!-- Menu mobile (collapse) -->
+    <div class="collapse navbar-collapse d-lg-none position-fixed bg-lg-transparent w-100 pt-4 px-4 pb-5"
+        id="navbarMobile"
+        style="">
+        <ul class="navbar-nav flex-column align-items-center gap-4 w-100 d-lg-none">
+            <li class="nav-item text-center">
+                <a href="{{ path('app_home') }}"
+                    class="text-decoration-none text-black fs-5 px-4 bg-white border rounded d-inline-block
+                        {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
+                    <span>Accueil</span>
+                </a>
+            </li>
+            <li class="nav-item text-center">
+                <a href="{{ path('app_blog') }}"
+                    class="text-decoration-none text-black fs-5 px-4 bg-white border rounded d-inline-block
+                        {% if app.request.attributes.get('_route') == 'app_blog' %}active{% endif %}">
+                    <span>Blog</span>
+                </a>
+            </li>
+            <li class="nav-item text-center">
+                <a href="{{ path('app_scores') }}"
+                    class="text-decoration-none text-black fs-5 px-4 bg-white border rounded d-inline-block
+                        {% if app.request.attributes.get('_route') == 'app_scores' %}active{% endif %}">
+                    <span>Meilleurs scores</span>
+                </a>
+            </li>
+            <li class="nav-item text-center">
+                <a href=""
+                    class="text-decoration-none text-black fs-5 px-4 bg-white border rounded d-inline-block">
+                    <span>Jouer</span>
+                </a>
+            </li>
+            <li class="nav-item text-center">
+                <a href="{{ path('app_recipe_new') }}"
+                    class="text-decoration-none text-black fs-5 px-4 bg-white border rounded d-inline-block
+                        {% if app.request.attributes.get('_route') == 'app_recipe_new' %}active{% endif %}">
+                    <span>Créer un cocktail</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Menu desktop (en bas) -->
+    <div id="navDesktop" class="d-none d-lg-block position-fixed bottom-0 start-0 end-0 bg-white border-top shadow-sm" style="z-index: 1030;">
+        <ul class="nav justify-content-center align-items-center py-3 h-100">
+            <li class="nav-item mx-3">
+                <a href="{{ path('app_home') }}"
+                    class="d-flex flex-column align-items-center text-decoration-none text-black p-3
+                        {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
+                    <img class="mb-1"
+                        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWhvdXNlLWljb24gbHVjaWRlLWhvdXNlIj48cGF0aCBkPSJNMTUgMjF2LThhMSAxIDAgMCAwLTEtMWgtNGExIDEgMCAwIDAtMSAxdjgiLz48cGF0aCBkPSJNMyAxMGEyIDIgMCAwIDEgLjcwOS0xLjUyOGw3LTZhMiAyIDAgMCAxIDIuNTgyIDBsNyA2QTIgMiAwIDAgMSAyMSAxMHY5YTIgMiAwIDAgMS0yIDJINWEyIDIgMCAwIDEtMi0yeiIvPjwvc3ZnPg=="
+                        alt="Home page of the website">
+{#                    <span class="small">Accueil</span>#}
+                </a>
+            </li>
+            <li class="nav-item mx-3">
+                <a href="{{ path('app_blog') }}"
+                    class="d-flex flex-column align-items-center text-decoration-none text-black p-3
+                        {% if app.request.attributes.get('_route') == 'app_blog' %}active{% endif %}">
+                    <img class="mb-1"
+                        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNhbGVuZGFyLWljb24gbHVjaWRlLWNhbGVuZGFyIj48cGF0aCBkPSJNOCAydjQiLz48cGF0aCBkPSJNMTYgMnY0Ii8+PHJlY3Qgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB4PSIzIiB5PSI0IiByeD0iMiIvPjxwYXRoIGQ9Ik0zIDEwaDE4Ii8+PC9zdmc+"
+                        alt="Blog">
+{#                    <span class="small">Blog</span>#}
+                </a>
+            </li>
+            <li class="nav-item mx-3">
+                <a href="{{ path('app_scores') }}"
+                    class="d-flex flex-column align-items-center text-decoration-none text-black p-3
+                        {% if app.request.attributes.get('_route') == 'app_scores' %}active{% endif %}">
+                    <img class="mb-1"
+                        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXRyb3BoeS1pY29uIGx1Y2lkZS10cm9waHkiPjxwYXRoIGQ9Ik0xMCAxNC42NnYxLjYyNmEyIDIgMCAwIDEtLjk3NiAxLjY5NkE1IDUgMCAwIDAgNyAyMS45NzgiLz48cGF0aCBkPSJNMTQgMTQuNjZ2MS42MjZhMiAyIDAgMCAwIC45NzYgMS42OTZBNSA1IDAgMCAxIDE3IDIxLjk3OCIvPjxwYXRoIGQ9Ik0xOCA5aDEuNWExIDEgMCAwIDAgMC01SDE4Ii8+PHBhdGggZD0iTTQgMjJoMTYiLz48cGF0aCBkPSJNNiA5YTYgNiAwIDAgMCAxMiAwVjNhMSAxIDAgMCAwLTEtMUg3YTEgMSAwIDAgMC0xIDF6Ii8+PHBhdGggZD0iTTYgOUg0LjVhMSAxIDAgMCAxIDAtNUg2Ii8+PC9zdmc+"
+                        alt="Top 10 of game">
+{#                    <span class="small">Meilleurs scores</span>#}
+                </a>
+            </li>
+            <li class="nav-item mx-3">
+                <a href=""
+                    class="d-flex flex-column align-items-center text-decoration-none text-black p-3
+                        {% if app.request.attributes.get('_route') == 'app_home' %}active{% endif %}">
+                    <img class="mb-1"
+                        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWdhbWVwYWQyLWljb24gbHVjaWRlLWdhbWVwYWQtMiI+PGxpbmUgeDE9IjYiIHgyPSIxMCIgeTE9IjExIiB5Mj0iMTEiLz48bGluZSB4MT0iOCIgeDI9IjgiIHkxPSI5IiB5Mj0iMTMiLz48bGluZSB4MT0iMTUiIHgyPSIxNS4wMSIgeTE9IjEyIiB5Mj0iMTIiLz48bGluZSB4MT0iMTgiIHgyPSIxOC4wMSIgeTE9IjEwIiB5Mj0iMTAiLz48cGF0aCBkPSJNMTcuMzIgNUg2LjY4YTQgNCAwIDAgMC0zLjk3OCAzLjU5Yy0uMDA2LjA1Mi0uMDEuMTAxLS4wMTcuMTUyQzIuNjA0IDkuNDE2IDIgMTQuNDU2IDIgMTZhMyAzIDAgMCAwIDMgM2MxIDAgMS41LS41IDItMWwxLjQxNC0xLjQxNEEyIDIgMCAwIDEgOS44MjggMTZoNC4zNDRhMiAyIDAgMCAxIDEuNDE0LjU4NkwxNyAxOGMuNS41IDEgMSAyIDFhMyAzIDAgMCAwIDMtM2MwLTEuNTQ1LS42MDQtNi41ODQtLjY4NS03LjI1OC0uMDA3LS4wNS0uMDExLS4xLS4wMTctLjE1MUE0IDQgMCAwIDAgMTcuMzIgNXoiLz48L3N2Zz4="
+                        alt="Home">
+{#                    <span class="small">Jouer</span>#}
+                </a>
+            </li>
+            <li class="nav-item mx-3">
+                <a href="{{ path('app_recipe_new') }}"
+                    class="d-flex flex-column align-items-center text-decoration-none text-black p-3
+                        {% if app.request.attributes.get('_route') == 'app_recipe_new' %}active{% endif %}">
+                    <img class="mb-1"
+                        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLW1hcnRpbmktaWNvbiBsdWNpZGUtbWFydGluaSI+PHBhdGggZD0iTTggMjJoOCIvPjxwYXRoIGQ9Ik0xMiAxMXYxMSIvPjxwYXRoIGQ9Im0xOSAzLTcgOC03LThaIi8+PC9zdmc+"
+                        alt="Cocktail creator">
+{#                    <span class="small">Créer un cocktail</span>#}
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
