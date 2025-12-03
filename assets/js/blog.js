@@ -7,3 +7,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+function toggleCard(header) {
+    const content = header.nextElementSibling;
+    const arrow = header.querySelector('.toggle-arrow');
+
+    content.classList.toggle('open');
+    arrow.classList.toggle('open');
+}
