@@ -6,44 +6,9 @@
 <div class="container p-4">
     <h1>Blog</h1>
 
-{#    <h2 class="mb-4">L'équipe</h2>#}
-    <div class="d-flex justify-content-center">
-        <img src="{{ asset('images/blog/duck_team.png') }}"
-            alt="Canard game dev"
-            style="max-width: 3rem"
-        >
-        <img src="{{ asset('images/blog/duck_team.png') }}"
-            alt="Canard designer"
-            style="max-width: 3rem"
-        >
-        <img src="{{ asset('images/blog/duck_team.png') }}"
-            alt="Canard dev"
-            style="max-width: 3rem"
-        >
-    </div>
-    <section class="row gap-5 mb-4">
-        <div class="col d-flex align-items-center justify-content-center gap-3 border rounded shadow p-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2-icon lucide-gamepad-2"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
-            <div class=" text-center">
-                <p class="mb-1 fw-bold">Margot Marc</p>
-                <small>Game dev</small>
-            </div>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center gap-3 border rounded shadow p-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brush-icon lucide-brush"><path d="m11 10 3 3"/><path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/><path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/></svg>
-            <div class=" text-center">
-                <p class="mb-1 fw-bold">Lucy Feneyrol</p>
-                <small>Graphiste</small>
-            </div>
-        </div>
-        <div class="col d-flex align-items-center justify-content-center gap-3 border rounded shadow p-4">
-            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-icon lucide-code"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
-            <div class=" text-center">
-                <p class="mb-1 fw-bold">Lucie Freihaut</p>
-                <small>Dev fullstack</small>
-            </div>
-        </div>
-    </section>
+    {% include 'blog/team.html.twig' %}
+
+
 
     <!-- Section: Timeline -->
     <section class="py-5 mb-5">
