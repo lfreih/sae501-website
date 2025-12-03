@@ -6,78 +6,19 @@
 <div class="container p-4">
     <h1>Blog</h1>
 
+    <!-- Présentation de l'équipe -->
     {% include 'blog/team.html.twig' %}
 
     <!-- Timeline -->
     <div class="blog-timeline">
-
-        <!-- Entrée 1 -->
-        {% include 'blog/00H_model/content.html.twig' %}
-
-        <!-- Entrée 2 - Exemple -->
-{#        <div class="timeline-entry" data-categories="dev">#}
-{#            <div class="timeline-dot"></div>#}
-
-{#            <div class="entry-header">#}
-{#                <span class="date-display">📅 15/10/25</span>#}
-{#                <span class="hours-display">⏱ 15H</span>#}
-{#            </div>#}
-
-{#            <div class="entry-card" data-category="dev">#}
-{#                <div class="card-header" onclick="toggleCard(this)">#}
-{#                    <div class="card-title">#}
-{#                        <span class="category-icon icon-dev"></span>#}
-{#                        <span>🕹️ Système de recettes</span>#}
-{#                    </div>#}
-{#                    <span class="toggle-arrow">▼</span>#}
-{#                </div>#}
-{#                <div class="card-content">#}
-{#                    <ul>#}
-{#                        <li>Création de la structure de données pour les recettes</li>#}
-{#                        <li>Implémentation du système de génération aléatoire</li>#}
-{#                        <li>Tests unitaires des recettes</li>#}
-{#                    </ul>#}
-{#                </div>#}
-{#            </div>#}
-{#        </div>#}
+        {% for entry in entries %}
+            {% include 'blog/_entry.html.twig' with {'entry': entry} %}
+        {% endfor %}
     </div>
-
 
     <!-- Section: Timeline -->
     <section class="py-5 mb-5">
         <ul class="timeline-with-icons ps-5">
-{#            10H#}
-            <li class="timeline-item mb-5">
-                <span class="timeline-icon">10H</span>
-                <small class="d-inline-flex mb-3 px-2 py-1 fw-semibold text-dark-emphasis bg-dark-subtle border border-dark-subtle rounded-2">
-                    25/09/25
-                </small>
-{#                <h5 class="fw-bold badge text-bg-primary fs-4 bg-opacity-25">25/09/25</h5>#}
-
-                <div class="border rounded shadow ps-2 pe-3 py-4">
-                    <ul>
-                        <li>
-                            Choix du game play : gestion de temps, simulation et puzzle
-                        </li>
-                        <li>
-                            Choix de l'esthétique : jeu en 2D, vu de dessus, pixel art
-                        </li>
-                        <li>
-                            Répartition de rôles
-                        </li>
-                        <li>
-                            Schéma fonctionnel/déroulement d'une partie
-                        </li>
-                        <li>
-                            Test des jeux sur la borne d'arcade
-                        </li>
-                        <li>
-                            Test de jeux de puzzle : livraison de gâteaux, pizzeria, etc.
-                        </li>
-                    </ul>
-                </div>
-            </li>
-
 {#            20H#}
             <li class="timeline-item mb-5">
                 <span class="timeline-icon">20H</span>

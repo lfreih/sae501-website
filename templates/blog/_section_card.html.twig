@@ -1,0 +1,35 @@
+<div class="entry-card" data-category="{{ category }}">
+    <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-title">
+            <span class="category-icon icon-{{ category }}"></span>
+            <span>{{ section.icon }} {{ section.title }}</span>
+        </div>
+        <span class="toggle-arrow">▼</span>
+    </div>
+    <div class="card-content">
+        {% if section.items is defined %}
+            <ul>
+                {% for item in section.items %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if section.text is defined and section.text %}
+            <p>{{ section.text }}</p>
+        {% endif %}
+
+        {% if section.images is defined %}
+            <div class="images-section">
+                <div class="images-grid">
+                    {% for image in section.images %}
+                        <div class="image-item">
+                            <img src="{{ asset(image.path) }}" alt="{{ image.alt }}">
+                            <div class="image-caption">{{ image.alt }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
