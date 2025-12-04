@@ -1,0 +1,36 @@
+date: "15/10/25"
+hours: "30H"
+
+sections:
+    dev:
+        title: "Développement du jeu"
+        items:
+            - UI affichage timer, score et vies terminée, intégration de la typographie choisie pour le jeu
+            - "Fin de partie « Game Over » fonctionnelle: timer, score, vie, joueurs figés, les clients et leurs commandes s’évaporent, Canvas « Game Over » apparaît"
+            - La boucle de jeu est fonctionnelle pour un joueur solo, avec une liste de recettes en dur dans le code.
+            - Quand le jeu est lancé, 3 clients apparaissent avec chacun leur commande d'affichée (commande affichée dans un préfab généré par le code selon la recette aléatoire attribuée).
+            - Le joueur se déplace, sélectionne les ingrédients, la commande en préparation apparaît et se construit au fur et à mesure qu'il ajoute les ingrédients (préfab généré par le code également)
+            - Le joueur livre la commande, marque 1 point (ou perd une vie si la commande est erronée), un nouveau client arrive.
+            - Le joueur peut mettre sa commande en préparation à la poubelle pour la recommencer.
+            - L'UI pour afficher le timer, le score et les vies est commencée.
+        images:
+            -   path: "images/blog/2025-10-15/game.png"
+                alt: Ajout des assets dans Unity
+
+    web:
+        title: "Site web"
+        items:
+            - Création de toutes les entités avec anticipation de futures évolutions
+            - Affichage des highscores dans la page dédiée avec des données de test (factories et fixtures)
+            - Réflexion sur la création d'un cocktail via formulaire + modification des entités en conséquence
+
+            - Réflexion sur la façon de calculer le gain d'une commande en fonction du temps, du niveau de difficulté des cockatils et anticipation de commandes vip
+
+    art:
+        title: "Graphisme"
+        items:
+            - Création des assets des verres, des bouteilles et du premier bar
+            - Création des frames d'animation pour les sprites
+            - Tests des assets dans le jeu pour vérifier leur bonne intégration dans le code
+            - Réflexion sur l'affichage des scores
+            - Réflexion sur l'affichage et les contenus des écrans de démarrage (accueil, choix du nombre de joueurs, choix du bar, tutoriel)
