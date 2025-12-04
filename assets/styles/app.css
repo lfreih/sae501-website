@@ -685,6 +685,7 @@ h1 {
     cursor: pointer;
     transition: all 0.3s;
     aspect-ratio: 4/3;
+    max-height: 350px;
 }
 
 .image-item:hover {

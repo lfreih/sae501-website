@@ -6,7 +6,7 @@ sections:
         title: "Développement du jeu"
         items:
             - UI affichage timer, score et vies terminée, intégration de la typographie choisie pour le jeu
-            -   Fin de partie « Game Over » fonctionnelle: timer, score, vie, joueurs figés, les clients et leurs commandes s’évaporent, Canvas « Game Over » apparaît
+            - "Fin de partie « Game Over » fonctionnelle: timer, score, vie, joueurs figés, les clients et leurs commandes s’évaporent, Canvas « Game Over » apparaît"
             - Ajout d’un timer par commande, avec prefab pour visualiser le chrono qui diminue (barre verte rétrécit et passe au rouge)
             - Amélioration du calcul des scores, basé sur le niveau de difficulté de la commande avec un bonus « speed » selon le temps restant au timer de la commande
             - Premier build réalisé, déployé et testé en local sur Anatidae
@@ -19,11 +19,11 @@ sections:
             - Diverses réflexions en cours pour améliorer le gameplay
             - Créations d’issues sur Github pour le suivi de la todo, des améliorations à implémenter et des bugs à corriger
         images:
-            -   path: "images/blog/25-11-07/issues.png"
+            -   path: "images/blog/2025-11-07/issues.png"
                 alt: GitHub issues à ce jour
-            -   path: "images/blog/25-11-07/menu.png"
+            -   path: "images/blog/2025-11-07/menu.png"
                 alt: Ajout du menu de démarrage
-            -   path: "images/blog/25-11-07/game.png"
+            -   path: "images/blog/2025-11-07/game.png"
                 alt: Aperçu du jeu en pleine partie
 
     web:
@@ -33,9 +33,9 @@ sections:
             - Réflexion et tests pour obtenir un visuel WYSIWYG du cocktail réalisé en utilisant des masques de l’intérieur des différents verres (en cours)
             - Refactorisation du code
         images:
-            -   path: "images/blog/25-11-07/glass_test_mask.png"
+            -   path: "images/blog/2025-11-07/glass_test_mask.png"
                 alt: Test de masques
-            -   path: "images/blog/25-11-07/glass_test_carousel.png"
+            -   path: "images/blog/2025-11-07/glass_test_carousel.png"
                 alt: Test de carrousels
 
     art:
