@@ -1,0 +1,29 @@
+date: "03/10/25"
+hours: "20H"
+
+sections:
+    dev:
+        title: "Développement du jeu"
+        items:
+            - "Le projet est créé, paramétré et sur Git, les fichiers pour la logique complète du jeu sont créés (mode solo/duo, choix du bar, lancement d'une partie, création d'une commande...) et seront complétés/améliorés au fur et à mesure."
+            - "Pour le moment on teste en mode solo uniquement, le barmaid se déplace, le lancement du jeu charge un bar par défaut qui contient les assets du background, clients, music, decorations (seul le background est utilisé et fonctionnel pour le moment)."
+            - "Etape suivante : lancer des commandes avec un chrono et le comptage des points pour pouvoir commencer à tester le jeu"
+
+    web:
+        title: "Site web"
+        items:
+            - "Création du repository GitHub, partagé avec les différents membres de l'équipe"
+            - "Création d'un projet Symfony avec ApiPlatform dans le but de fournir les données à la borne d'arcade"
+            - "Réflexion sur les données nécessaires au jeu et mise en place de la base de données MySQL : structure et format des données"
+            - "Création de la navigation responsive (Bootstrap) et des différentes pages"
+            - "Réflexion sur le design, l'organisation des informations et le contenu du site"
+
+    art:
+        title: "Graphisme"
+        items:
+            - "Les sprites des clients pour chaque bar (3/bar) ont été créés"
+            - "Chaque sprite contient 4 frames d'animation de marche droite et gauche"
+            - "L'animation a été testé pour vérifier la fluidité des mouvements"
+            - "Certains décors ont été créés (tables, verres)"
+            - "Le logo du jeu « Mix'n'Mess » a été réfléchi et commencé"
+            - "Le layout de la scène du bar a été réfléchi"
