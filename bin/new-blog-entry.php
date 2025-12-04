@@ -31,7 +31,7 @@ sections:
         items:
             - Ajoutez votre contenu ici
         images:
-            -   path: "images/blog/fichier.png"
+            -   path: "images/blog/date/fichier.png"
                 alt: Image alternative
 
     web:
@@ -39,7 +39,7 @@ sections:
         items:
             - Ajoutez votre contenu ici
         images:
-            -   path: "images/blog/fichier.png
+            -   path: "images/blog/date/fichier.png
                 alt: Image alternative
 
     art:
@@ -47,7 +47,7 @@ sections:
         items:
             - Ajoutez votre contenu ici
         images:
-            -   path: "images/blog/fichier.png"
+            -   path: "images/blog/date/fichier.png"
                 alt: Image alternative
 YAML;
 

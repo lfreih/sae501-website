@@ -1,27 +1,42 @@
 date: "07/11/25"
-hours: "30H"
+hours: "40H"
 
 sections:
     dev:
         title: "Développement du jeu"
         items:
-            - La boucle de jeu est fonctionnelle pour un joueur solo, avec une liste de recettes en dur dans le code.
-            - Quand le jeu est lancé, 3 clients apparaissent avec chacun leur commande d'affichée (commande affichée dans un préfab généré par le code selon la recette aléatoire attribuée).
-            - Le joueur se déplace, sélectionne les ingrédients, la commande en préparation apparaît et se construit au fur et à mesure qu'il ajoute les ingrédients (préfab généré par le code également)
-            - Le joueur livre la commande, marque 1 point (ou perd une vie si la commande est erronée), un nouveau client arrive.
-            - Le joueur peut mettre sa commande en préparation à la poubelle pour la recommencer.
-            - L'UI pour afficher le timer, le score et les vies est commencée.
+            - UI affichage timer, score et vies terminée, intégration de la typographie choisie pour le jeu
+            -   Fin de partie « Game Over » fonctionnelle: timer, score, vie, joueurs figés, les clients et leurs commandes s’évaporent, Canvas « Game Over » apparaît
+            - Ajout d’un timer par commande, avec prefab pour visualiser le chrono qui diminue (barre verte rétrécit et passe au rouge)
+            - Amélioration du calcul des scores, basé sur le niveau de difficulté de la commande avec un bonus « speed » selon le temps restant au timer de la commande
+            - Premier build réalisé, déployé et testé en local sur Anatidae
+            - Intégration de l’input pour rentrer les scores sur Anatidae
+            - Début de la rédaction de la documentation (readme) du projet
+            - Ajout du menu démarrer pour afficher les highscores, choisir le bar et le mode de jeu (solo/duo) et lancer une partie. WIP, permet de choisir le bar et lancer une partie, en mode solo uniquement.
+            - Début de l’intégration du mode duo (WIP)
+            - Ajout des assets des ingrédients (couleurs et toppings)
+            - Création et intégration d’un fichier json pour la liste des recettes par défaut, amélioration de la logique d’initialisation de la liste des recettes en prévision de l’appel API
+            - Diverses réflexions en cours pour améliorer le gameplay
+            - Créations d’issues sur Github pour le suivi de la todo, des améliorations à implémenter et des bugs à corriger
         images:
-            -   path: "images/blog/15-10-25_game.png"
-                alt: Ajout des premiers assets dans Unity
+            -   path: "images/blog/25-11-07/issues.png"
+                alt: GitHub issues à ce jour
+            -   path: "images/blog/25-11-07/menu.png"
+                alt: Ajout du menu de démarrage
+            -   path: "images/blog/25-11-07/game.png"
+                alt: Aperçu du jeu en pleine partie
 
     web:
         title: "Site web"
         items:
-            - Création de toutes les entités avec anticipation de futures évolutions
-            - Affichage des highscores dans la page dédiée avec des données de test (factories et fixtures)
-            - Réflexion sur la création d'un cocktail via formulaire + modification des entités en conséquence
-            - + Réflexion sur la façon de calculer le gain d'une commande en fonction du temps, du niveau de difficulté des cockatils et anticipation de commandes vip
+            - Intégration des assets de verre et de topping pour les différents carrousels
+            - Réflexion et tests pour obtenir un visuel WYSIWYG du cocktail réalisé en utilisant des masques de l’intérieur des différents verres (en cours)
+            - Refactorisation du code
+        images:
+            -   path: "images/blog/25-11-07/glass_test_mask.png"
+                alt: Test de masques
+            -   path: "images/blog/25-11-07/glass_test_carousel.png"
+                alt: Test de carrousels
 
     art:
         title: "Graphisme"
