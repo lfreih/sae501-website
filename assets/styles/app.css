@@ -567,25 +567,53 @@ h1 {
     color: var(--color-white);
 }
 
+/* Wrapper de l'icône avec la couleur de catégorie */
+.category-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.category-icon-wrapper.icon-dev {
+    color: var(--color1); /* Rouge pour dev */
+}
+
+.category-icon-wrapper.icon-web {
+    color: var(--color2); /* Cyan pour web */
+}
+
+.category-icon-wrapper.icon-art {
+    color: var(--color3); /* Jaune pour art */
+}
+
 .category-icon {
     width: 24px;
     height: 24px;
-    display: inline-block;
-    box-shadow: 0 0 10px currentColor;
+    /*display: inline-block;*/
+    /*box-shadow: 0 0 10px currentColor;*/
+    filter: drop-shadow(0 0 8px currentColor);
+    transition: all 0.3s;
+}
+/* Animation au survol de la card */
+.card-header:hover .category-icon {
+    filter: drop-shadow(0 0 12px currentColor);
+    transform: scale(1.1);
 }
 
-.icon-dev {
-    background: var(--color1);
-    color: var(--color1);
-}
-.icon-web {
-    background: var(--color2);
-    color: var(--color2);
-}
-.icon-art {
-    background: var(--color3);
-    color: var(--color3);
-}
+/*.icon-dev {*/
+/*    background: var(--color1);*/
+/*    color: var(--color1);*/
+/*}*/
+/*.icon-web {*/
+/*    background: var(--color2);*/
+/*    color: var(--color2);*/
+/*}*/
+/*.icon-art {*/
+/*    background: var(--color3);*/
+/*    color: var(--color3);*/
+/*}*/
 
 .toggle-arrow {
     font-size: 1.2rem;

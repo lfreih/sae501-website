@@ -2,9 +2,8 @@ date: "25/09/25"
 hours: "10H"
 
 sections:
-    dev:
+    other:
         title: "Brainstorming et benchmark"
-        icon: ""
         items:
             - "Choix du game play : gestion de temps, simulation et puzzle"
             - "Quand le jeu est lancé, 3 clients apparaissent"
