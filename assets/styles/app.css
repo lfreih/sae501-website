@@ -1,8 +1,7 @@
 body {
-    background: linear-gradient(135deg, var(--color-body) 0%, #16213e 100%);
+    background: linear-gradient(135deg, var(--color-body) 0%, var(--color-body-second) 100%);
     min-height: 100vh;
-    padding: 20px;
-    /*font-family: 'Courier New', monospace;*/
+    padding: 1.2rem;;
 }
 h1 {
     font-family: var(--font-page-title);
@@ -29,7 +28,7 @@ h1 {
     border: 8px solid var(--arcade-dark);
     border-bottom: none;
     border-radius: 50% 50% 0 0 / 20% 20% 0 0;
-    padding: 30px 20px 20px;
+    padding: 1.65rem;
     text-align: center;
     box-shadow:
         inset 0 -10px 20px rgba(0,0,0,0.3),
@@ -44,7 +43,7 @@ h1 {
         0 0 10px var(--shadow-arcade-title),
         0 0 20px var(--shadow-arcade-title),
         4px 4px 0 var(--arcade-dark);
-    /*letter-spacing: 4px;*/
+    letter-spacing: 4px;
     animation: neon-flicker 3s infinite alternate;
     font-family: var(--font-page-title);
     line-height: .8;
@@ -60,7 +59,7 @@ h1 {
     background: var(--arcade-dark);
     border: 8px solid var(--arcade-dark);
     border-top: none;
-    padding: 40px 30px;
+    padding: 2.2rem 1.7rem;
     position: relative;
     box-shadow:
         inset 0 0 50px rgba(0,0,0,0.8),
@@ -72,7 +71,6 @@ h1 {
     background: #0a0a0a;
     border: 4px solid #333;
     border-radius: 10px;
-    /*padding: 30px;*/
     min-height: 500px;
     position: relative;
     overflow: hidden;
@@ -85,7 +83,7 @@ h1 {
 
 @keyframes scanlines {
     0% { transform: translateY(0); }
-    100% { transform: translateY(10px); }
+    100% { transform: translateY(.625rem); }
 }
 
 
@@ -93,8 +91,6 @@ h1 {
     position: relative;
     z-index: 1;
     color: var(--color-white);
-    /*color: #00ff00;*/
-    /*text-shadow: 0 0 5px #00ff00;*/
 }
 
 /* Boutons de navigation */
@@ -106,10 +102,10 @@ h1 {
     border: 8px solid var(--arcade-dark);
     border-top: none;
     border-radius: 0 0 20px 20px;
-    padding: 30px;
+    padding: 1.875rem;
     display: flex;
     justify-content: center;
-    gap: 40px;
+    gap: 2.5rem;
     flex-wrap: wrap;
     box-shadow: 0 15px 30px rgba(0,0,0,0.5);
 }
@@ -118,8 +114,8 @@ h1 {
 }
 
 .arcade-button {
-    width: 80px;
-    height: 80px;
+    width: 5rem;
+    height: 5rem;
     border-radius: 50%;
     border: 5px solid #111;
     cursor: pointer;
@@ -162,38 +158,37 @@ h1 {
 @media (max-width: 768px) {
     .arcade-top {
         border-radius: 30px 30px 0 0;
-        padding: 20px 15px 15px;
+        padding: 1.25rem .9rem;
     }
 
     .arcade-title {
         font-size: 2.5rem;
-        /*letter-spacing: 2px;*/
+        letter-spacing: 2px;
     }
 
     .arcade-screen {
-        padding: 20px 15px;
+        padding: 1.25rem .9rem;
     }
 
     .crt-effect {
-        /*padding: 20px;*/
         min-height: 400px;
     }
 
     .arcade-controls {
-        padding: 20px;
-        gap: 20px;
+        padding: 1.25rem;
+        gap: 1.25rem;
     }
 
     .arcade-button {
-        width: 60px;
-        height: 60px;
+        width: 3.75rem;
+        height: 3.75rem;
     }
 
     .blog-timeline {
-        padding-left: 30px;
+        padding-left: 1.85rem;
     }
     .timeline-dot {
-        left: -24px;
+        left: -1.5rem;
     }
     .images-grid {
         grid-template-columns: 1fr;
@@ -202,7 +197,7 @@ h1 {
 
 @media (max-width: 480px) {
     body {
-        padding: 10px;
+        padding: .62rem;
     }
 
     .arcade-top {
@@ -218,8 +213,8 @@ h1 {
     }
 
     .arcade-button {
-        width: 50px;
-        height: 50px;
+        width: 3.12rem;
+        height: 3.12rem;
     }
 }
 
@@ -300,18 +295,18 @@ h1 {
 
 /* Styles spécifiques pour chaque carte */
 .card-info-game {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-    border: 0.125rem solid rgba(102, 126, 234, 0.4) !important;
+    background: #1a1a2e;
+    border: 0.125rem solid var(--color-arcade-title) !important;
 }
 
 .card-info-design {
-    background: linear-gradient(135deg, rgba(240, 147, 251, 0.2) 0%, rgba(245, 87, 108, 0.2) 100%);
-    border: 0.125rem solid rgba(240, 147, 251, 0.4) !important;
+    background: #1a1a2e;
+    border: 0.125rem solid var(--color-arcade-title) !important;
 }
 
 .card-info-dev {
-    background: linear-gradient(135deg, rgba(79, 172, 254, 0.2) 0%, rgba(0, 242, 254, 0.2) 100%);
-    border: 0.125rem solid rgba(79, 172, 254, 0.4) !important;
+    background: #1a1a2e;
+    border: 0.125rem solid var(--color-arcade-title) !important;
 }
 
 /* Badge métier sur la carte retournée */
@@ -450,13 +445,13 @@ h1 {
 /* TIMELINE STYLE ARCADE */
 .blog-timeline {
     position: relative;
-    padding-left: 40px;
+    padding-left: 2.5rem;
 }
 
 .blog-timeline::before {
     content: '';
     position: absolute;
-    left: 12px;
+    left: .75rem;
     top: 0;
     bottom: 0;
     width: 4px;
@@ -471,7 +466,7 @@ h1 {
 }
 
 .timeline-entry {
-    margin-bottom: 40px;
+    margin-bottom: 2.5rem;
     position: relative;
     animation: slideIn 0.4s ease;
 }
@@ -479,7 +474,7 @@ h1 {
 @keyframes slideIn {
     from {
         opacity: 0;
-        transform: translateX(-20px);
+        transform: translateX(-1.25rem);
     }
     to {
         opacity: 1;
@@ -489,10 +484,10 @@ h1 {
 
 .timeline-dot {
     position: absolute;
-    left: -32px;
-    top: 15px;
-    width: 16px;
-    height: 16px;
+    left: -2.1rem;
+    top: .95rem;
+    width: 1rem;
+    height: 1rem;
     background: var(--color-arcade-title);
     box-shadow:
             0 0 15px var(--color-arcade-title),
@@ -503,8 +498,8 @@ h1 {
 .entry-header {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
+    gap: .95rem;
+    margin-bottom: .95rem;
     flex-wrap: wrap;
 }
 
@@ -512,7 +507,7 @@ h1 {
     background: #1a1a2e;
     border: 2px solid var(--color-arcade-title);
     color: var(--color-arcade-title);
-    padding: 6px 15px;
+    padding: .375rem .95rem;
     font-size: 0.9rem;
     font-weight: bold;
     box-shadow: 0 0 10px rgba(0,255,136,0.3);
@@ -522,7 +517,7 @@ h1 {
     background: var(--color1);
     border: 2px solid var(--color1-subtle);
     color: white;
-    padding: 6px 15px;
+    padding: .375rem .95rem;
     font-size: 0.9rem;
     font-weight: bold;
     box-shadow: 0 0 10px rgba(255,107,107,0.5);
@@ -532,7 +527,7 @@ h1 {
 .entry-card {
     background: #16162a;
     border: 3px solid #2a2a4a;
-    margin-bottom: 15px;
+    margin-bottom: .95rem;
     transition: all 0.3s;
     position: relative;
     overflow: hidden;
@@ -544,7 +539,7 @@ h1 {
 }
 
 .card-header {
-    padding: 15px 20px;
+    padding: .95rem 1.25rem;
     background: rgba(26,26,46,0.8);
     border-bottom: 2px solid #2a2a4a;
     display: flex;
@@ -561,7 +556,7 @@ h1 {
 .card-title {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: .75rem;
     font-weight: bold;
     font-size: 1.1rem;
     color: var(--color-white);
@@ -572,8 +567,8 @@ h1 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
 }
 
 .category-icon-wrapper.icon-dev {
@@ -589,8 +584,8 @@ h1 {
 }
 
 .category-icon {
-    width: 24px;
-    height: 24px;
+    width: 1.5rem;
+    height: 1.5rem;
     /*display: inline-block;*/
     /*box-shadow: 0 0 10px currentColor;*/
     filter: drop-shadow(0 0 8px currentColor);
@@ -601,19 +596,6 @@ h1 {
     filter: drop-shadow(0 0 12px currentColor);
     transform: scale(1.1);
 }
-
-/*.icon-dev {*/
-/*    background: var(--color1);*/
-/*    color: var(--color1);*/
-/*}*/
-/*.icon-web {*/
-/*    background: var(--color2);*/
-/*    color: var(--color2);*/
-/*}*/
-/*.icon-art {*/
-/*    background: var(--color3);*/
-/*    color: var(--color3);*/
-/*}*/
 
 .toggle-arrow {
     font-size: 1.2rem;
@@ -629,12 +611,12 @@ h1 {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.4s ease;
-    padding: 0 20px;
+    padding: 0 1.25rem;
 }
 
 .card-content.open {
     max-height: 1500px;
-    padding: 20px;
+    padding: 1.25rem;
 }
 
 .card-content ul {
@@ -644,7 +626,7 @@ h1 {
 }
 
 .card-content li {
-    padding: 8px 0 8px 25px;
+    padding: .5rem 0 .5rem 1.563rem;
     position: relative;
     color: rgba(255,255,255,0.9);
     line-height: 1.5;
@@ -662,20 +644,20 @@ h1 {
 .card-content p {
     color: rgba(255,255,255,0.8);
     line-height: 1.6;
-    margin: 10px 0;
+    margin: .625rem 0;
 }
 
 /* GALERIE D'IMAGES */
 .images-section {
-    margin-top: 20px;
-    padding-top: 20px;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
     border-top: 2px solid #2a2a4a;
 }
 
 .images-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 15px;
+    gap: .95rem;
 }
 
 .image-item {
@@ -685,7 +667,7 @@ h1 {
     cursor: pointer;
     transition: all 0.3s;
     aspect-ratio: 4/3;
-    max-height: 350px;
+    max-height: 22rem;
 }
 
 .image-item:hover {
@@ -707,7 +689,7 @@ h1 {
     right: 0;
     background: rgba(0,0,0,0.9);
     color: var(--color-arcade-title);
-    padding: 10px;
+    padding: .625rem;
     font-size: 0.85rem;
     transform: translateY(100%);
     transition: transform 0.3s;
