@@ -29,26 +29,26 @@ sections:
     dev:
         title: "Développement du jeu"
         items:
-            - "Ajoutez votre contenu ici"
+            - Ajoutez votre contenu ici
         images:
-            - path: "images/blog/fichier.png"
-                alt: "Image alternative"
+            -   path: "images/blog/fichier.png"
+                alt: Image alternative
 
     web:
         title: "Site web"
         items:
-            - "Ajoutez votre contenu ici"
+            - Ajoutez votre contenu ici
         images:
-            - path: "images/blog/fichier.png"
-                alt: "Image alternative"
+            -   path: "images/blog/fichier.png
+                alt: Image alternative
 
     art:
         title: "Graphisme"
         items:
-            - "Ajoutez votre contenu ici"
+            - Ajoutez votre contenu ici
         images:
-            - path: "images/blog/fichier.png"
-                alt: "Image alternative"
+            -   path: "images/blog/fichier.png"
+                alt: Image alternative
 YAML;
 
 $filepath = "templates/blog/entries/$filename.yaml";
