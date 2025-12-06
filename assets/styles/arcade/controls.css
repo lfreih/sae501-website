@@ -1,0 +1,72 @@
+:root {
+    --arcade-controls-bg-img: url('../../images/background/homebar.png');
+}
+
+/* Boutons de navigation */
+.arcade-controls {
+    background: var(--arcade-controls-bg-img) no-repeat;
+    background-size: cover;
+    background-position-y: -26rem;
+    border: 8px solid var(--arcade-dark);
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    padding: 1.875rem;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    box-shadow: 0 15px 30px var(--arcade-controls-shadow-color);
+}
+.arcade-controls img {
+    height: 3rem;
+}
+
+.arcade-button {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    border: 5px solid var(--arcade-btn-border-color);
+    cursor: pointer;
+    transition: all 0.1s;
+    box-shadow:
+        0 8px 0 var(--arcade-btn-shadow1-color),
+        0 12px 20px var(--arcade-btn-shadow2-color);
+    position: relative;
+}
+.arcade-button:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 4px 0 var(--arcade-btn-shadow1-color),
+        0 8px 15px var(--arcade-btn-shadow2-color);
+}
+
+.btn-color1 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn1-color), var(--arcade-btn1-color-subtle)); }
+.btn-color2 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn2-color), var(--arcade-btn2-color-subtle)); }
+.btn-color3 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn3-color), var(--arcade-btn3-color-subtle)); }
+.btn-color4 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn4-color), var(--arcade-btn4-color-subtle)); }
+.btn-color5 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn5-color), var(--arcade-btn5-color-subtle)); }
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .arcade-controls {
+        padding: 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .arcade-button {
+        width: 3.75rem;
+        height: 3.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .arcade-controls {
+        border-width: 4px;
+    }
+
+    .arcade-button {
+        width: 3.12rem;
+        height: 3.12rem;
+    }
+}
