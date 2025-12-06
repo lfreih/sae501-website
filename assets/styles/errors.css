@@ -1,0 +1,284 @@
+:root {
+    --error-body-font: VT323, monospace;
+    --error-body-bg-color1: #535397;
+    --error-body-bg-color2: #16213e;
+    --error-body-before-bg-color: rgba(0, 0, 0, 0.15);
+
+    --arcade-container-bg-color: #0a0a0a;
+    --arcade-container-border-color: #333;
+    --arcade-container-shadow-color1: rgba(0,0,0,0.8);
+    --arcade-container-shadow-color2: rgba(0,0,0,0.5);
+    --arcade-container-shadow-color3: rgba(0,255,136,0.1);
+    --arcade-top-bg-color: #0f0f23;
+    --arcade-top-shadow-color1: rgba(0,0,0,0.3);
+    --arcade-top-shadow-color2: rgba(0,0,0,0.5);
+
+    --error-code-color: #ff4444;
+    --error-code-shadow-color1: #ff4444;
+    --error-code-shadow-color2: rgba(0,0,0,0.5);
+
+    --error-title-color: #00ff88;
+    --error-title-shadow-color1: #00ff88;
+    --error-title-shadow-color2: rgba(0,0,0,0.5);
+
+    --error-screen-bg-color: #0a0a0a;
+    --error-screen-border-color: #00ff88;
+    --error-screen-shadow-color1: rgba(0,255,136,0.1);
+    --error-screen-shadow-color2: rgba(0,255,136,0.3);
+    --error-screen-before-bg-color: rgba(255,255,255,0.1);
+
+    --error-message-color: #ffffff;
+    --error-message-shadow-color: rgba(255,255,255,0.5);
+
+    --arcade-controls-bg-color: rgba(0,0,0,0.3);
+    --arcade-controls-shadow-color: rgba(0,0,0,0.5);
+    --arcade-btn-bg-color: #ff4444;
+    --arcade-btn-border-color: #111;
+    --arcade-btn-color: white;
+    --arcade-btn-shadow-color1: #cc0000;
+    --arcade-btn-shadow-color2: rgba(0,0,0,0.5);
+    --arcade-btn-shadow-color3-hover: rgba(255,68,68,0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--error-body-font);
+    background: linear-gradient(135deg, var(--error-body-bg-color1) 0%, var(--error-body-bg-color2) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    position: relative;
+}
+
+/* Effet scanlines comme un écran CRT */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        var(--error-body-before-bg-color) 0px,
+        var(--error-body-before-bg-color) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Effet de grain */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.arcade-container {
+    background: var(--arcade-container-bg-color);
+    border: 8px solid var(--arcade-container-border-color);
+    border-radius: 20px;
+    box-shadow:
+        inset 0 0 50px var(--arcade-container-shadow-color1),
+        0 10px 30px var(--arcade-container-shadow-color2),
+        0 0 100px var(--arcade-container-shadow-color3);
+    padding: 2.5rem;
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+}
+
+.arcade-top {
+    background: var(--arcade-top-bg-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.875rem;
+    box-shadow:
+        0 -5px 20px var(--arcade-top-shadow-color1),
+        0 5px 20px var(--arcade-top-shadow-color2);
+}
+
+.error-code {
+    font-size: 7.5rem;
+    font-weight: 900;
+    color: var(--error-code-color);
+    text-align: center;
+    line-height: 1;
+    margin-bottom: .625rem;
+    text-shadow:
+        0 0 10px var(--error-code-shadow-color1),
+        0 0 20px var(--error-code-shadow-color1),
+        0 0 30px var(--error-code-shadow-color1),
+        3px 3px 0 var(--error-code-shadow-color2);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        text-shadow:
+            0 0 10px var(--error-code-shadow-color1),
+            0 0 20px var(--error-code-shadow-color1),
+            0 0 30px var(--error-code-shadow-color1),
+            3px 3px 0 var(--error-code-shadow-color2);
+    }
+    50% {
+        text-shadow:
+            0 0 20px var(--error-code-shadow-color1),
+            0 0 30px var(--error-code-shadow-color1),
+            0 0 40px var(--error-code-shadow-color1),
+            3px 3px 0 var(--error-code-shadow-color2);
+    }
+}
+
+.error-title {
+    font-size: 3rem;
+    color: var(--error-title-color);
+    text-align: center;
+    margin-bottom: 1.875rem;
+    text-shadow:
+        0 0 10px var(--error-title-shadow-color1),
+        0 0 20px var(--error-title-shadow-color1),
+        2px 2px 0 var(--error-title-shadow-color2);
+    letter-spacing: 4px;
+}
+
+.error-screen {
+    background: var(--error-screen-bg-color);
+    border: 4px solid var(--error-screen-border-color);
+    border-radius: 8px;
+    padding: 1.875rem;
+    margin-bottom: 1.875rem;
+    box-shadow:
+        inset 0 0 30px var(--error-screen-shadow-color1),
+        0 0 20px var(--error-screen-shadow-color2);
+    position: relative;
+}
+
+/* Effet de reflet sur l'écran */
+.error-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        var(--error-screen-before-bg-color) 0%,
+        transparent 50%
+    );
+    pointer-events: none;
+    border-radius: 4px;
+}
+
+.error-message {
+    font-size: 1.75rem;
+    color: var(--error-message-color);
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+    text-shadow: 0 0 5px var(--error-message-shadow-color);
+}
+
+.arcade-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background: var(--arcade-controls-bg-color);
+    border-radius: 10px;
+    box-shadow: inset 0 5px 15px var(--arcade-controls-shadow-color);
+}
+
+.arcade-btn {
+    display: inline-block;
+    padding: .945rem 2.5rem;
+    font-size: 2rem;
+    font-family: var(--error-body-font);
+    background: var(--arcade-btn-bg-color);
+    color: var(--arcade-btn-color);
+    text-decoration: none;
+    border-radius: 50px;
+    border: 4px solid var(--arcade-btn-border-color);
+    box-shadow:
+        0 6px 0 var(--arcade-btn-shadow-color1),
+        0 8px 15px var(--arcade-btn-shadow-color2);
+    transition: all 0.1s;
+    text-shadow: 2px 2px 0 var(--arcade-btn-shadow-color2);
+    position: relative;
+    overflow: hidden;
+}
+
+.arcade-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 var(--arcade-btn-shadow-color1),
+        0 10px 20px var(--arcade-btn-shadow-color2),
+        0 0 20px var(--arcade-btn-shadow-color3-hover);
+}
+
+.arcade-btn:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 var(--arcade-btn-shadow-color1),
+        0 4px 10px var(--arcade-btn-shadow-color2);
+}
+
+.lock-icon {
+    text-align: center;
+    font-size: 5rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Animation de démarrage */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.arcade-container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .error-code {
+        font-size: 5rem;
+    }
+
+    .error-title {
+        font-size: 2rem;
+    }
+
+    .error-message,
+    .error-details strong,
+    .api-info strong {
+        font-size: 1.5rem;
+    }
+
+    .arcade-btn {
+        font-size: 1.75rem;
+        padding: .75rem 1.875rem;
+    }
+}
