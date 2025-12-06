@@ -48,6 +48,14 @@
 
     /* BLOG */
     /* team */
+    --duck-avatar-filter-color: rgba(255,255,255,0.3);
+    --badge-card-game-bg-color1: #667eea;
+    --badge-card-game-bg-color2: #764ba2;
+    --badge-card-design-bg-color1: #f093fb;
+    --badge-card-design-bg-color2: #f5576c;
+    --badge-card-web-bg-color1: #4facfe;
+    --badge-card-web-bg-color2: #00f2fe;
+
     --card-bg-color: #1a1a2e;
     --card-game-border-color: #00ff88;
     --card-design-border-color: #00ff88;

@@ -179,6 +179,18 @@
     animation: badgeFloat 3s ease-in-out infinite;
 }
 
+#role-badge-game, #role-badge-card-game {
+    background: linear-gradient(135deg, var(--badge-card-game-bg-color1) 0%, var(--badge-card-game-bg-color2) 100%);
+}
+
+#role-badge-design, #role-badge-card-design {
+    background: linear-gradient(135deg, var(--badge-card-design-bg-color1) 0%, var(--badge-card-design-bg-color2) 100%);
+}
+
+#role-badge-web, #role-badge-card-web {
+    background: linear-gradient(135deg, var(--badge-card-web-bg-color1) 0%, var(--badge-card-web-bg-color2) 100%);
+}
+
 @keyframes badgeFloat {
     0%, 100% {
         transform: translateY(0);
@@ -191,6 +203,8 @@
 /* Effet hover sur le canard */
 .duck-avatar {
     transition: transform 0.3s ease;
+    width: 8rem;
+    filter: drop-shadow(3px 3px 8px var(--duck-avatar-filter-color));
 }
 
 .duck-card:hover .duck-avatar {
