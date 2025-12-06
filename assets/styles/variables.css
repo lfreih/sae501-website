@@ -94,7 +94,10 @@
 
     /* HIGHSCORES */
     --scores-data-font: VT323, monospace;
-    /*--scores-btn-bg-color: ;*/
+    --scores-tab-bg-color-active: #ff6b6b;
+    --scores-tab-border-color-active: #cc5555;
+    --scores-tab-color: #00ff88;
+    --scores-tab-color-hover: #ff6b6b;
 
 
 }
