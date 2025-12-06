@@ -27,16 +27,16 @@
     --arcade-btn-border-color: #111;
     --arcade-btn-shadow1-color: #111;
     --arcade-btn-shadow2-color: rgba(0,0,0,0.5);
-    --arcade-btn-color1: #ff4444;
-    --arcade-btn-color1-subtle: #cc0000;
-    --arcade-btn-color2: #4444ff;
-    --arcade-btn-color2-subtle: #0000cc;
-    --arcade-btn-color3: #ffff44;
-    --arcade-btn-color3-subtle: #cccc00;
-    --arcade-btn-color4: #44ff44;
-    --arcade-btn-color4-subtle: #00cc00;
-    --arcade-btn-color5: #cc00cc;
-    --arcade-btn-color5-subtle: #cc00cc;
+    --arcade-btn1-color: #ff4444;
+    --arcade-btn1-color-subtle: #cc0000;
+    --arcade-btn2-color: #4444ff;
+    --arcade-btn2-color-subtle: #0000cc;
+    --arcade-btn3-color: #ffff44;
+    --arcade-btn3-color-subtle: #cccc00;
+    --arcade-btn4-color: #44ff44;
+    --arcade-btn4-color-subtle: #00cc00;
+    --arcade-btn5-color: #cc00cc;
+    --arcade-btn5-color-subtle: #cc00cc;
 
 
     /* SCREEN */

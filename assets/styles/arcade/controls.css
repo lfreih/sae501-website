@@ -40,11 +40,11 @@
         0 8px 15px var(--arcade-btn-shadow2-color);
 }
 
-.btn-color1 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn-color1), var(--arcade-btn-color1-subtle)); }
-.btn-color2 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn-color2), var(--arcade-btn-color2-subtle)); }
-.btn-color3 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn-color3), var(--arcade-btn-color3-subtle)); }
-.btn-color4 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn-color4), var(--arcade-btn-color4-subtle)); }
-.btn-color5 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn-color5), var(--arcade-btn-color5-subtle)); }
+.btn-color1 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn1-color), var(--arcade-btn1-color-subtle)); }
+.btn-color2 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn2-color), var(--arcade-btn2-color-subtle)); }
+.btn-color3 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn3-color), var(--arcade-btn3-color-subtle)); }
+.btn-color4 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn4-color), var(--arcade-btn4-color-subtle)); }
+.btn-color5 { background: radial-gradient(circle at 30% 30%, var(--arcade-btn5-color), var(--arcade-btn5-color-subtle)); }
 
 
 /* Responsive */
