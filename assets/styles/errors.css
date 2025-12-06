@@ -1,0 +1,302 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'VT323', monospace;
+    background: linear-gradient(135deg, #535397 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* Effet scanlines comme un écran CRT */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15) 0px,
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Effet de grain */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.arcade-container {
+    background: #0a0a0a;
+    border: 8px solid #333;
+    border-radius: 20px 20px;
+    box-shadow:
+        inset 0 0 50px rgba(0,0,0,0.8),
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 100px rgba(0,255,136,0.1);
+    padding: 40px;
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    animation: flicker 0.15s infinite alternate;
+}
+
+.arcade-top {
+    background: #0f0f23;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow:
+        0 -5px 20px rgba(0,0,0,0.3),
+        0 5px 20px rgba(0,0,0,0.5);
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: 900;
+    color: #ff4444;
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 10px;
+    text-shadow:
+        0 0 10px #ff4444,
+        0 0 20px #ff4444,
+        0 0 30px #ff4444,
+        3px 3px 0 rgba(0,0,0,0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        text-shadow:
+            0 0 10px #ff4444,
+            0 0 20px #ff4444,
+            0 0 30px #ff4444,
+            3px 3px 0 rgba(0,0,0,0.5);
+    }
+    50% {
+        text-shadow:
+            0 0 20px #ff4444,
+            0 0 30px #ff4444,
+            0 0 40px #ff4444,
+            3px 3px 0 rgba(0,0,0,0.5);
+    }
+}
+
+.error-title {
+    font-size: 48px;
+    color: #00ff88;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow:
+        0 0 10px #00ff88,
+        0 0 20px #00ff88,
+        2px 2px 0 rgba(0,0,0,0.5);
+    letter-spacing: 4px;
+    animation: blink 1.5s infinite;
+}
+
+.error-screen {
+    background: #0a0a0a;
+    border: 4px solid #00ff88;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow:
+        inset 0 0 30px rgba(0,255,136,0.1),
+        0 0 20px rgba(0,255,136,0.3);
+    position: relative;
+}
+
+/* Effet de reflet sur l'écran */
+.error-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.1) 0%,
+        transparent 50%
+    );
+    pointer-events: none;
+    border-radius: 4px;
+}
+
+.error-message {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.error-details {
+    background: rgba(255,107,107,0.1);
+    border-left: 4px solid #ff6b6b;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.error-details strong {
+    color: #ff6b6b;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 24px;
+    text-shadow: 0 0 5px rgba(255,107,107,0.5);
+}
+
+.error-details code {
+    background: rgba(0,0,0,0.5);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: 'VT323', monospace;
+    color: #00ff88;
+    font-size: 22px;
+    display: inline-block;
+    border: 1px solid #00ff88;
+    text-shadow: 0 0 5px rgba(0,255,136,0.5);
+}
+
+.api-info {
+    background: rgba(0,255,136,0.05);
+    border: 2px solid #00ff88;
+    padding: 20px;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.api-info strong {
+    color: #00ff88;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 24px;
+    text-shadow: 0 0 5px rgba(0,255,136,0.5);
+}
+
+.api-info p {
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.arcade-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    box-shadow: inset 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.arcade-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 32px;
+    font-family: 'VT323', monospace;
+    background: #ff4444;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 4px solid #111;
+    box-shadow:
+        0 6px 0 #cc0000,
+        0 8px 15px rgba(0,0,0,0.5);
+    transition: all 0.1s;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.arcade-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 #cc0000,
+        0 10px 20px rgba(0,0,0,0.5),
+        0 0 20px rgba(255,68,68,0.5);
+}
+
+.arcade-btn:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 #cc0000,
+        0 4px 10px rgba(0,0,0,0.5);
+}
+
+.lock-icon {
+    text-align: center;
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: shake 2s infinite;
+}
+
+/*@keyframes shake {*/
+/*    0%, 100% { transform: rotate(0deg); }*/
+/*    10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }*/
+/*    20%, 40%, 60%, 80% { transform: rotate(5deg); }*/
+/*}*/
+
+/* Animation de démarrage */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.arcade-container {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .error-code {
+        font-size: 80px;
+    }
+
+    .error-title {
+        font-size: 32px;
+    }
+
+    .error-message,
+    .error-details strong,
+    .api-info strong {
+        font-size: 24px;
+    }
+
+    .arcade-btn {
+        font-size: 28px;
+        padding: 12px 30px;
+    }
+}
