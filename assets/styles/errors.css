@@ -1,3 +1,45 @@
+:root {
+    --error-body-font: VT323, monospace;
+    --error-body-bg-color1: #535397;
+    --error-body-bg-color2: #16213e;
+    --error-body-before-bg-color: rgba(0, 0, 0, 0.15);
+
+    --arcade-container-bg-color: #0a0a0a;
+    --arcade-container-border-color: #333;
+    --arcade-container-shadow-color1: rgba(0,0,0,0.8);
+    --arcade-container-shadow-color2: rgba(0,0,0,0.5);
+    --arcade-container-shadow-color3: rgba(0,255,136,0.1);
+    --arcade-top-bg-color: #0f0f23;
+    --arcade-top-shadow-color1: rgba(0,0,0,0.3);
+    --arcade-top-shadow-color2: rgba(0,0,0,0.5);
+
+    --error-code-color: #ff4444;
+    --error-code-shadow-color1: #ff4444;
+    --error-code-shadow-color2: rgba(0,0,0,0.5);
+
+    --error-title-color: #00ff88;
+    --error-title-shadow-color1: #00ff88;
+    --error-title-shadow-color2: rgba(0,0,0,0.5);
+
+    --error-screen-bg-color: #0a0a0a;
+    --error-screen-border-color: #00ff88;
+    --error-screen-shadow-color1: rgba(0,255,136,0.1);
+    --error-screen-shadow-color2: rgba(0,255,136,0.3);
+    --error-screen-before-bg-color: rgba(255,255,255,0.1);
+
+    --error-message-color: #ffffff;
+    --error-message-shadow-color: rgba(255,255,255,0.5);
+
+    --arcade-controls-bg-color: rgba(0,0,0,0.3);
+    --arcade-controls-shadow-color: rgba(0,0,0,0.5);
+    --arcade-btn-bg-color: #ff4444;
+    --arcade-btn-border-color: #111;
+    --arcade-btn-color: white;
+    --arcade-btn-shadow-color1: #cc0000;
+    --arcade-btn-shadow-color2: rgba(0,0,0,0.5);
+    --arcade-btn-shadow-color3-hover: rgba(255,68,68,0.5);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,13 +47,13 @@
 }
 
 body {
-    font-family: 'VT323', monospace;
-    background: linear-gradient(135deg, #535397 0%, #16213e 100%);
+    font-family: var(--error-body-font);
+    background: linear-gradient(135deg, var(--error-body-bg-color1) 0%, var(--error-body-bg-color2) 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 1.25rem;
     position: relative;
 }
 
@@ -25,8 +67,8 @@ body::before {
     height: 100%;
     background: repeating-linear-gradient(
         0deg,
-        rgba(0, 0, 0, 0.15) 0px,
-        rgba(0, 0, 0, 0.15) 1px,
+        var(--error-body-before-bg-color) 0px,
+        var(--error-body-before-bg-color) 1px,
         transparent 1px,
         transparent 2px
     );
@@ -49,84 +91,82 @@ body::after {
 }
 
 .arcade-container {
-    background: #0a0a0a;
-    border: 8px solid #333;
-    border-radius: 20px 20px;
+    background: var(--arcade-container-bg-color);
+    border: 8px solid var(--arcade-container-border-color);
+    border-radius: 20px;
     box-shadow:
-        inset 0 0 50px rgba(0,0,0,0.8),
-        0 10px 30px rgba(0,0,0,0.5),
-        0 0 100px rgba(0,255,136,0.1);
-    padding: 40px;
+        inset 0 0 50px var(--arcade-container-shadow-color1),
+        0 10px 30px var(--arcade-container-shadow-color2),
+        0 0 100px var(--arcade-container-shadow-color3);
+    padding: 2.5rem;
     max-width: 800px;
     width: 100%;
     position: relative;
-    animation: flicker 0.15s infinite alternate;
 }
 
 .arcade-top {
-    background: #0f0f23;
+    background: var(--arcade-top-bg-color);
     border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 30px;
+    padding: 1.25rem;
+    margin-bottom: 1.875rem;
     box-shadow:
-        0 -5px 20px rgba(0,0,0,0.3),
-        0 5px 20px rgba(0,0,0,0.5);
+        0 -5px 20px var(--arcade-top-shadow-color1),
+        0 5px 20px var(--arcade-top-shadow-color2);
 }
 
 .error-code {
-    font-size: 120px;
+    font-size: 7.5rem;
     font-weight: 900;
-    color: #ff4444;
+    color: var(--error-code-color);
     text-align: center;
     line-height: 1;
-    margin-bottom: 10px;
+    margin-bottom: .625rem;
     text-shadow:
-        0 0 10px #ff4444,
-        0 0 20px #ff4444,
-        0 0 30px #ff4444,
-        3px 3px 0 rgba(0,0,0,0.5);
+        0 0 10px var(--error-code-shadow-color1),
+        0 0 20px var(--error-code-shadow-color1),
+        0 0 30px var(--error-code-shadow-color1),
+        3px 3px 0 var(--error-code-shadow-color2);
     animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
     0%, 100% {
         text-shadow:
-            0 0 10px #ff4444,
-            0 0 20px #ff4444,
-            0 0 30px #ff4444,
-            3px 3px 0 rgba(0,0,0,0.5);
+            0 0 10px var(--error-code-shadow-color1),
+            0 0 20px var(--error-code-shadow-color1),
+            0 0 30px var(--error-code-shadow-color1),
+            3px 3px 0 var(--error-code-shadow-color2);
     }
     50% {
         text-shadow:
-            0 0 20px #ff4444,
-            0 0 30px #ff4444,
-            0 0 40px #ff4444,
-            3px 3px 0 rgba(0,0,0,0.5);
+            0 0 20px var(--error-code-shadow-color1),
+            0 0 30px var(--error-code-shadow-color1),
+            0 0 40px var(--error-code-shadow-color1),
+            3px 3px 0 var(--error-code-shadow-color2);
     }
 }
 
 .error-title {
-    font-size: 48px;
-    color: #00ff88;
+    font-size: 3rem;
+    color: var(--error-title-color);
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 1.875rem;
     text-shadow:
-        0 0 10px #00ff88,
-        0 0 20px #00ff88,
-        2px 2px 0 rgba(0,0,0,0.5);
+        0 0 10px var(--error-title-shadow-color1),
+        0 0 20px var(--error-title-shadow-color1),
+        2px 2px 0 var(--error-title-shadow-color2);
     letter-spacing: 4px;
-    animation: blink 1.5s infinite;
 }
 
 .error-screen {
-    background: #0a0a0a;
-    border: 4px solid #00ff88;
+    background: var(--error-screen-bg-color);
+    border: 4px solid var(--error-screen-border-color);
     border-radius: 8px;
-    padding: 30px;
-    margin-bottom: 30px;
+    padding: 1.875rem;
+    margin-bottom: 1.875rem;
     box-shadow:
-        inset 0 0 30px rgba(0,255,136,0.1),
-        0 0 20px rgba(0,255,136,0.3);
+        inset 0 0 30px var(--error-screen-shadow-color1),
+        0 0 20px var(--error-screen-shadow-color2);
     position: relative;
 }
 
@@ -140,7 +180,7 @@ body::after {
     height: 100%;
     background: linear-gradient(
         180deg,
-        rgba(255,255,255,0.1) 0%,
+        var(--error-screen-before-bg-color) 0%,
         transparent 50%
     );
     pointer-events: none;
@@ -148,89 +188,38 @@ body::after {
 }
 
 .error-message {
-    font-size: 28px;
-    color: #ffffff;
-    margin-bottom: 20px;
+    font-size: 1.75rem;
+    color: var(--error-message-color);
+    margin-bottom: 1.25rem;
     line-height: 1.4;
-    text-shadow: 0 0 5px rgba(255,255,255,0.5);
-}
-
-.error-details {
-    background: rgba(255,107,107,0.1);
-    border-left: 4px solid #ff6b6b;
-    padding: 20px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-}
-
-.error-details strong {
-    color: #ff6b6b;
-    display: block;
-    margin-bottom: 10px;
-    font-size: 24px;
-    text-shadow: 0 0 5px rgba(255,107,107,0.5);
-}
-
-.error-details code {
-    background: rgba(0,0,0,0.5);
-    padding: 8px 12px;
-    border-radius: 4px;
-    font-family: 'VT323', monospace;
-    color: #00ff88;
-    font-size: 22px;
-    display: inline-block;
-    border: 1px solid #00ff88;
-    text-shadow: 0 0 5px rgba(0,255,136,0.5);
-}
-
-.api-info {
-    background: rgba(0,255,136,0.05);
-    border: 2px solid #00ff88;
-    padding: 20px;
-    border-radius: 4px;
-    margin-top: 20px;
-}
-
-.api-info strong {
-    color: #00ff88;
-    display: block;
-    margin-bottom: 10px;
-    font-size: 24px;
-    text-shadow: 0 0 5px rgba(0,255,136,0.5);
-}
-
-.api-info p {
-    color: #ffffff;
-    font-size: 22px;
-    line-height: 1.6;
-    margin-top: 10px;
+    text-shadow: 0 0 5px var(--error-message-shadow-color);
 }
 
 .arcade-controls {
     display: flex;
     justify-content: center;
-    gap: 20px;
-    padding: 20px;
-    background: rgba(0,0,0,0.3);
+    gap: 1.25rem;
+    padding: 1.25rem;
+    background: var(--arcade-controls-bg-color);
     border-radius: 10px;
-    box-shadow: inset 0 5px 15px rgba(0,0,0,0.5);
+    box-shadow: inset 0 5px 15px var(--arcade-controls-shadow-color);
 }
 
 .arcade-btn {
     display: inline-block;
-    padding: 15px 40px;
-    font-size: 32px;
-    font-family: 'VT323', monospace;
-    background: #ff4444;
-    color: white;
+    padding: .945rem 2.5rem;
+    font-size: 2rem;
+    font-family: var(--error-body-font);
+    background: var(--arcade-btn-bg-color);
+    color: var(--arcade-btn-color);
     text-decoration: none;
     border-radius: 50px;
-    border: 4px solid #111;
+    border: 4px solid var(--arcade-btn-border-color);
     box-shadow:
-        0 6px 0 #cc0000,
-        0 8px 15px rgba(0,0,0,0.5);
+        0 6px 0 var(--arcade-btn-shadow-color1),
+        0 8px 15px var(--arcade-btn-shadow-color2);
     transition: all 0.1s;
-    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+    text-shadow: 2px 2px 0 var(--arcade-btn-shadow-color2);
     position: relative;
     overflow: hidden;
 }
@@ -238,30 +227,23 @@ body::after {
 .arcade-btn:hover {
     transform: translateY(-2px);
     box-shadow:
-        0 8px 0 #cc0000,
-        0 10px 20px rgba(0,0,0,0.5),
-        0 0 20px rgba(255,68,68,0.5);
+        0 8px 0 var(--arcade-btn-shadow-color1),
+        0 10px 20px var(--arcade-btn-shadow-color2),
+        0 0 20px var(--arcade-btn-shadow-color3-hover);
 }
 
 .arcade-btn:active {
     transform: translateY(4px);
     box-shadow:
-        0 2px 0 #cc0000,
-        0 4px 10px rgba(0,0,0,0.5);
+        0 2px 0 var(--arcade-btn-shadow-color1),
+        0 4px 10px var(--arcade-btn-shadow-color2);
 }
 
 .lock-icon {
     text-align: center;
-    font-size: 80px;
-    margin-bottom: 20px;
-    animation: shake 2s infinite;
+    font-size: 5rem;
+    margin-bottom: 1.25rem;
 }
-
-/*@keyframes shake {*/
-/*    0%, 100% { transform: rotate(0deg); }*/
-/*    10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }*/
-/*    20%, 40%, 60%, 80% { transform: rotate(5deg); }*/
-/*}*/
 
 /* Animation de démarrage */
 @keyframes fadeIn {
@@ -282,21 +264,21 @@ body::after {
 /* Responsive */
 @media (max-width: 768px) {
     .error-code {
-        font-size: 80px;
+        font-size: 5rem;
     }
 
     .error-title {
-        font-size: 32px;
+        font-size: 2rem;
     }
 
     .error-message,
     .error-details strong,
     .api-info strong {
-        font-size: 24px;
+        font-size: 1.5rem;
     }
 
     .arcade-btn {
-        font-size: 28px;
-        padding: 12px 30px;
+        font-size: 1.75rem;
+        padding: .75rem 1.875rem;
     }
 }

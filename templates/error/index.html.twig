@@ -1,46 +1,25 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ status_text|default('ERROR') }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('styles/errors.css') }}">
-    <link rel="icon" href="{{ asset('images/favicon-duck.png') }}">
-</head>
-<body>
-<div class="arcade-container">
-    <div class="arcade-top">
-        <div class="error-code">{{ status_code|default('') }}</div>
-        <h1 class="error-title">{{ status_text|upper|default('ERROR') }}</h1>
-    </div>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ status_text|default('ERROR') }}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ asset('styles/errors.css') }}">
+        <link rel="icon" href="{{ asset('images/favicon-duck.png') }}">
+    </head>
+    <body>
+        <div class="arcade-container">
+            <div class="arcade-top">
+                <div class="error-code">{{ status_code|default('') }}</div>
+                <h1 class="error-title">{{ status_text|upper|default('ERROR') }}</h1>
+            </div>
 
-    {#        <div class="error-screen">#}
-    {#            <div class="lock-icon">🔒</div>#}
-
-    {#            <p class="error-message">#}
-    {#                &gt; ERREUR : Authentification requise#}
-    {#            </p>#}
-
-    {#        <div class="error-details">#}
-    {#            <strong>► Détails de l'erreur :</strong>#}
-    {#            <code>{{ message }}</code>#}
-    {#        </div>#}
-
-    {#        <div class="api-info">#}
-    {#            <strong>► Comment utiliser l'API :</strong>#}
-    {#            <p>#}
-    {#                Ajoutez le header HTTP suivant à votre requête :<br>#}
-    {#                <code>X-API-KEY: votre_clé_api</code>#}
-    {#            </p>#}
-    {#        </div>#}
-    {#        </div>#}
-
-    <div class="arcade-controls">
-        <a href="/" class="arcade-btn">◄ RETOUR</a>
-    </div>
-</div>
-</body>
+            <div class="arcade-controls">
+                <a href="/" class="arcade-btn">◄ RETOUR</a>
+            </div>
+        </div>
+    </body>
 </html>
