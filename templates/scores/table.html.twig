@@ -1,0 +1,51 @@
+<div class="row">
+    <!-- Tableau de gauche (rangs 1-5) -->
+    {% if dataScores %}
+        <div class="col-sm-6">
+            <div class="scores-table mx-auto">
+                <table class="table-transparent table-borderless text-center mb-0 w-100">
+                    <tbody>
+                        {% for score in dataScores|slice(0, 5) %}
+                            <tr>
+                                <th class="py-0 w-50">{{ loop.index }}</th>
+                                <td class="py-0">{{ score.player|upper }}</td>
+                                <td class="py-0 w-50">{{ score.gain }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tableau de droite (rangs 6-10) -->
+        <div class="col-sm-6">
+            <div class="scores-table mx-auto">
+                <table class="table-transparent table-borderless text-center mb-0 w-100">
+                    <tbody>
+                    {% if dataScores|length > 5 %}
+                        {% for score in dataScores|slice(5, 5) %}
+                            <tr>
+                                <th class="py-0 w-50">{{ loop.index + 5 }}</th>
+                                <td class="py-0">{{ score.player|upper }}</td>
+                                <td class="py-0 w-50">{{ score.gain }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="col">
+            <div class="scores-no-table mx-auto">
+                <table class="table-transparent table-borderless text-center mb-0 w-100 h-100">
+                    <tbody>
+                        <tr>
+                            <td class="fs-3 text-light">Aucun score enregistré</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+</div>

@@ -1,0 +1,26 @@
+#scores-tabs .nav-link.active, #scores-tabs .nav-link.active:hover {
+    background-color: var(--scores-tab-bg-color-active);
+    border-color: var(--scores-tab-border-color-active) !important;
+    font-weight: 500;
+    color: var(--text-color);
+}
+#scores-tabs .nav-link {
+    color: var(--scores-tab-color);
+}
+#scores-tabs .nav-link:hover {
+    color: var(--scores-tab-color-hover);
+}
+
+.scores-table {
+    font-family: var(--scores-data-font);
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+.scores-table th {
+    font-weight: 800;
+}
+.scores-no-table {
+    height: 17rem;
+    font-family: var(--scores-data-font);
+}

@@ -1,0 +1,13 @@
+date: "25/09/25"
+hours: "10H"
+
+sections:
+    other:
+        title: "Brainstorming et benchmark"
+        items:
+            - "Choix du game play : gestion de temps, simulation et puzzle"
+            - "Quand le jeu est lancé, 3 clients apparaissent"
+            - "Répartition de rôles"
+            - "Schéma fonctionnel/déroulement d'une partie"
+            - "Test des jeux sur la borne d'arcade"
+            - "Test de jeux de puzzle : livraison de gâteaux, pizzeria, etc."

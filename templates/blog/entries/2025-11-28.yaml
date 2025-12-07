@@ -1,0 +1,43 @@
+date: "28/11/25"
+hours: "50H"
+
+sections:
+    dev:
+        title: "Développement du jeu"
+        items:
+            - "Ajout du mode duo: sélection du mode solo ou duo avec le canvas de menu, démarrage de la partie avec un ou deux joueurs selon le choix."
+            - "Révision de l’interaction entre les objets avec lesquels le joueur peut interagir (Client, Ingredient et Trashbin implémentent l’interface IInteractable): le joueur a désormais une liste d’objets iinteractables et sa currentTarget est celui dont il est le plus proche, avec une pondération augmentée pour le client quand la commande est prête"
+            - Ajout visuel sur la currentTarget (pour le moment cercle jaune de faible esthétique, fonctionnel mais à améliorer)
+            - "Jeu testé par des alpha testeurs: réflexion pour améliorer le gameplay en prenant en compte leurs remarques, notamment sur le positionnement des ingrédients sur la scène et l’intérêt du mode duo"
+            - "Amélioration de la scène: réduction de  la taille de l’espace « cuisine », positionnement des ingrédients (verres, bouteilles de couleurs, toppings, poubelle) de façon stratégique, réajustement des assets pour coller au nouveau design du bar."
+            - Débug divers (fluidité UI des menus, déplacement du joueur, fin de partie propre, nettoyage du code, amélioration du code (exemple pour la fin de partie, faire en sorte que les clients sortent de l’écran plutôt que les volatiliser)
+            - "Menu: ajout d’un tutoriel, et menu de gameover propose de retourner au menu du jeu ou de redémarrer une partie, fonctionnel. Ajout des assets de background."
+            - Grosse réflexion et prises de décisions sur les améliorations de gameplay à implémenter, création d’issues Github associées.
+        images:
+            -   path: "images/blog/2025-11-28/game.png"
+                alt: Partie à 2 joueurs
+            -   path: "images/blog/2025-11-28/menu.png"
+                alt: Menu avec les assets
+            -   path: "images/blog/2025-11-28/issues.png"
+                alt: Mise à jour des issues
+
+    web:
+        title: "Site web"
+        items:
+            - Mise en ligne du site final et installation des dépendances
+            - Création d’alias et configuration des redirections pour avoir la bonne url /sae501
+            - Création des appels ApiPlatform personnalisés pour les scores et les recettes
+            - Sécurisation de l’accès à ApiPlatform
+            - "Blog en ligne: responsive avec timeline verticale pour suivre l’avancement du projet de façon claire et visuelle"
+            - Quelques ajustements restent à faire pour accéder à ApiPlatform en production
+            - Remise à niveau de toutes les branches git
+
+    art:
+        title: "Graphisme"
+        items:
+            - Création des écrans de départ (accueil, choix des joueurs, choix du bar)
+            - Réflexion et création du tutoriel + tests de compréhension par des personnes extérieures au projet
+            - Refonte de la disposition du bar pour le rendre plus petit (car certains testeurs ont mentionné que l'espace de jeu était trop grand) et tests d'obstacles pour augmenter la difficulté des déplacements
+        images:
+            -   path: "images/blog/2025-11-28/tutorial.png"
+                alt: Création du tutoriel

@@ -7,28 +7,28 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class RecordsController extends AbstractController
+final class ScoresController extends AbstractController
 {
-    #[Route('/records', name: 'app_records')]
+    #[Route('/scores', name: 'app_scores')]
     public function index(ScoreRepository $scoreRepository): Response
     {
         $weekStart = new \DateTimeImmutable('-7 days');
         $weekStart = $weekStart->setTime(0, 0, 0); // Minuit
 
 
-        $globalRecordsSolo = $scoreRepository->findBy(
+        $allScoresSolo = $scoreRepository->findBy(
             ['type' => 'solo'],
             ['gain' => 'DESC'],
             10
         );
 
-        $globalRecordsDuo = $scoreRepository->findBy(
+        $allScoresDuo = $scoreRepository->findBy(
             ['type' => 'duo'],
             ['gain' => 'DESC'],
             10
         );
 
-        $weeklyRecordsSolo = $scoreRepository->createQueryBuilder('s')
+        $weeklyScoresSolo = $scoreRepository->createQueryBuilder('s')
             ->where('s.type = :mode')
             ->andWhere('s.madeAt >= :weekStart')
             ->setParameter('mode', 'solo')
@@ -38,7 +38,7 @@ final class RecordsController extends AbstractController
             ->getQuery()
             ->getResult();
 
-        $weeklyRecordsDuo = $scoreRepository->createQueryBuilder('s')
+        $weeklyScoresDuo = $scoreRepository->createQueryBuilder('s')
             ->where('s.type = :mode')
             ->andWhere('s.madeAt >= :weekStart')
             ->setParameter('mode', 'duo')
@@ -49,11 +49,11 @@ final class RecordsController extends AbstractController
             ->getResult();
 
 
-        return $this->render('records/index.html.twig', [
-            'globalRecordsSolo' => $globalRecordsSolo,
-            'globalRecordsDuo' => $globalRecordsDuo,
-            'weeklyRecordsSolo' => $weeklyRecordsSolo,
-            'weeklyRecordsDuo' => $weeklyRecordsDuo,
+        return $this->render('scores/index.html.twig', [
+            'allSolo' => $allScoresSolo,
+            'allDuo' => $allScoresDuo,
+            'weeklySolo' => $weeklyScoresSolo,
+            'weeklyDuo' => $weeklyScoresDuo,
         ]);
     }
 

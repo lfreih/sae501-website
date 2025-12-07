@@ -1,0 +1,225 @@
+/* Animation d'arrivée des canards - tous depuis la gauche avec effet sautillant */
+.duck-card-wrapper:nth-child(1) {
+    animation: waddle-in 1.2s ease-out;
+}
+
+.duck-card-wrapper:nth-child(2) {
+    animation: waddle-in 1.2s ease-out 0.3s backwards;
+}
+
+.duck-card-wrapper:nth-child(3) {
+    animation: waddle-in 1.2s ease-out 0.6s backwards;
+}
+
+@keyframes waddle-in {
+    0% {
+        transform: translateX(-18.75rem) translateY(0) rotate(-10deg);
+        opacity: 0;
+    }
+    20% {
+        transform: translateX(-15rem) translateY(-0.9375rem) rotate(-5deg);
+    }
+    40% {
+        transform: translateX(-11.25rem) translateY(0) rotate(0deg);
+    }
+    60% {
+        transform: translateX(-7.5rem) translateY(-0.625rem) rotate(5deg);
+    }
+    80% {
+        transform: translateX(-3.75rem) translateY(0) rotate(-3deg);
+    }
+    90% {
+        transform: translateX(-1.25rem) translateY(-0.3125rem) rotate(2deg);
+    }
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Carte flip */
+.duck-card-wrapper {
+    perspective: 62.5rem;
+    width: 12.625rem;
+    height: 12rem;
+    margin: 1rem;
+}
+
+.duck-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+}
+
+.duck-card-wrapper:hover .duck-card,
+.duck-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.duck-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.duck-face.back {
+    transform: rotateY(180deg);
+}
+
+/* Styles spécifiques pour chaque carte */
+.card-info-game {
+    background: var(--card-bg-color);
+    border: 0.125rem solid var(--card-game-border-color) !important;
+}
+
+.card-info-design {
+    background: var(--card-bg-color);
+    border: 0.125rem solid var(--card-design-border-color) !important;
+}
+
+.card-info-dev {
+    background: var(--card-bg-color);
+    border: 0.125rem solid var(--card-web-border-color) !important;
+}
+
+/* Badge métier sur la carte retournée */
+.role-badge-card {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.25rem 0.75rem var(--card-badge-back-shadow-color);
+    border: 0.125rem solid var(--card-badge-back-border-color);
+    animation: popIn 0.4s ease 0.3s backwards;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animation du nom */
+.card-name {
+    animation: slideInName 0.5s ease 0.4s backwards;
+}
+
+@keyframes slideInName {
+    from {
+        transform: translateY(1rem);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Animation du rôle */
+.card-role {
+    animation: slideInRole 0.5s ease 0.5s backwards;
+}
+
+@keyframes slideInRole {
+    from {
+        transform: translateY(1rem);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Effet brillant sur la carte */
+.card-info {
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes shine {
+    0%, 100% {
+        transform: translateX(-100%) translateY(-100%);
+    }
+    50% {
+        transform: translateX(100%) translateY(100%);
+    }
+}
+
+/* Badge métier - réduit et plus discret */
+.role-badge {
+    position: absolute;
+    bottom: 8%;
+    right: 8%;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.1875rem 0.5rem var(--card-badge-front-shadow-color);
+    border: 0.125rem solid var(--card-badge-front-border-color);
+    animation: badgeFloat 3s ease-in-out infinite;
+}
+
+#role-badge-game, #role-badge-card-game {
+    background: linear-gradient(135deg, var(--badge-card-game-bg-color1) 0%, var(--badge-card-game-bg-color2) 100%);
+}
+
+#role-badge-design, #role-badge-card-design {
+    background: linear-gradient(135deg, var(--badge-card-design-bg-color1) 0%, var(--badge-card-design-bg-color2) 100%);
+}
+
+#role-badge-web, #role-badge-card-web {
+    background: linear-gradient(135deg, var(--badge-card-web-bg-color1) 0%, var(--badge-card-web-bg-color2) 100%);
+}
+
+@keyframes badgeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-0.5rem);
+    }
+}
+
+/* Effet hover sur le canard */
+.duck-avatar {
+    transition: transform 0.3s ease;
+    width: 8rem;
+    filter: drop-shadow(3px 3px 8px var(--duck-avatar-filter-color));
+}
+
+.duck-card:hover .duck-avatar {
+    transform: scale(1.05);
+}
+
+/* Click effect */
+.duck-card.flipped {
+    transform: rotateY(180deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .duck-card-wrapper {
+        width: 100%;
+        max-width: 15.625rem;
+    }
+}

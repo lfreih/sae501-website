@@ -1,0 +1,137 @@
+<div class="container my-2">
+    <!-- En-tête -->
+{#    <div class="text-center mb-5">#}
+{#        <h2 class="mb-4 text-white">Notre Équipe</h2>#}
+{#        <p class="text-white-50">Cliquez sur les canards pour découvrir l'équipe !</p>#}
+{#    </div>#}
+
+    <!-- Les 3 canards cliquables -->
+    <div class="d-flex justify-content-center align-items-center flex-wrap">
+
+        <!-- Canard 1 - Game Dev -->
+        <div class="duck-card-wrapper">
+            <div class="duck-card">
+                <!-- Face avant : Canard + Icône -->
+                <div class="duck-face front">
+                    <div class="position-relative d-inline-block">
+                        <img src="{{ asset('images/blog/duck_team.png') }}"
+                             alt="Canard game dev"
+                             class="duck-avatar"
+                        >
+                        <!-- Badge métier -->
+                        <div id="role-badge-game" class="role-badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="6" x2="10" y1="11" y2="11"/>
+                                <line x1="8" x2="8" y1="9" y2="13"/>
+                                <line x1="15" x2="15.01" y1="12" y2="12"/>
+                                <line x1="18" x2="18.01" y1="10" y2="10"/>
+                                <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Face arrière : Infos -->
+                <div class="duck-face back">
+                    <div class="card border-0 text-white h-100 card-info card-info-game">
+                        <div class="card-body text-center p-3 d-flex flex-column justify-content-center align-items-center position-relative">
+                            <!-- Badge métier en haut -->
+                            <div id="role-badge-card-game" class="role-badge-card mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="6" x2="10" y1="11" y2="11"/>
+                                    <line x1="8" x2="8" y1="9" y2="13"/>
+                                    <line x1="15" x2="15.01" y1="12" y2="12"/>
+                                    <line x1="18" x2="18.01" y1="10" y2="10"/>
+                                    <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-1 card-name">Margot Marc</h5>
+                            <p class="text-white-50 small mb-0 card-role">Game Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canard 2 - Graphiste -->
+        <div class="duck-card-wrapper">
+            <div class="duck-card">
+                <!-- Face avant : Canard + Icône -->
+                <div class="duck-face front">
+                    <div class="position-relative d-inline-block">
+                        <img src="{{ asset('images/blog/duck_team.png') }}"
+                             alt="Canard designer"
+                             class="duck-avatar"
+                        >
+                        <!-- Badge métier -->
+                        <div id="role-badge-design" class="role-badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m11 10 3 3"/>
+                                <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/>
+                                <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Face arrière : Infos -->
+                <div class="duck-face back">
+                    <div class="card border-0 text-white h-100 card-info card-info-design">
+                        <div class="card-body text-center p-3 d-flex flex-column justify-content-center align-items-center position-relative">
+                            <!-- Badge métier en haut -->
+                            <div id="role-badge-card-design" class="role-badge-card mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m11 10 3 3"/>
+                                    <path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z"/>
+                                    <path d="M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031"/>
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-1 card-name">Lucy Feneyrol</h5>
+                            <p class="text-white-50 small mb-0 card-role">Graphiste</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canard 3 - Dev Fullstack -->
+        <div class="duck-card-wrapper">
+            <div class="duck-card">
+                <!-- Face avant : Canard + Icône -->
+                <div class="duck-face front">
+                    <div class="position-relative d-inline-block">
+                        <img src="{{ asset('images/blog/duck_team.png') }}"
+                             alt="Canard dev"
+                             class="duck-avatar"
+                        >
+                        <!-- Badge métier -->
+                        <div id="role-badge-web" class="role-badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m16 18 6-6-6-6"/>
+                                <path d="m8 6-6 6 6 6"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Face arrière : Infos -->
+                <div class="duck-face back">
+                    <div class="card border-0 text-white h-100 card-info card-info-dev">
+                        <div class="card-body text-center p-3 d-flex flex-column justify-content-center align-items-center position-relative">
+                            <!-- Badge métier en haut -->
+                            <div id="role-badge-card-web" class="role-badge-card mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m16 18 6-6-6-6"/>
+                                    <path d="m8 6-6 6 6 6"/>
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-1 card-name">Lucie Freihaut</h5>
+                            <p class="text-white-50 small mb-0 card-role">Dev Fullstack</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
