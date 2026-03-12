@@ -4,6 +4,7 @@
     --body-bg-color: #535397;
     --body-bg-second-color: #16213e;
     --title-page-font: VT323, monospace;
+    --text-color-dark: #131313;
 
     --game-color: #ff6b6b;
     --game-color-subtle: #cc5555;
@@ -14,8 +15,8 @@
 
 
     /* BORNE ARCADE */
-    --arcade-title-color: #00ff88;
-    --arcade-shadow-color: #00ff88;
+    --arcade-title-color: #ffe231;
+    --arcade-shadow-color: #ffe231;
     --arcade-title-font: VT323, monospace;
     /*--arcade-top-bg-img: url('../images/background/homebar.png');*/
     --arcade-top-shadow1-color: rgba(0,0,0,0.3);
@@ -57,55 +58,55 @@
     --badge-card-web-bg-color2: #00f2fe;
 
     --card-bg-color: #1a1a2e;
-    --card-game-border-color: #00ff88;
-    --card-design-border-color: #00ff88;
-    --card-web-border-color: #00ff88;
-    --card-badge-back-border-color: rgba(255,255,255,0.9);
+    --card-game-border-color: #ffe231;
+    --card-design-border-color: #ffe231;
+    --card-web-border-color: #ffe231;
+    --card-badge-back-border-color: rgba(107, 233, 255, 0.6);
     --card-badge-back-shadow-color: rgba(0,0,0,0.4);
-    --card-badge-front-border-color: rgba(255,255,255,0.8);
+    --card-badge-front-border-color: rgba(107, 233, 255, 0.5);
     --card-badge-front-shadow-color: rgba(0,0,0,0.3);
 
     /* timeline header */
-    --timeline-bg-color: #00ff88;
-    --timeline-dot-color: #00ff88;
-    --timeline-dot-shadow1-color: #00ff88;
+    --timeline-bg-color: #ffe231;
+    --timeline-dot-color: #ffe231;
+    --timeline-dot-shadow1-color: #ffe231;
     --timeline-dot-shadow2-color: rgba(0,0,0,0.5);
     --timeline-dot-border-color: #0a0a0a;
-    --timeline-date-color: #00ff88;
-    --timeline-date-border-color: #00ff88;
+    --timeline-date-color: #ffe231;
+    --timeline-date-border-color: #ffe231;
     --timeline-date-bg-color: #1a1a2e;
-    --timeline-date-shadow-color: rgba(0,255,136,0.3);
-    --timeline-hours-bg-color: #ff6b6b;
-    --timeline-hours-border-color: #cc5555;
-    --timeline-hours-shadow-color: rgba(255,107,107,0.5);
+    --timeline-date-shadow-color: rgba(255, 213, 0, 0.3);
+    --timeline-hours-bg-color: #4ad0ff;
+    --timeline-hours-border-color: #45a3c5;
+    --timeline-hours-shadow-color: rgba(107, 233, 255, 0.5);
 
     /* entry */
     --timeline-card-bg-color: #16162a;
     --timeline-card-border-color: #2a2a4a;
-    --timeline-card-border-color-hover: #00ff88;
-    --timeline-card-shadow-color-hover: rgba(0,255,136,0.2);
+    --timeline-card-border-color-hover: #ffe231;
+    --timeline-card-shadow-color-hover: rgba(255, 213, 0, 0.2);
     --timeline-card-header-bg-color: rgba(26,26,46,0.8);
     --timeline-card-header-bg-color-hover: rgba(26,26,46,1);
     --timeline-card-header-border-color: #2a2a4a;
 
-    --timeline-toggle-color: #00ff88;
-    --timeline-card-dot-color: #00ff88;
-    --timeline-card-dot-shadow-color: #00ff88;
+    --timeline-toggle-color: #ffe231;
+    --timeline-card-dot-color: #ffe231;
+    --timeline-card-dot-shadow-color: #ffe231;
 
     --timeline-img-section-border-color: #2a2a4a;
-    --timeline-img-border-color: #00ff88;
-    --timeline-img-shadow-color: #00ff88;
-    --timeline-img-caption-color: #00ff88;
-    --timeline-img-caption-shadow-color: #00ff88;
+    --timeline-img-border-color: #ffe231;
+    --timeline-img-shadow-color: #ffe231;
+    --timeline-img-caption-color: #ffe231;
+    --timeline-img-caption-shadow-color: #ffe231;
     --timeline-img-caption-bg-color: rgba(0,0,0,0.9);
 
 
     /* HIGHSCORES */
     --scores-data-font: VT323, monospace;
-    --scores-tab-bg-color-active: #ff6b6b;
-    --scores-tab-border-color-active: #cc5555;
-    --scores-tab-color: #00ff88;
-    --scores-tab-color-hover: #ff6b6b;
+    --scores-tab-bg-color-active: #4ad0ff;
+    --scores-tab-border-color-active: #5BAECCFF;
+    --scores-tab-color: #ffe231;
+    --scores-tab-color-hover: #4ad0ff;
 
     /* HOME */
     --video-container-bg-color: #000;

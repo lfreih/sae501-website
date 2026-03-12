@@ -2,7 +2,7 @@
     background-color: var(--scores-tab-bg-color-active);
     border-color: var(--scores-tab-border-color-active) !important;
     font-weight: 500;
-    color: var(--text-color);
+    color: var(--text-color-dark);
 }
 #scores-tabs .nav-link {
     color: var(--scores-tab-color);
