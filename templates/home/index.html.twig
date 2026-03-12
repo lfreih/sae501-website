@@ -4,9 +4,155 @@
 
 {% block body %}
 <div class="container p-4">
-    <h1>Accueil</h1>
 
+    <section id="present-section" class="pb-5 mb-4">
+        <div class="text-center mb-4">
+            <h1 class="fw-semibold text-uppercase pb-0">
+                Le concept
+            </h1>
 
+            <h2 id="game-baseline" class="h3 mb-2">Secouez, servez, encaissez !</h2>
+        </div>
+
+        <div class="row align-items-center g-5 px-4">
+            <div class="col-lg-6">
+                <p class="lead text-light shadow-sm">
+                    Dans <span class="font h2 game-highlight text-info fw-bold">Mix & Mess Inc.</span>, le calme n'existe pas. Vous incarnez l'élite de la mixologie dans une course effrénée contre la montre.
+                </p>
+                <p class="text-secondary">
+                    Votre mission est simple : <strong>Servez un maximum de clients</strong> avant la fin du chrono. Empilez les ingrédients dans le bon ordre pour compléter les cocktails. Chaque cocktail réussi fait grimper votre score, chaque seconde perdue vous rapproche du chaos.
+                </p>
+                <div id="game-quote" class="mt-4 p-3 border-start bg-dark bg-opacity-50 italic">
+                    <i class="opacity-75">"Empilez vite, servez bien, remportez gros !"</i>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <div class="position-relative d-inline-block w-100 shadow-lg" style="max-width: 37.5rem;">
+                    <div class="position-absolute top-0 start-0 m-3 badge bg-danger" style="z-index: 20; letter-spacing: 0.0625rem;">
+                        <span class="pulse-dot text-white">●</span>DEMO
+                    </div>
+
+                    <div class="video-container rounded border border-secondary overflow-hidden bg-black shadow-lg">
+                        <video id="gameVideo"
+                            autoplay muted loop playsinline controls
+                            preload="auto"
+                            poster="{{ asset('images/home/screen-game.png') }}"
+                            class="w-100 d-block"
+                        >
+                            <source src="{{ asset('videos/demo-gameplay.mp4') }}" type="video/mp4">
+                            Votre navigateur ne supporte pas la lecture de vidéos.
+                        </video>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="frise-separator"></div>
+    </div>
+
+    <section id="how-play-section">
+        <div class="text-center pt-4 mb-5">
+            <h2 class="fw-semibold text-uppercase">
+                Comment jouer
+            </h2>
+        </div>
+
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-10 col-lg-8">
+
+                <div class="steps d-flex align-items-center bg-dark p-4 mb-4 shadow">
+                    <div class="display-4 fw-bold me-4">01</div>
+                    <div>
+                        <h3 class="text-uppercase fw-bold mb-1">Choisissez votre bar</h3>
+                        <p class="text-secondary mb-0">Chaque bar attire une clientèle différente. Choisissez votre terrain de jeu !</p>
+                    </div>
+                </div>
+
+                <div class="steps d-flex align-items-center bg-dark p-4 mb-4 shadow">
+                    <div class="display-4 fw-bold me-4">02</div>
+                    <div>
+                        <h3 class="text-uppercase fw-bold mb-1">Sélectionnez votre mode</h3>
+                        <p class="text-secondary mb-0">Solo pour la gloire personnelle, Duo pour la coopération et le score en équipe.</p>
+                    </div>
+                </div>
+
+                <div class="steps d-flex align-items-center bg-dark p-4 mb-4 shadow">
+                    <div class="display-4 fw-bold me-4">03</div>
+                    <div>
+                        <h3 class="text-uppercase fw-bold mb-1">Servez les clients</h3>
+                        <p class="text-secondary mb-0">Les clients arrivent avec leurs commandes. Préparez le bon cocktail au bon moment pour empocher un max !</p>
+                    </div>
+                </div>
+
+                <div class="steps d-flex align-items-center bg-dark p-4 mb-4 shadow">
+                    <div class="display-4 fw-bold me-4">04</div>
+                    <div>
+                        <h3 class="text-uppercase fw-bold mb-1">Battez le classement</h3>
+                        <p class="text-secondary mb-0">Le chrono tourne. Maximisez vos gains et grimpez dans le top 10 des meilleurs barmans et barmaids.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="frise-separator"></div>
+    </div>
+
+    <section id="client-section" class="py-5 mb-4">
+        <div class="text-center">
+            <h2 class="fw-bold text-uppercase">Nos clients nous adorent</h2>
+        </div>
+
+        <div id="audio-unlocker" class="audio-btn-inline shadow-sm mx-auto" onclick="unlockAudio()">
+            <span id="speaker-icon">🔇</span>
+            <span class="d-block">Écoutons les</span>
+        </div>
+
+        <div class="d-flex justify-content-center align-items-end char-container">
+            <div class="char-box">
+                <div class="speech-bubble">Mia miaou 👍</div>
+                <img src="{{ asset('images/home/cat-gray.png') }}" alt="" class="game-char">
+            </div>
+
+            <div class="char-box">
+                <div class="speech-bubble">Mia miaou ! Miaou mia mia miaou miaou mia miaou</div>
+                <img src="{{ asset('images/home/cat-brown.png') }}" alt="" class="game-char">
+            </div>
+
+            <div class="char-box">
+                <div class="speech-bubble">Vous savez, moi je ne crois pas qu’il y ait de bonne ou de mauvaise situation. Moi, si je devais résumer ma vie aujourd’hui avec vous, je dirais que c’est d’abord des rencontres. Des gens qui m’ont tendu la main, peut-être à un moment où je ne pouvais pas, où j’étais seul chez moi. Et c’est assez curieux de se dire que les hasards, les rencontres forgent une destinée...</div>
+                <img src="{{ asset('images/home/cat-light.png') }}" alt="" class="game-char">
+            </div>
+
+            <div class="char-box">
+                <div class="speech-bubble">Mamma Mia ! Ça secoue fort ici !</div>
+                <img src="{{ asset('images/home/mario.png') }}" alt="" class="game-char">
+            </div>
+
+            <div class="char-box">
+                <div class="speech-bubble">Enfin un bar sans Bowser...</div>
+                <img src="{{ asset('images/home/peach.png') }}" alt="" class="game-char">
+            </div>
+
+            <div class="char-box" onmouseenter="playYoshiSound()">
+                <div class="speech-bubble">Yoshi ! 🍎</div>
+
+                <img src="{{ asset('images/home/yoshi.png') }}" alt="" class="game-char">
+
+                <audio id="yoshiAudio">
+                    <source src="{{ asset('audio/yoshi.mp3') }}" type="audio/mpeg">
+                </audio>
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
 {% endblock %}

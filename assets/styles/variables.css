@@ -107,5 +107,28 @@
     --scores-tab-color: #00ff88;
     --scores-tab-color-hover: #ff6b6b;
 
+    /* HOME */
+    --video-container-bg-color: #000;
 
+    --game-baseline-color: #ffe231;
+    --game-name-color: #4ad0ff;
+    --game-border-color: #4ad0ff;
+
+    --frise-separator-color: #ffe231;
+
+    --step-bg-color1: #1a1a1a;
+    --step-bg-color2: #000000;
+    --step-border-color: #ffe231;
+    --step-number-color: #ffe231;
+    --step-border-color-hover: #4ad0ff;
+    --step-number-color-hover: #4ad0ff;
+    --step-shadow1-color-hover: rgba(74, 208, 255, 0.4);
+    --step-shadow2-color-hover: rgba(74, 208, 255, 0.2);
+
+    --speech-bubble-bg-color: #ffffff;
+    --speech-bubble-color: #131313;
+    --speech-bubble-shadow-color: rgba(0,0,0,0.5);
+    --speech-bubble-after-border-color: #ffffff;
+
+    --section-client-title-color: #4ad0ff;
 }

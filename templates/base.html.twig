@@ -22,7 +22,7 @@
 
     <!-- Écran principal -->
     <div class="arcade-screen">
-        <div class="crt-effect {% if app.request.attributes.get('_route') == 'app_blog' %}contained{% endif %}">
+        <div class="crt-effect {{ app.request.attributes.get('_route') in ['app_blog', 'app_home'] ? 'contained' : '' }}">
             <div class="screen-content">
                 {% block body %}{% endblock %}
             </div>
@@ -31,11 +31,14 @@
 
     <!-- Boutons de navigation -->
     {% include 'components/_nav_btns.html.twig' %}
+
+    {% include 'components/_footer.html.twig' %}
 </div>
 
 {% block javascripts %}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/blog.js') }}"></script>
+    <script src="{{ asset('js/home.js') }}"></script>
     {% block importmap %}{{ importmap('app') }}{% endblock %}
 {% endblock %}
 </body>
