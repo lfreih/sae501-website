@@ -47,12 +47,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function extractGlassAssets() {
         const glassCarousel = document.getElementById('carouselGlasses');
         if (!glassCarousel) {
-            console.error('❌ Carrousel des verres non trouvé');
+            // console.error('❌ Carrousel des verres non trouvé');
             return;
         }
 
         const items = glassCarousel.querySelectorAll('.carousel-item');
-        console.log(`📦 ${items.length} verres trouvés`);
+        // console.log(`📦 ${items.length} verres trouvés`);
 
         items.forEach(item => {
             const img = item.querySelector('img');
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     layerConfig: glassLayerConfig[glassSlug] || glassLayerConfig['glass1']
                 };
 
-                console.log(`✅ Verre ${glassId} (${glassSlug}):`, glassAssets[glassId]);
+                // console.log(`✅ Verre ${glassId} (${glassSlug}):`, glassAssets[glassId]);
             }
         });
     }
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let i = 1; i <= 4; i++) {
             const carousel = document.getElementById(`carouselColor${i}`);
             if (!carousel) {
-                console.warn(`⚠️ Carrousel couleur ${i} non trouvé`);
+                // console.warn(`⚠️ Carrousel couleur ${i} non trouvé`);
                 continue;
             }
 
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (colorId && bgColor) {
                     colorData[i].color = bgColor;
-                    console.log(`🎨 Couleur ${i} initialisée:`, bgColor);
+                    // console.log(`🎨 Couleur ${i} initialisée:`, bgColor);
                 }
             }
         }
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const hiddenInput = document.querySelector('select[name*="[glass]"]');
                 if (hiddenInput) {
                     hiddenInput.value = glassId;
-                    console.log(`📝 Champ formulaire glass mis à jour:`, glassId);
+                    // console.log(`📝 Champ formulaire glass mis à jour:`, glassId);
                 }
             }
 
@@ -142,18 +142,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     const hiddenInput = document.querySelector(`select[name*="[color${i}]"]`);
                     if (hiddenInput) {
                         hiddenInput.value = colorId || '';
-                        console.log(`📝 Champ formulaire color${i} mis à jour:`, colorId);
+                        // console.log(`📝 Champ formulaire color${i} mis à jour:`, colorId);
                     }
 
                     if (!bgColor || bgColor === '') {
                         colorData[i].color = null;
                         hideColorSlice(i);
-                        console.log(`🚫 Couche ${i} désactivée`);
+                        // console.log(`🚫 Couche ${i} désactivée`);
                     } else {
                         colorData[i].color = bgColor;
                         showColorSlice(i);
                         updateColorSlice(i);
-                        console.log(`🎨 Couche ${i} changée:`, bgColor);
+                        // console.log(`🎨 Couche ${i} changée:`, bgColor);
                     }
                 }
             });
@@ -197,11 +197,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const assets = glassAssets[glassId];
 
         if (!assets) {
-            console.warn(`⚠️ Pas d'assets pour le verre ${glassId}`);
+            // console.warn(`⚠️ Pas d'assets pour le verre ${glassId}`);
             return;
         }
 
-        console.log('🔄 Mise à jour du verre:', assets);
+        // console.log('🔄 Mise à jour du verre:', assets);
 
         // Mettre à jour le SVG
         updateSVGGlass(assets);
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateSVGGlass(assets) {
         const svg = document.getElementById('mainGlass');
         if (!svg) {
-            console.error('❌ SVG mainGlass non trouvé');
+            // console.error('❌ SVG mainGlass non trouvé');
             return;
         }
 
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const maskImage = svg.querySelector('mask image');
         if (maskImage) {
             maskImage.setAttribute('href', assets.mask);
-            console.log(`🎭 Masque mis à jour: ${assets.mask}`);
+            // console.log(`🎭 Masque mis à jour: ${assets.mask}`);
         }
 
         const outlineImage = svg.querySelector('svg > image:not(mask image)');
@@ -235,13 +235,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Vérifier si l'image n'est pas à l'intérieur d'un <mask>
                 if (!img.closest('mask')) {
                     img.setAttribute('href', assets.outline);
-                    console.log(`🖼️ Contour mis à jour (fallback): ${assets.outline}`);
+                    // console.log(`🖼️ Contour mis à jour (fallback): ${assets.outline}`);
                     break;
                 }
             }
         } else {
             outlineImage.setAttribute('href', assets.outline);
-            console.log(`🖼️ Contour mis à jour: ${assets.outline}`);
+            // console.log(`🖼️ Contour mis à jour: ${assets.outline}`);
         }
 
         // Mettre à jour les positions et tailles des rectangles
@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 slice.setAttribute('fill', 'transparent');
             }
 
-            console.log(`✅ Slice ${i} SVG - y: ${config.y}, height: ${config.height}, color: ${colorData[i].color}`);
+            // console.log(`✅ Slice ${i} SVG - y: ${config.y}, height: ${config.height}, color: ${colorData[i].color}`);
         }
     }
 
@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const color = colorData[layerNumber].color;
         if (color) {
             slice.setAttribute('fill', color);
-            console.log(`✅ Slice ${layerNumber} couleur mise à jour:`, color);
+            // console.log(`✅ Slice ${layerNumber} couleur mise à jour:`, color);
         }
     }
 
@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hideColorSlice(layerNumber);
         }
 
-        console.log(`👁️ Couche ${layerNumber} ${visible ? 'visible' : 'cachée'}`);
+        // console.log(`👁️ Couche ${layerNumber} ${visible ? 'visible' : 'cachée'}`);
     };
 
     // Initialiser au chargement
