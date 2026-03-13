@@ -36,10 +36,12 @@
 {% block body %}
 <div class="container p-4">
 
-    <div class="row">
-        <h1 class="col-12">Créateur de cocktails</h1>
-        <h2 id="game-baseline" class="h3 mb-5">Créer et jouer avec votre propre cocktail !</h2>
-    </div>
+    <section class="pt-2 mb-5">
+        <div class="text-center">
+            <h1 class="pb-0"> Créateur de cocktails</h1>
+            <h2 id="game-baseline" class="h3 mb-2">Créer et jouer avec votre propre cocktail !</h2>
+        </div>
+    </section>
 
     {# Container pour les toasts #}
 {#    <div class="toast-container position-fixed top-0 end-0 p-3">#}
@@ -68,13 +70,13 @@
 {#    {% endfor %}#}
 
     {{ form_start(form, {'attr': {'class': 'mb-5'}}) }}
-        <div class="d-none row row-cols-1 g-3 flex-column align-items-center cocktail-visualizer">
+        <div class="cocktail-visualizer position-relative row row-cols-1 g-3 flex-column align-items-center">
 
             {% include 'cocktail_creator/_topping_carousel.html.twig' %}
 
             <div class="col">
                 <div class="glass-container" id="mainGlassContainer">
-                    <svg width="400" height="500" viewBox="0 0 400 500" id="mainGlass">
+                    <svg width="400" height="500" viewBox="0 0 400 500" id="mainGlass" style="filter: drop-shadow(0 0 5px white);">
                         <defs>
                             {# Votre masque PNG #}
                             <mask id="glassMask">
@@ -88,32 +90,32 @@
                             width="250" height="400" />
 
                         {# Les 4 rectangles de couleur avec masque #}
-                        <rect id="slice1" x="0" y="340" width="400" height="160"
+                        <rect id="slice1" x="0" y="340" width="300" height="160"
                             fill="transparent" mask="url(#glassMask)"/>
-                        <rect id="slice2" x="0" y="240" width="400" height="100"
+                        <rect id="slice2" x="0" y="240" width="300" height="100"
                             fill="transparent" mask="url(#glassMask)"/>
-                        <rect id="slice3" x="0" y="140" width="400" height="100"
+                        <rect id="slice3" x="0" y="140" width="300" height="100"
                             fill="transparent" mask="url(#glassMask)"/>
-                        <rect id="slice4" x="0" y="40" width="400" height="100"
+                        <rect id="slice4" x="0" y="40" width="300" height="100"
                             fill="transparent" mask="url(#glassMask)"/>
                     </svg>
 
                 </div>
             </div>
 
-            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+            {% include 'cocktail_creator/_color_carousel.html.twig' with {
                 'form_field': form.color4,
                 'carousel_id': 'carouselColor4'
             } %}
-            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+            {% include 'cocktail_creator/_color_carousel.html.twig' with {
                 'form_field': form.color3,
                 'carousel_id': 'carouselColor3'
             } %}
-            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+            {% include 'cocktail_creator/_color_carousel.html.twig' with {
                 'form_field': form.color2,
                 'carousel_id': 'carouselColor2'
             } %}
-            {% include 'cocktail_creator/carousel_color_with_null.html.twig' with {
+            {% include 'cocktail_creator/_color_carousel.html.twig' with {
                 'form_field': form.color1,
                 'carousel_id': 'carouselColor1'
             } %}

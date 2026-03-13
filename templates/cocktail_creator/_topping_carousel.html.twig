@@ -1,4 +1,4 @@
-<div id="carouselToppings" class="carousel carousel-dark slide" style="max-width: 18rem;">
+<div id="carouselToppings" class="carousel slide" style="max-width: 18rem; filter: drop-shadow(0 0 5px white);">
     <div class="carousel-inner">
         {% for key, choice in form.topping.vars.choices %}
             <div class="carousel-item {% if loop.first %}active{% endif %}"

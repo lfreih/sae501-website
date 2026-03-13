@@ -10,24 +10,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Configuration des zones de remplissage pour chaque verre (coordonnées SVG)
     const glassLayerConfig = {
-        'martini': {
+        'glass1': {
             1: { y: 200, height: 50 },  // Bas/Pied
             2: { y: 155, height: 45 },  // 2ème couche
             3: { y: 110, height: 45 },  // 3ème couche
             4: { y: 40, height: 70 }    // Haut
-        },
-        'cocktail': {
+        }, // martini
+        'glass2': {
             1: { y: 270, height: 70 },  // Bas/Pied
             2: { y: 200, height: 70 },  // 2ème couche
             3: { y: 130, height: 70 },  // 3ème couche
             4: { y: 60, height: 70 }    // Haut
-        },
-        'ballon': {
+        }, // cocktail
+        'glass3': {
             1: { y: 220, height: 70 },  // Bas/Pied
             2: { y: 176, height: 44 },  // 2ème couche
             3: { y: 131, height: 45 },  // 3ème couche
             4: { y: 82, height: 50 }    // Haut
-        }
+        } // ballon
     };
 
     /**
@@ -58,19 +58,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const img = item.querySelector('img');
             const glassId = item.dataset.glassId;
             const glassMask = item.dataset.glassMask;
+            const glassSlug = item.dataset.glassSlug;
 
             if (glassId) {
                 const imgPath = img.src;
-                const glassName = img.alt; // "martini", "cocktail", "ballon"
+                // const glassName = img.alt; // "glass1", "glass2", "glass3"
 
                 glassAssets[glassId] = {
                     outline: imgPath,
-                    name: glassName,
+                    name: glassSlug,
                     mask: glassMask,
-                    layerConfig: glassLayerConfig[glassName] || glassLayerConfig['martini']
+                    layerConfig: glassLayerConfig[glassSlug] || glassLayerConfig['glass1']
                 };
 
-                console.log(`✅ Verre ${glassId} (${glassName}):`, glassAssets[glassId]);
+                console.log(`✅ Verre ${glassId} (${glassSlug}):`, glassAssets[glassId]);
             }
         });
     }

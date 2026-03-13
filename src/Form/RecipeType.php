@@ -22,6 +22,11 @@ class RecipeType extends AbstractType
             ->add('glass', EntityType::class, [
                 'class' => Glass::class,
                 'choice_label' => 'name',
+                'choice_attr' => function(Glass $glass) {
+                    return [
+                        'data-glass-slug' => $glass->getSlug(),
+                    ];
+                },
                 'label' => false,
                 'required' => true
             ])
