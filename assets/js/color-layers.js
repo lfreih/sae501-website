@@ -1,80 +1,142 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const addButton = document.querySelector('#add-layer-btn');
-    const removeButton = document.querySelector('#remove-layer-btn');
-    const colorContainers = [
-        document.querySelector('#carouselColor2'),
-        document.querySelector('#carouselColor3'),
-        document.querySelector('#carouselColor4')
-    ];
+    const addButton = document.getElementById('addLayerBtn');
+    const removeButton = document.getElementById('removeLayerBtn');
 
-    // Inputs cachés correspondants
-    const colorInputs = [
-        document.getElementById('recipe_color2'),
-        document.getElementById('recipe_color3'),
-        document.getElementById('recipe_color4')
-    ];
+    let activeLayers = 1; // On commence avec 1 couche (color1)
+    const maxLayers = 4;
 
-    let currentLayerIndex = 0;
-    const maxLayers = 3;
+    window.getActiveLayers = function() {
+        return activeLayers;
+    };
 
-    // Fonction pour afficher la couche suivante
-    function showNextLayer(e) {
+    /**
+     * Afficher/masquer les flèches d'une couche
+     */
+    function toggleLayerArrows(layerNumber, show) {
+        const arrows = document.querySelectorAll(`.layer-arrow[data-layer="${layerNumber}"]`);
+        arrows.forEach(arrow => {
+            arrow.style.display = show ? 'flex' : 'none';
+        });
+    }
+
+    /**
+     * Activer la première couleur d'un carrousel
+     */
+    function activateFirstColor(layerNumber) {
+        const carousel = document.getElementById(`carouselColor${layerNumber}`);
+        if (!carousel) return;
+
+        // La première couleur est déjà active, on met juste à jour le formulaire et le SVG
+        const activeItem = carousel.querySelector('.carousel-item.active');
+        if (!activeItem) return;
+
+        const colorId = activeItem.dataset.colorId;
+        const bgColor = activeItem.dataset.colorHex;
+
+        // Mettre à jour le champ formulaire
+        const hiddenInput = document.querySelector(`select[name*="[color${layerNumber}]"]`);
+        if (hiddenInput) {
+            hiddenInput.value = colorId;
+        }
+
+        // Mettre à jour le SVG
+        const slice = document.getElementById(`slice${layerNumber}`);
+        if (slice) {
+            slice.setAttribute('fill', bgColor);
+        }
+
+        // console.log(`✅ Couche ${layerNumber} activée avec couleur:`, bgColor);
+    }
+
+    /**
+     * Réinitialiser une couche à transparent/null
+     */
+    function hideLayer(layerNumber) {
+        // Rendre le SVG transparent visuellement (mais garder la couleur sélectionnée)
+        const slice = document.getElementById(`slice${layerNumber}`);
+        if (slice) {
+            slice.setAttribute('fill', 'transparent');
+        }
+
+        // console.log(`👁️ Couche ${layerNumber} masquée (mais couleur conservée)`);
+    }
+
+    /**
+     * Mettre à jour l'état des boutons +/-
+     */
+    function updateButtons() {
+        // Bouton + : visible si on n'a pas atteint le max
+        addButton.style.display = activeLayers < maxLayers ? 'inline-flex' : 'none';
+
+        // Bouton - : visible si on a plus d'une couche
+        removeButton.style.display = activeLayers > 1 ? 'inline-flex' : 'none';
+
+        // console.log(`🎨 Couches actives: ${activeLayers}/${maxLayers}`);
+    }
+
+    /**
+     * Ajouter une couche
+     */
+    function addLayer(e) {
         e.preventDefault();
 
-        if (currentLayerIndex < maxLayers) {
-            colorContainers[currentLayerIndex].classList.remove('d-none');
-            currentLayerIndex++;
+        if (activeLayers >= maxLayers) return;
 
-            // Masquer le bouton + si toutes les couches sont visibles
-            if (currentLayerIndex >= maxLayers) {
-                document.querySelector('#add-layer-container').classList.add('d-none');
-            }
+        activeLayers++;
 
-            // Afficher le bouton - dès qu'il y a au moins une couche supplémentaire
-            document.querySelector('#remove-layer-container').classList.remove('d-none');
-        }
+        // Afficher les flèches de la nouvelle couche
+        toggleLayerArrows(activeLayers, true);
+
+        // Activer automatiquement la première couleur
+        activateFirstColor(activeLayers);
+
+        // Mettre à jour les boutons
+        updateButtons();
     }
 
-    // Fonction pour retirer la dernière couche visible
-    function removeLastLayer(e) {
+    /**
+     * Retirer une couche
+     */
+    function removeLayer(e) {
         e.preventDefault();
 
-        if (currentLayerIndex > 0) {
-            currentLayerIndex--;
-            colorContainers[currentLayerIndex].classList.add('d-none');
+        if (activeLayers <= 1) return;
 
-            // Vider la valeur de l'input caché
-            if (colorInputs[currentLayerIndex]) {
-                colorInputs[currentLayerIndex].value = '';
-            }
+        // Masquer visuellement la couche (mais garder la couleur)
+        hideLayer(activeLayers);
 
-            // Remettre le carousel à sa première slide
-            const container = colorContainers[currentLayerIndex];
-            const carousel = container.querySelector('.carousel');
-            if (carousel) {
-                const bsCarousel = bootstrap.Carousel.getInstance(carousel);
-                if (bsCarousel) {
-                    bsCarousel.to(0);
-                }
-            }
+        // Masquer les flèches
+        toggleLayerArrows(activeLayers, false);
 
-            // Réafficher le bouton + si on n'est plus au maximum
-            if (currentLayerIndex < maxLayers) {
-                document.querySelector('#add-layer-container').classList.remove('d-none');
-            }
+        activeLayers--;
 
-            // Masquer le bouton - s'il n'y a plus de couches supplémentaires
-            if (currentLayerIndex === 0) {
-                document.querySelector('#remove-layer-container').classList.add('d-none');
-            }
+        updateButtons();
+    }
+
+    /**
+     * Initialisation
+     */
+    function init() {
+        // Masquer toutes les couches sauf la 1
+        for (let i = 2; i <= maxLayers; i++) {
+            toggleLayerArrows(i, false);
         }
+
+        // État initial des boutons
+        updateButtons();
+
+        // Événements
+        if (addButton) {
+            addButton.addEventListener('click', addLayer);
+        }
+
+        if (removeButton) {
+            removeButton.addEventListener('click', removeLayer);
+        }
+
+        // console.log('✅ Gestionnaire de couches initialisé');
     }
 
-    if (addButton) {
-        addButton.addEventListener('click', showNextLayer);
-    }
-
-    if (removeButton) {
-        removeButton.addEventListener('click', removeLastLayer);
-    }
-})
+    // Démarrer
+    init();
+});

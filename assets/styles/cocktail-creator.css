@@ -194,3 +194,84 @@
     transform: translate(2px, 2px);
     filter: drop-shadow(0 0 3px var(--submit-btn-filter1-color-active) drop-shadow(3px 3px 0 var(--submit-btn-filter2-color-active)));
 }
+
+.layer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.pixel-layer-btn {
+    font-size: 1.2rem;
+    padding: 0.75rem 1.5625rem;
+    border: 3px solid var(--layer-btn-border-color);
+    /*background: var(--arcade-secondary);*/
+    color: var(--layer-btn-color);
+    cursor: pointer;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    /* Coins coupés pixel */
+    clip-path: polygon(
+        0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+        calc(100% - 6px) 0, calc(100% - 6px) 3px,
+        calc(100% - 3px) 3px, calc(100% - 3px) 6px,
+        100% 6px, 100% calc(100% - 6px),
+        calc(100% - 3px) calc(100% - 6px),
+        calc(100% - 3px) calc(100% - 3px),
+        calc(100% - 6px) calc(100% - 3px),
+        calc(100% - 6px) 100%, 6px 100%,
+        6px calc(100% - 3px), 3px calc(100% - 3px),
+        3px calc(100% - 6px), 0 calc(100% - 6px)
+    );
+
+    /* Contour blanc */
+    filter: drop-shadow(0 0 3px var(--layer-btn-filter1-color)) drop-shadow(4px 4px 0 var(--layer-btn-filter2-color));
+}
+
+.btn-icon {
+    stroke-width: 3px;
+}
+
+.btn-text {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Couleur verte pour le bouton + */
+#addLayerBtn {
+    background: linear-gradient(180deg, var(--add-layer-btn-bg-color1) 0%, var(--add-layer-btn-bg-color2) 100%);
+    color: var(--add-layer-btn-color);
+    border-color: var(--add-layer-btn-border-color);
+}
+
+#addLayerBtn:hover {
+    background: linear-gradient(180deg, var(--add-layer-btn-bg-color1-hover) 0%, var(--add-layer-btn-bg-color2-hover) 100%);
+    transform: translate(-2px, -2px);
+    filter: drop-shadow(0 0 5px var(--add-layer-btn-filter1-color-hover)) drop-shadow(6px 6px 0 var(--add-layer-btn-filter2-color-hover));
+}
+
+/* Couleur rouge pour le bouton - */
+#removeLayerBtn {
+    background: linear-gradient(180deg, var(--rm-layer-btn-bg-color1) 0%, var(--rm-layer-btn-bg-color2) 100%);
+    color: var(--rm-layer-btn-color);
+    border-color: var(--rm-layer-btn-border-color);
+}
+
+#removeLayerBtn:hover {
+    background: linear-gradient(180deg, var(--rm-layer-btn-bg-color1-hover) 0%, var(--rm-layer-btn-bg-color2-hover) 100%);
+    transform: translate(-2px, -2px);
+    filter: drop-shadow(0 0 5px var(--rm-layer-btn-filter1-color-hover)) drop-shadow(6px 6px 0 var(--rm-layer-btn-filter2-color-hover));
+}
+
+/* Active/Click */
+.pixel-layer-btn:active {
+    transform: translate(2px, 2px);
+    filter: drop-shadow(0 0 3px var(--layer-btn-filter1-color-active)) drop-shadow(2px 2px 0 var(--layer-btn-filter2-color-active));
+}

@@ -80,23 +80,29 @@ document.addEventListener('DOMContentLoaded', () => {
      * Extraire les couleurs initiales sélectionnées
      */
     function extractInitialColors() {
+        const activeLayerCount = window.getActiveLayers ? window.getActiveLayers() : 1;
+
+        // Initialiser seulement les couches actives
         for (let i = 1; i <= 4; i++) {
-            const carousel = document.getElementById(`carouselColor${i}`);
-            if (!carousel) {
-                // console.warn(`⚠️ Carrousel couleur ${i} non trouvé`);
-                continue;
-            }
+            if (i <= activeLayerCount) {
+                const carousel = document.getElementById(`carouselColor${i}`);
+                if (carousel) {
+                    const activeItem = carousel.querySelector('.carousel-item.active');
+                    if (activeItem) {
+                        const colorId = activeItem.dataset.colorId;
+                        const bgColor = activeItem.dataset.colorHex;
 
-            const activeItem = carousel.querySelector('.carousel-item.active');
-            if (activeItem) {
-                const colorId = activeItem.dataset.colorId;
-                const bgColor = activeItem.dataset.colorHex;
-
-                if (colorId && bgColor) {
-                    colorData[i].color = bgColor;
-                    colorData[i].visible = true;
-                    // console.log(`🎨 Couleur ${i} initialisée:`, bgColor);
+                        if (colorId && bgColor) {
+                            colorData[i].color = bgColor;
+                            colorData[i].visible = true;
+                            // console.log(`🎨 Couleur ${i} initialisée:`, bgColor);
+                        }
+                    }
                 }
+            } else {
+                colorData[i].color = null;
+                colorData[i].visible = false;
+                // console.log(`⚪ Couleur ${i} reste masquée`);
             }
         }
     }
@@ -250,6 +256,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // console.log(`🖼️ Contour mis à jour: ${assets.outline}`);
         }
 
+        // Récupérer le nombre de couches actives
+        const activeLayers = window.getActiveLayers ? window.getActiveLayers() : 1;
+
         // Mettre à jour les positions et tailles des rectangles
         for (let i = 1; i <= 4; i++) {
             const slice = document.getElementById(`slice${i}`);
@@ -262,14 +271,32 @@ document.addEventListener('DOMContentLoaded', () => {
             slice.setAttribute('y', config.y);
             slice.setAttribute('height', config.height);
 
-            // Appliquer la couleur si elle existe
-            if (colorData[i].color) {
-                slice.setAttribute('fill', colorData[i].color);
-            } else {
-                slice.setAttribute('fill', 'transparent');
-            }
 
-            // console.log(`✅ Slice ${i} SVG - y: ${config.y}, height: ${config.height}, color: ${colorData[i].color}`);
+            // Récupérer la couleur depuis le carrousel au cas où colorData serait null
+            if (i <= activeLayers) {
+                // Récupérer la couleur actuelle du carrousel
+                const carousel = document.getElementById(`carouselColor${i}`);
+                if (carousel) {
+                    const activeItem = carousel.querySelector('.carousel-item.active');
+                    if (activeItem && activeItem.dataset.colorHex) {
+                        const currentColor = activeItem.dataset.colorHex;
+                        // Mettre à jour colorData si nécessaire
+                        if (!colorData[i].color) {
+                            colorData[i].color = currentColor;
+                        }
+                        slice.setAttribute('fill', currentColor);
+                        // console.log(`✅ Slice ${i} - couleur: ${currentColor}`);
+                    } else {
+                        slice.setAttribute('fill', 'transparent');
+                    }
+                } else {
+                    slice.setAttribute('fill', 'transparent');
+                }
+            } else {
+                // Couche inactive : transparent
+                slice.setAttribute('fill', 'transparent');
+                // console.log(`⚪ Slice ${i} - transparent (inactive)`);
+            }
         }
     }
 

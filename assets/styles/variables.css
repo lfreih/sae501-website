@@ -138,6 +138,34 @@
     --arrow-color: white;
     --arrow-color-hover: #ffd631;
 
+    --layer-btn-border-color: white;
+    --layer-btn-color: white;
+    --layer-btn-filter1-color: white;
+    --layer-btn-filter2-color: rgba(0,0,0,0.4);
+
+    --layer-btn-filter1-color-active: white;
+    --layer-btn-filter2-color-active: rgba(0,0,0,0.3);
+
+    --add-layer-btn-bg-color1: #44ff44;
+    --add-layer-btn-bg-color2: #00cc00;
+    --add-layer-btn-color: #003300;
+    --add-layer-btn-border-color: #00ff00;
+
+    --add-layer-btn-bg-color1-hover: #55ff55;
+    --add-layer-btn-bg-color2-hover: #00dd00;
+    --add-layer-btn-filter1-color-hover: #00ff00;
+    --add-layer-btn-filter2-color-hover: rgba(0,0,0,0.5);
+
+    --rm-layer-btn-bg-color1: #ff4444;
+    --rm-layer-btn-bg-color2: #cc0000;
+    --rm-layer-btn-color: white;
+    --rm-layer-btn-border-color: #ff0000;
+
+    --rm-layer-btn-bg-color1-hover: #ff5555;
+    --rm-layer-btn-bg-color2-hover: #dd0000;
+    --rm-layer-btn-filter1-color-hover: #ff0000;
+    --rm-layer-btn-filter2-color-hover: rgba(0,0,0,0.5);
+
     --submit-btn-font: VT323, monospace;
     --submit-btn-bg-color: transparent;
     --submit-btn-border-color: white;
