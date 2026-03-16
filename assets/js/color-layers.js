@@ -113,6 +113,22 @@ document.addEventListener('DOMContentLoaded', function() {
         updateButtons();
     }
 
+    function clearInactiveLayersOnSubmit() {
+        const form = document.querySelector('form[name="recipe"]');
+        if (!form) return;
+
+        form.addEventListener('submit', function(e) {
+            // Vider les valeurs des couches inactives
+            for (let i = activeLayers + 1; i <= maxLayers; i++) {
+                const hiddenInput = document.querySelector(`select[name*="[color${i}]"]`);
+                if (hiddenInput) {
+                    hiddenInput.value = ''; // Vider la valeur
+                    // console.log(`🗑️ Couche ${i} vidée avant soumission`);
+                }
+            }
+        });
+    }
+
     /**
      * Initialisation
      */
@@ -133,6 +149,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (removeButton) {
             removeButton.addEventListener('click', removeLayer);
         }
+
+        clearInactiveLayersOnSubmit();
 
         // console.log('✅ Gestionnaire de couches initialisé');
     }
