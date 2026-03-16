@@ -77,7 +77,7 @@ class RecipeType extends AbstractType
             ])
             ->add('submit', SubmitType::class, [
                 'label' => 'Créer un cocktail unique',
-                'attr' => ['class' => 'btn btn-primary px-4']
+                'attr' => ['class' => 'submit-btn']
             ])
         ;
     }

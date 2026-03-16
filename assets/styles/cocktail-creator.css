@@ -1,17 +1,17 @@
 /* Container principal du visualizer */
 .cocktail-visualizer {
-    background: rgba(0, 0, 0, 0.3);
-    border: 4px solid var(--arcade-dark);
-    border-radius: 10px;
-    padding: 2rem;
-    max-width: 900px;
+    /*background: rgba(0, 0, 0, 0.3);*/
+    /*border: 4px solid var(--arcade-dark);*/
+    /*border-radius: 10px;*/
+    /*padding: 2rem;*/
+    max-width: 56.25rem;
     margin: 0 auto;
 }
 
 /* Container principal : Flèches + Verre */
 .glass-and-colors-container {
     display: grid;
-    grid-template-columns: 70px 1fr 70px;
+    grid-template-columns: 4.375rem 1fr 4.375rem;
     gap: 2rem;
     align-items: center;
 }
@@ -47,13 +47,13 @@
 
 /* Flèches pixel art */
 .pixel-arrow {
-    font-family: var(--font-page-title);
+    font-family: var(--arrow-font);
     font-size: 2rem;
-    width: 70px;
-    height: 80px; /* Hauteur ajustée pour correspondre aux couches */
+    width: 4.375rem;
+    height: 5rem; /* Hauteur ajustée pour correspondre aux couches */
     border: none;
-    background: linear-gradient(180deg, var(--arcade-secondary) 0%, #5a1fb3 100%);
-    color: white;
+    background: none;
+    color: var(--arrow-color);
     cursor: pointer;
     transition: all 0.1s;
     display: flex;
@@ -66,8 +66,9 @@
 
 .pixel-arrow:hover {
     transform: translateY(-2px);
-    filter: brightness(1.2);
+    filter: brightness(1.2) drop-shadow(0 0 3px var(--arrow-color-hover)) drop-shadow(6px 6px 0 rgba(0,0,0,0.5));
     z-index: 10;
+    color: var(--arrow-color-hover);
 }
 
 .pixel-arrow:active {
@@ -102,8 +103,8 @@
     }
 
     .pixel-arrow {
-        width: 50px;
-        height: 80px;
+        width: 3.125rem;
+        height: 5rem;
         font-size: 1.5rem;
     }
 
@@ -114,13 +115,13 @@
 
 @media (max-width: 480px) {
     .glass-and-colors-container {
-        grid-template-columns: 45px 1fr 45px;
+        grid-template-columns: 2.8125rem 1fr 2.8125rem;
         gap: 0.5rem;
     }
 
     .pixel-arrow {
-        width: 45px;
-        height: 70px;
+        width: 2.8125rem;
+        height: 4.375rem;
     }
 }
 
@@ -135,7 +136,7 @@
 
 .carousel-center {
     flex: 0 1 auto;
-    max-width: 400px;
+    max-width: 25rem;
 }
 
 .carousel-center-topping {
@@ -149,5 +150,47 @@
 
 /* Ajuste la hauteur des flèches pour topping et verre */
 .carousel-row .pixel-arrow {
-    height: 70px; /* Hauteur unique pour ces lignes */
+    height: 4.375rem; /* Hauteur unique pour ces lignes */
+}
+
+.submit-btn {
+    font-family: var(--submit-btn-font);
+    font-size: 1.8rem;
+    padding: 1.25rem 3.125rem;
+    border: 4px solid var(--submit-btn-border-color);
+    background: var(--submit-btn-bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: all 0.2s;
+
+    clip-path: polygon(
+        0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+        calc(100% - 8px) 0, calc(100% - 8px) 4px,
+        calc(100% - 4px) 4px, calc(100% - 4px) 8px,
+        100% 8px, 100% calc(100% - 8px),
+        calc(100% - 4px) calc(100% - 8px),
+        calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 8px) calc(100% - 4px),
+        calc(100% - 8px) 100%, 8px 100%,
+        8px calc(100% - 4px), 4px calc(100% - 4px),
+        4px calc(100% - 8px), 0 calc(100% - 8px)
+    );
+
+    /* Contour blanc + ombre */
+    filter: drop-shadow(0 0 3px var(--submit-btn-filter1-color)) drop-shadow(6px 6px 0 var(--submit-btn-filter2-color));
+}
+
+.submit-btn:hover {
+    color: var(--submit-btn-color-hover);
+    border-color: var(--submit-btn-border-color-hover);
+    transform: translate(-2px, -2px);
+    filter: drop-shadow(0 0 3px var(--submit-btn-filter1-color-hover)) drop-shadow(6px 6px 0 var(--submit-btn-filter2-color-hover));
+}
+
+.submit-btn:active {
+    transform: translate(2px, 2px);
+    filter: drop-shadow(0 0 3px var(--submit-btn-filter1-color-active) drop-shadow(3px 3px 0 var(--submit-btn-filter2-color-active)));
 }

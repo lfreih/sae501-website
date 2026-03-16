@@ -132,4 +132,23 @@
     --speech-bubble-after-border-color: #ffffff;
 
     --section-client-title-color: #4ad0ff;
+
+    /*  COCKTAIL CREATOR  */
+    --arrow-font: VT323, monospace;
+    --arrow-color: white;
+    --arrow-color-hover: #ffd631;
+
+    --submit-btn-font: VT323, monospace;
+    --submit-btn-bg-color: transparent;
+    --submit-btn-border-color: white;
+    --submit-btn-filter1-color: white;
+    --submit-btn-filter2-color: rgba(0,0,0,0.5);
+
+    --submit-btn-color-hover: #ffd631;
+    --submit-btn-border-color-hover: #ffd631;
+    --submit-btn-filter1-color-hover: #ffd631;
+    --submit-btn-filter2-color-hover: rgba(0,0,0,0.5);
+
+    --submit-btn-filter1-color-active: white;
+    --submit-btn-filter2-color-active: rgba(0,0,0,0.4);
 }
