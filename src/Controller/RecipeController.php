@@ -47,7 +47,7 @@ final class RecipeController extends AbstractController
             $this->addFlash('success', 'Cocktail créé avec succès !');
 
             // Redirection après succès
-            return $this->redirectToRoute('app_recipe_new');
+            return $this->redirectToRoute('app_recipe_new', ['created' => 1]);
         }
 
         return $this->render('cocktail_creator/index.html.twig', [

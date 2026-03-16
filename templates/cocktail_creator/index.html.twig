@@ -11,15 +11,6 @@
     <script src="{{ asset('js/color-layers.js') }}"></script>
     <script src="{{ asset('js/carousel-selector.js') }}"></script>
     <script src="{{ asset('js/glass-visualizer.js') }}"></script>
-{#    <script>#}
-{#    // Afficher les toasts au chargement#}
-{#    document.addEventListener('DOMContentLoaded', () => {#}
-{#        document.querySelectorAll('.toast').forEach(toastEl => {#}
-{#            const toast = new bootstrap.Toast(toastEl);#}
-{#            toast.show();#}
-{#        });#}
-{#    });#}
-{#    </script>#}
 {% endblock %}
 
 
@@ -33,7 +24,39 @@
         </div>
     </section>
 
-    {{ form_start(form, {'attr': {'class': 'mb-5'}}) }}
+    <div id="alertContainer"></div>
+
+    {# Script inline pour afficher IMMÉDIATEMENT #}
+    {% if app.request.query.get('created') %}
+        <script>
+            // Exécuter AVANT le chargement complet
+            (function() {
+                const container = document.getElementById('alertContainer') || document.createElement('div');
+                if (!document.getElementById('alertContainer')) {
+                    container.id = 'alertContainer';
+                    document.body.insertBefore(container, document.body.firstChild);
+                }
+
+                container.innerHTML = `
+                <div class="alert alert-success alert-dismissible fade show pixel-alert" role="alert">
+                    <strong>✓ SUCCESS</strong> - Cocktail créé avec succès ! 🍹
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+
+                // Auto-fermeture après 5 secondes
+                setTimeout(function() {
+                    const alert = container.querySelector('.alert');
+                    if (alert) {
+                        const bsAlert = new bootstrap.Alert(alert);
+                        bsAlert.close();
+                    }
+                }, 5000);
+            })();
+        </script>
+    {% endif %}
+
+    {{ form_start(form, {'attr': {'class': 'mb-5', 'data-turbo': 'false'}}) }}
     <div class="cocktail-visualizer">
 
         {# Topping avec flèches #}

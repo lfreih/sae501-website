@@ -179,4 +179,23 @@
 
     --submit-btn-filter1-color-active: white;
     --submit-btn-filter2-color-active: rgba(0,0,0,0.4);
+
+    /* ALERT */
+    --alert-font: VT323, monospace;
+
+    --alert-success-bg-color1: rgba(0, 204, 0, 0.2);
+    --alert-success-bg-color2: rgba(0, 102, 0, 0.1);
+    --alert-success-border-color: #00ff00;
+    --alert-success-color: #00ff00;
+    --alert-success-shadow1-color: rgba(0, 255, 0, 0.3);
+    --alert-success-shadow2-color: rgba(0, 255, 0, 0.1);
+    --alert-success-text-shadow: #00ff00;
+
+    --alert-danger-bg-color1: rgba(204, 0, 0, 0.2);
+    --alert-danger-bg-color2: rgba(102, 0, 0, 0.1);
+    --alert-danger-border-color: #ff0000;
+    --alert-danger-color: #ff0000;
+    --alert-danger-shadow1-color: rgba(255, 0, 0, 0.3);
+    --alert-danger-shadow2-color: rgba(255, 0, 0, 0.1);
+    --alert-danger-text-shadow: #ff0000;
 }
