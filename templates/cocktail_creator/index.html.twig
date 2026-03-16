@@ -132,10 +132,7 @@
 
         {# Carrousels cachés qui pilotent les couleurs #}
         <div class="d-none">
-            {% include 'cocktail_creator/_color_carousel.html.twig' with {
-                'form_field': form.color4,
-                'carousel_id': 'carouselColor4'
-            } %}
+            {% include 'cocktail_creator/_color1_carousel.html.twig' %}
             {% include 'cocktail_creator/_color_carousel.html.twig' with {
                 'form_field': form.color3,
                 'carousel_id': 'carouselColor3'
@@ -146,8 +143,13 @@
             } %}
             {% include 'cocktail_creator/_color_carousel.html.twig' with {
                 'form_field': form.color1,
-                'carousel_id': 'carouselColor1'
+                'carousel_id': 'carouselColor4'
             } %}
+
+            {{ form_widget(form.color1) }}
+            {{ form_widget(form.color2) }}
+            {{ form_widget(form.color3) }}
+            {{ form_widget(form.color4) }}
         </div>
 
         {# Sélection du verre avec flèches #}

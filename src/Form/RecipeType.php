@@ -46,7 +46,7 @@ class RecipeType extends AbstractType
                 },
                 'label' => false,
                 'required' => true,
-                'empty_data' => null
+                'placeholder' => false, // Avoid empty option
             ])
             ->add('color2', EntityType::class, [
                 'class' => Color::class,

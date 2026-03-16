@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (colorId && bgColor) {
                     colorData[i].color = bgColor;
+                    colorData[i].visible = true;
                     // console.log(`🎨 Couleur ${i} initialisée:`, bgColor);
                 }
             }
