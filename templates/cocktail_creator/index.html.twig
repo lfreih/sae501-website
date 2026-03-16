@@ -18,9 +18,7 @@
 {% block javascripts %}
     {{ parent() }}
     <script src="{{ asset('js/carousel-selector.js') }}"></script>
-{#    <script src="{{ asset('js/glass-visualizer.js') }}"></script>#}
-{#    <script src="{{ asset('js/glass-visualizer-v2.js') }}"></script>#}
-    <script src="{{ asset('js/glass-visualizer-svg.js') }}"></script>
+    <script src="{{ asset('js/glass-visualizer.js') }}"></script>
 {#    <script>#}
 {#    // Afficher les toasts au chargement#}
 {#    document.addEventListener('DOMContentLoaded', () => {#}
@@ -43,66 +41,97 @@
         </div>
     </section>
 
-    {# Container pour les toasts #}
-{#    <div class="toast-container position-fixed top-0 end-0 p-3">#}
-{#        {% for label, messages in app.flashes %}#}
-{#            {% for message in messages %}#}
-{#                <div class="toast align-items-center text-bg-{{ label == 'error' ? 'danger' : label }} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">#}
-{#                    <div class="d-flex">#}
-{#                        <div class="toast-body">#}
-{#                            {{ message }}#}
-{#                        </div>#}
-{#                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>#}
-{#                    </div>#}
-{#                </div>#}
-{#            {% endfor %}#}
-{#        {% endfor %}#}
-{#    </div>#}
-
-    {# Affichage des messages flash #}
-{#    {% for label, messages in app.flashes %}#}
-{#        {% for message in messages %}#}
-{#            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">#}
-{#                {{ message }}#}
-{#                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>#}
-{#            </div>#}
-{#        {% endfor %}#}
-{#    {% endfor %}#}
-
     {{ form_start(form, {'attr': {'class': 'mb-5'}}) }}
-        <div class="cocktail-visualizer position-relative row row-cols-1 g-3 flex-column align-items-center">
+    <div class="cocktail-visualizer">
 
-            {% include 'cocktail_creator/_topping_carousel.html.twig' %}
+        {# Topping avec flèches #}
+        <div class="topping-section">
+            <div class="carousel-row">
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselToppings" data-bs-slide="prev">
+                    <span class="arrow-pixel">◀</span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
 
-            <div class="col">
+                <div class="carousel-center carousel-center-topping">
+                    {% include 'cocktail_creator/_topping_carousel.html.twig' %}
+                </div>
+
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselToppings" data-bs-slide="next">
+                    <span class="arrow-pixel">▶</span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+            </div>
+        </div>
+
+        {# Zone principale : Flèches + Verre #}
+        <div class="glass-and-colors-container">
+
+            {# Colonne de flèches GAUCHE #}
+            <div class="arrows-left">
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor4" data-bs-slide="prev">
+                    <span class="arrow-pixel">◀</span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor3" data-bs-slide="prev">
+                    <span class="arrow-pixel">◀</span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor2" data-bs-slide="prev">
+                    <span class="arrow-pixel">◀</span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor1" data-bs-slide="prev">
+                    <span class="arrow-pixel">◀</span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
+            </div>
+
+            {# Verre au centre #}
+            <div class="glass-center">
                 <div class="glass-container" id="mainGlassContainer">
-                    <svg width="400" height="500" viewBox="0 0 400 500" id="mainGlass" style="filter: drop-shadow(0 0 5px white);">
+                    <svg width="400" height="450" viewBox="0 0 400 500" id="mainGlass" style="filter: drop-shadow(0 0 5px white); overflow: visible;">
                         <defs>
-                            {# Votre masque PNG #}
                             <mask id="glassMask">
                                 <image href="{{ asset('images/glasses/martini-mask.png') }}"
-                                    width="250" height="400" />
+                                       x="50" y="40" width="300" height="450" />
                             </mask>
                         </defs>
 
-                        {# Image du contour du verre #}
                         <image href="{{ asset('images/glasses/martini.png') }}"
-                            width="250" height="400" />
+                               x="50" y="40" width="300" height="450" />
 
-                        {# Les 4 rectangles de couleur avec masque #}
-                        <rect id="slice1" x="0" y="340" width="300" height="160"
-                            fill="transparent" mask="url(#glassMask)"/>
-                        <rect id="slice2" x="0" y="240" width="300" height="100"
-                            fill="transparent" mask="url(#glassMask)"/>
-                        <rect id="slice3" x="0" y="140" width="300" height="100"
-                            fill="transparent" mask="url(#glassMask)"/>
-                        <rect id="slice4" x="0" y="40" width="300" height="100"
-                            fill="transparent" mask="url(#glassMask)"/>
+                        <rect id="slice1" x="50" y="340" width="300" height="160" fill="transparent" mask="url(#glassMask)"/>
+                        <rect id="slice2" x="50" y="240" width="300" height="100" fill="transparent" mask="url(#glassMask)"/>
+                        <rect id="slice3" x="50" y="140" width="300" height="100" fill="transparent" mask="url(#glassMask)"/>
+                        <rect id="slice4" x="50" y="40" width="300" height="100" fill="transparent" mask="url(#glassMask)"/>
                     </svg>
-
                 </div>
             </div>
 
+            {# Colonne de flèches DROITE #}
+            <div class="arrows-right">
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor4" data-bs-slide="next">
+                    <span class="arrow-pixel">▶</span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor3" data-bs-slide="next">
+                    <span class="arrow-pixel">▶</span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor2" data-bs-slide="next">
+                    <span class="arrow-pixel">▶</span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselColor1" data-bs-slide="next">
+                    <span class="arrow-pixel">▶</span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
+            </div>
+
+        </div>
+
+        {# Carrousels cachés qui pilotent les couleurs #}
+        <div class="d-none">
             {% include 'cocktail_creator/_color_carousel.html.twig' with {
                 'form_field': form.color4,
                 'carousel_id': 'carouselColor4'
@@ -119,13 +148,34 @@
                 'form_field': form.color1,
                 'carousel_id': 'carouselColor1'
             } %}
+        </div>
 
-            {% include 'cocktail_creator/_glass_carousel.html.twig' %}
+        {# Sélection du verre avec flèches #}
+        <div class="glass-carousel-section">
+            <div class="carousel-row m-0">
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselGlasses" data-bs-slide="prev">
+                    <span class="arrow-pixel">◀</span>
+                    <span class="visually-hidden">Précédent</span>
+                </button>
 
-            <div class="col text-center">
-                {{ form_widget(form.submit) }}
+                <div class="carousel-center">
+                    {% include 'cocktail_creator/_glass_carousel.html.twig' %}
+                </div>
+
+                <button class="pixel-arrow" type="button" data-bs-target="#carouselGlasses" data-bs-slide="next">
+                    <span class="arrow-pixel">▶</span>
+                    <span class="visually-hidden">Suivant</span>
+                </button>
             </div>
         </div>
+
+        {# Bouton submit #}
+        <div class="submit-section text-center">
+            {{ form_widget(form.submit) }}
+        </div>
+
+    </div>
     {{ form_end(form) }}
+
 </div>
 {% endblock %}
