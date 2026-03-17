@@ -24,3 +24,13 @@
     height: 17rem;
     font-family: var(--scores-data-font);
 }
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .scores-table {
+        font-size: 2.6rem;
+        font-weight: 300;
+        line-height: 1.3;
+    }
+}
