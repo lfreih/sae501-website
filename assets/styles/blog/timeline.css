@@ -168,7 +168,7 @@
 }
 
 .card-content.open {
-    max-height: 1500px;
+    max-height: fit-content;
     padding: 1.25rem;
 }
 
@@ -254,6 +254,7 @@
 /* Responsive */
 @media (max-width: 768px) {
     .blog-timeline {
+        margin-top: 2.75rem;
         padding-left: 1.85rem;
     }
     .timeline-dot {
