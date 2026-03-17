@@ -14,6 +14,8 @@ sections:
         images:
             -   path: "images/blog/2026-03-18/bar-jeuxvideo.png"
                 alt: Deuxième bar
+            -   path: "images/blog/2026-03-18/highscores-borne.png"
+                alt: Affichage des highscores sur la borne
 
     web:
         title: "Site web"
