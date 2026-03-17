@@ -1,0 +1,36 @@
+date: "19/12/25"
+hours: "60H"
+
+sections:
+    dev:
+        title: "Développement du jeu"
+        items:
+            - Divers petits et moyens fix du gameplay par rapport aux retours qu’on a eu des différents testeurs
+            - Intégration d’assets (bulle visuelle contenant la commande, nouvelle version du background du bar et du tuto)
+            - Ajustement des colliders et esthétique des highlights lorsque le joueur est en zone d’interaction avec un objet (verres, bouteilles, toppings, clients)
+            - Changement de la logique de perte de vie et du traitement d’une livraison erronée
+            - Correction de l’intégration et ajustement graphique minimal de l’input des highscores d’Anatidae
+            - Build pour la v1.0 et mise en prod sur la borne d’arcade
+            - Tests en salle 205 et en conditions réelles sur la borne
+            - "Objectif pour la suite : bugfix, afiner la logique d’enregistrement des highscores, ajouter le juice et l’audio"
+        images:
+            -   path: "images/blog/2025-12-19/team.jpg"
+                alt: L'équipe devant la borne d'arcade, fière de la mise en production
+
+    web:
+        title: "Site web"
+        items:
+            - Début de l’intégration front avant de totalement changer d’idées pour quelque chose de plus immersif et captivant
+            - Refonte importante du blog avec quelques animations et gros travail sur la structure pour anticiper l’ajout des prochains articles, toutes les 10 heures. Pour ajouter un article, il suffira de saisir une commande avec date et heure pour créer un fichier yaml dans un dossier sur lequel la vue twig va boucler.
+            - Refonte des highscores avec le nouveau layout
+            - Création de la page Jouer qui accueillera le jeu
+            - Création de pages d’erreur 401 et générique
+            - Affichage de l’erreur sur /api pour la sécurité
+            - Mise en production du nouveau layout et des pages d’erreur
+
+    art:
+        title: "Graphisme"
+        items:
+            - "Création d’assets: bulle visuelle contenant la commande, highlight des éléments interactables, nouvelle version du background du premier bar et du tutoriel (simplification pour une meilleure compréhension)"
+            - Avancée sur les éléments du décor du premier bar suite à la réduction de la taille de la zone de jeu
+            - Réflexion sur la visibilité et différenciation des couleurs suite aux retours des testeurs

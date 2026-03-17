@@ -15,5 +15,7 @@ import './styles/arcade/controls.css';
 import './styles/blog/team.css';
 import './styles/blog/timeline.css';
 import './styles/scores.css';
+import './styles/home.css';
+import './styles/cocktail-creator.css';
 
 // console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');

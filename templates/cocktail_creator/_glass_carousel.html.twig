@@ -1,14 +1,16 @@
-<div id="carouselGlasses" class="carousel carousel-dark slide" style="max-width: 18rem;">
+<div id="carouselGlasses" class="carousel slide" style="max-width: 18rem;">
     <div class="carousel-inner">
-        {% for key, choice in form.glass.vars.choices %}
+        {% for key, glass in form.glass.vars.choices %}
             <div class="carousel-item {% if loop.first %}active{% endif %}"
-                data-glass-id="{{ choice.value }}"
-                data-glass-mask="{{ asset('images/glasses/' ~ choice.data.imageMask) }}"
+                data-glass-id="{{ glass.value }}"
+                data-glass-slug="{{ glass.data.slug }}"
+                data-glass-mask="{{ asset('images/glasses/' ~ glass.data.imageMask) }}"
+                 style="filter: drop-shadow(0 0 5px white);"
             >
                 <div class="d-flex justify-content-center">
-                    <img src="{{ asset('images/glasses/' ~ choice.data.image) }}"
+                    <img src="{{ asset('images/glasses/' ~ glass.data.image) }}"
                         class="d-none"
-                        alt="{{ choice.label }}"
+                        alt="{{ glass.label }}"
                         style="max-height: 20rem;">
                 </div>
             </div>
