@@ -1,0 +1,53 @@
+.pixel-alert {
+    font-family: var(--alert-font);
+    font-size: 1.2rem;
+    border: 4px solid;
+    border-radius: 0;
+    padding: 1.25rem 1.5625rem;
+    margin: 1.25rem auto;
+    max-width: 50rem;
+
+    /* Coins pixel */
+    clip-path: polygon(
+        0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+        calc(100% - 8px) 0, calc(100% - 8px) 4px,
+        calc(100% - 4px) 4px, calc(100% - 4px) 8px,
+        100% 8px, 100% calc(100% - 8px),
+        calc(100% - 4px) calc(100% - 8px),
+        calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 8px) calc(100% - 4px),
+        calc(100% - 8px) 100%, 8px 100%,
+        8px calc(100% - 4px), 4px calc(100% - 4px),
+        4px calc(100% - 8px), 0 calc(100% - 8px)
+    );
+}
+
+.alert-success.pixel-alert {
+    background: linear-gradient(135deg, var(--alert-success-bg-color1) 0%, var(--alert-success-bg-color2) 100%);
+    border-color: var(--alert-success-border-color);
+    color: var(--alert-success-color);
+    box-shadow:
+        0 0 10px var(--alert-success-shadow1-color),
+        inset 0 0 20px var(--alert-success-shadow2-color);
+}
+
+.alert-success.pixel-alert strong {
+    text-shadow: 0 0 5px var(--alert-success-text-shadow);
+}
+
+.alert-danger.pixel-alert {
+    background: linear-gradient(135deg, var(--alert-danger-bg-color1) 0%, var(--alert-danger-bg-color2) 100%);
+    border-color: var(--alert-danger-border-color);
+    color: var(--alert-danger-color);
+    box-shadow:
+        0 0 10px var(--alert-danger-shadow1-color),
+        inset 0 0 20px var(--alert-danger-shadow2-color);
+}
+
+.alert-danger.pixel-alert strong {
+    text-shadow: 0 0 5px var(--alert-danger-text-shadow);
+}
+
+.pixel-alert .btn-close {
+    filter: invert(1) brightness(2);
+}

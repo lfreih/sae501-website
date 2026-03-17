@@ -22,12 +22,16 @@ final class RecipeController extends AbstractController
         // Vérifier si le formulaire est soumis et valide
         if ($form->isSubmitted() && $form->isValid()) {
 
-            // Vérifier qu'au moins une couleur est renseignée
-            if (!$recipe->getColor1()) {
-                $this->addFlash('error', 'Vous devez sélectionner au moins une couleur.');
-                return $this->render('cocktail_creator/index.html.twig', [
-                    'form' => $form,
-                ]);
+            // Nettoyer les couleurs : si color2 est vide, vider aussi color3 et color4
+            if (!$recipe->getColor2()) {
+                $recipe->setColor2(null);
+                $recipe->setColor3(null);
+                $recipe->setColor4(null);
+            } elseif (!$recipe->getColor3()) {
+                $recipe->setColor3(null);
+                $recipe->setColor4(null);
+            } elseif (!$recipe->getColor4()) {
+                $recipe->setColor4(null);
             }
 
             $recipe->calculateDifficulty(); // Calculer la difficulté
@@ -40,10 +44,10 @@ final class RecipeController extends AbstractController
             $em->persist($recipe);
             $em->flush();
 
-            $this->addFlash('success', 'Cocktail crée avec succès !');
+            $this->addFlash('success', 'Cocktail créé avec succès !');
 
             // Redirection après succès
-            return $this->redirectToRoute('app_recipe_new');
+            return $this->redirectToRoute('app_recipe_new', ['created' => 1]);
         }
 
         return $this->render('cocktail_creator/index.html.twig', [

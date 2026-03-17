@@ -1,7 +1,7 @@
 body {
     background: linear-gradient(135deg, var(--body-bg-color) 0%, var(--body-bg-second-color) 100%);
     min-height: 100vh;
-    padding: 1.2rem;;
+    padding: 1.2rem;
 }
 h1 {
     font-family: var(--title-page-font);
