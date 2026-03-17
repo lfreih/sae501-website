@@ -1,12 +1,11 @@
 :root {
-    --arcade-controls-bg-img: url('../../images/background/homebar.png');
+    --arcade-controls-bg-img: url('../../images/background/banner_bottom.png');
 }
 
 /* Boutons de navigation */
 .arcade-controls {
     background: var(--arcade-controls-bg-img) no-repeat;
     background-size: cover;
-    background-position-y: -26rem;
     border: 8px solid var(--arcade-dark);
     border-top: none;
     border-radius: 0 0 20px 20px;
