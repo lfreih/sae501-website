@@ -80,11 +80,6 @@
     line-height: 1;
 }
 
-/* Section submit */
-.submit-section {
-    margin-top: 2rem;
-}
-
 /* Masquer les contrôles Bootstrap par défaut */
 .carousel-control-prev,
 .carousel-control-next {
@@ -121,8 +116,53 @@
 
     .pixel-arrow {
         width: 2.8125rem;
-        height: 4.375rem;
+        height: 2.8rem;
     }
+
+    .carousel-row .pixel-arrow {
+        height: 2rem !important;
+    }
+
+    .carousel-center-topping img {
+        height: 4rem !important;
+    }
+
+    .layer-controls {
+        gap: 1.2rem;
+    }
+
+    .pixel-layer-btn {
+        padding: 0.5rem 0.75rem !important;
+    }
+
+    .btn-text {
+        display: none;
+    }
+
+    .btn-icon {
+        stroke-width: 2;
+    }
+
+    .submit-btn {
+        /* On réduit la taille globale */
+        font-size: 1.25rem; /* ~20px au lieu de 29px */
+        padding: 1rem 1.25rem !important; /* On réduit drastiquement le "gonflement" */
+        letter-spacing: 1px; /* On resserre un peu les lettres */
+        border-width: 3px; /* Bordure un poil plus fine */
+        line-height: 1.2;
+
+        /* On réduit l'ombre décalée pour qu'elle soit moins massive */
+        filter: drop-shadow(0 0 2px var(--submit-btn-filter1-color))
+        drop-shadow(4px 4px 0 var(--submit-btn-filter2-color));
+    }
+
+    /* On ajuste aussi l'état hover/active pour mobile */
+    .submit-btn:hover {
+        transform: translate(-1px, -1px);
+        filter: drop-shadow(0 0 2px var(--submit-btn-filter1-color-hover))
+        drop-shadow(4px 4px 0 var(--submit-btn-filter2-color-hover));
+    }
+
 }
 
 /* Ligne de carrousel horizontale (topping et verre) */
@@ -193,6 +233,11 @@
 .submit-btn:active {
     transform: translate(2px, 2px);
     filter: drop-shadow(0 0 3px var(--submit-btn-filter1-color-active) drop-shadow(3px 3px 0 var(--submit-btn-filter2-color-active)));
+}
+
+/* Section submit */
+.submit-section {
+    margin-top: 2rem;
 }
 
 .layer-controls {
