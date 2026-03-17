@@ -1,0 +1,34 @@
+date: "18/03/26"
+hours: "??H"
+
+sections:
+    dev:
+        title: "Développement du jeu"
+        items:
+            - "Ajout du sound design (musique d'ambiances et bruits)"
+            - "Ajout de juice: popup de score à livraison de commande réussie, animation du timer quand il arrive à sa fin, ajout d'une collision des players en mode duo, animation bulle de commande quand livraison erronée"
+            - "Connexion entre le jeu et l'api de Mix&Mess: enregistrement des scores dans l'api Mix&Mess en plus de la borne, affichage des scores de l'api sur l'écran « Highscores » (avec fallback sur les scores de la borne en cas d'échec), récupération des recettes de l'api au lancement du jeu"
+            - "Intégration des derniers assets créés notamment le 2ème bar et ses clients, les boutons"
+            - "Animation des personnages"
+            - "Bug fix divers"
+        images:
+            -   path: "images/blog/2026-03-18/bar-jeuxvideo.png"
+                alt: Deuxième bar
+            -   path: "images/blog/2026-03-18/highscores-borne.png"
+                alt: Affichage des highscores sur la borne
+
+    web:
+        title: "Site web"
+        items:
+            - Finitions sur le développement du créateur de cocktails, correction des derniers bugs et mise en ligne
+            - Ajout du contenu de la page de présentation du jeu
+            - Modification des couleurs pour coller au style de notre jeu
+            - Ajout de la bannière pour la borne
+            - Rendre le site responsive
+
+    art:
+        title: "Graphisme"
+        items:
+            - Conception d'une bannière pour le site web
+            - Correction et derniers ajustements des assets
+

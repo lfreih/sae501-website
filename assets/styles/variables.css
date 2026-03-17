@@ -18,13 +18,11 @@
     --arcade-title-color: #ffe231;
     --arcade-shadow-color: #ffe231;
     --arcade-title-font: VT323, monospace;
-    /*--arcade-top-bg-img: url('../images/background/homebar.png');*/
     --arcade-top-shadow1-color: rgba(0,0,0,0.3);
     --arcade-top-shadow2-color: rgba(0,0,0,0.5);
     --arcade-dark: #0f0f23;
 
     --arcade-controls-shadow-color: rgba(0,0,0,0.5);
-    /*--arcade-controls-bg-img: url('../images/background/homebar.png');*/
     --arcade-btn-border-color: #111;
     --arcade-btn-shadow1-color: #111;
     --arcade-btn-shadow2-color: rgba(0,0,0,0.5);

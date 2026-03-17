@@ -58,12 +58,16 @@ h3 {
     position: relative;
     background: var(--video-container-bg-color);
     line-height: 0;
+    width: 100%;
 }
 
 .video-container video {
     filter: brightness(1.1) contrast(1.1);
-    object-fit: cover;
-    min-height: 15.625rem;
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+    /*min-height: 15.625rem;*/
+    max-height: 80vh;
 }
 
 /* HOW TO PLAY */
@@ -103,9 +107,14 @@ h3 {
 }
 
 .char-container {
-    gap: 2.625rem; /* 42px */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 3rem;
     padding-bottom: 0;
     margin-top: 4.375rem; /* 70px */
+    margin-inline: 1.2rem;
 }
 
 .char-box {
@@ -114,6 +123,7 @@ h3 {
     flex-direction: column;
     align-items: center;
     cursor: pointer;
+    flex: 0 1 auto;
 }
 
 .speech-bubble {
@@ -127,15 +137,18 @@ h3 {
     border-radius: 0.9375rem; /* 15px */
     font-size: 0.85rem;
     font-weight: bold;
-    width: max-content;
-    max-width: 18.75rem; /* 300px */
-    min-width: 6.25rem;  /* 100px */
+    width: 50vw;
+    max-width: 15.625rem;
+    min-width: 5rem;
     line-height: 1.4;
-    z-index: 100;
+    z-index: 110;
     opacity: 0;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     pointer-events: none;
     box-shadow: 0 10px 25px var(--speech-bubble-shadow-color);
+    word-wrap: break-word;
+    hyphens: auto;
+    text-align: center;
 }
 
 .char-box:hover .speech-bubble {
@@ -204,5 +217,18 @@ h3 {
         transform: scale(0.5);
         opacity: 0;
         margin-top: -5rem; /* -80px */
+    }
+}
+
+@media (max-width: 992px) { /* Cible Tablettes et Mobiles */
+    .char-box {
+        flex: 0 1 20%;
+    }
+}
+
+@media (max-width: 576px) {
+    .speech-bubble {
+        font-size: 0.75rem;
+        padding: 0.625rem;
     }
 }

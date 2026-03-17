@@ -1,5 +1,5 @@
 :root {
-    --arcade-top-bg-img: url('../../images/background/homebar.png');
+    --arcade-top-bg-img: url('../../images/background/banner_top.png');
 }
 
 /* Conteneur principal de la borne */
@@ -13,7 +13,7 @@
 .arcade-top {
     background: var(--arcade-top-bg-img) no-repeat;
     background-size: cover;
-    background-position-y: center;
+    background-position: center;
     border: 8px solid var(--arcade-dark);
     border-bottom: none;
     border-radius: 50% 50% 0 0 / 20% 20% 0 0;
@@ -66,7 +66,22 @@
 
     .arcade-title {
         font-size: 2.5rem;
-        letter-spacing: 2px;
+        letter-spacing: 1px;
+
+        text-shadow:
+            /* Contour ultra-accentué (8 directions) */
+            -2px -2px 0 #000,  /* Haut-Gauche */
+            0px -2px 0 #000,  /* Haut */
+            2px -2px 0 #000,  /* Haut-Droite */
+            2px  0px 0 #000,  /* Droite */
+            2px  2px 0 #000,  /* Bas-Droite */
+            0px  2px 0 #000,  /* Bas */
+            -2px  2px 0 #000,  /* Bas-Gauche */
+            -2px  0px 0 #000,  /* Gauche */
+
+                /* Effets néons (placés après pour être sous le contour) */
+            0 0 15px var(--body-bg-second-color),
+            0 0 25px var(--body-bg-second-color);
     }
 }
 
